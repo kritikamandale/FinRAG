@@ -1,0 +1,125 @@
+﻿id,category,question,reference,unit,local_pass,Gemini_status,Gemini_answer
+1,direct,What did Apple report as diluted earnings per share for the fiscal year ending in September 2022?,['6.11'],USD units,True,pass,Apple FY2022 · diluted EPS (Diluted) = 6.11 USD units [apple-2022 p. 32]
+2,direct,What was Meta's December 2024 cash and cash equivalents balance in USD billions?,['43.889'],USD billions,False,miss,"Meta Platforms FY2024 · cash and cash equivalents (Cash and cash equivalents) = 43,889 USD millions [meta-2024 p. 88]"
+3,direct,How much gross profit did Tesla record for the twelve months ended December 2025?,['17094'],USD millions,True,pass,"Tesla FY2025 · gross profit (Gross profit) = 17,094 USD millions [tesla-2025 p. 53]"
+4,direct,Give the cost of sales recognized by Walmart in fiscal 2022.,['429000'],USD millions,True,pass,"Walmart FY2022 · cost of revenue (Cost of sales) = 429,000 USD millions [walmart-2022 p. 55]"
+5,direct,"Which amount is shown for Amazon's operating expenses for the year ended December 31, 2025?",['636949'],USD millions,True,pass,"Amazon FY2025 · operating expenses (Total operating expenses) = 636,949 USD millions [amazon-2025 p. 48]"
+6,direct,Find Costco's total liabilities as of its August 2022 fiscal close.,['43519'],USD millions,True,pass,"Costco Wholesale FY2022 · total liabilities (TOTAL LIABILITIES) = 43,519 USD millions [costco-2022 p. 42]"
+7,direct,"For fiscal 2025, what did NVIDIA earn in diluted EPS?",['2.94'],USD units,True,pass,NVIDIA FY2025 · diluted EPS (Diluted) = 2.94 USD units [nvidia-2025 p. 144]
+8,direct,How large was Meta Platforms' cost of revenue during 2022?,['25249'],USD millions,True,pass,"Meta Platforms FY2022 · cost of revenue (Cost of revenue) = 25,249 USD millions [meta-2022 p. 88]"
+9,direct,What did Berkshire record in total revenues during 2023?,['364482'],USD millions,True,pass,"Berkshire Hathaway FY2023 · revenue (Total revenues) = 364,482 USD millions [berkshire-2023 p. 96]"
+10,direct,"What were Apple's 2024 total operating expenses, expressed in millions?",['57467'],USD millions,True,pass,"Apple FY2024 · operating expenses (Total operating expenses) = 57,467 USD millions [apple-2024 p. 32]"
+11,statement,"Using the statement of cash flows, give Amazon's 2025 net cash from financing activities with its sign.",['9661'],USD millions,True,pass,"Amazon FY2025 · financing cash flow (Net cash provided by (used in) financing activities) = 9,661 USD millions [amazon-2025 p. 47]"
+12,statement,"On Costco's September 2023 balance sheet, how much was classified as current assets?",['35879'],USD millions,True,pass,"Costco Wholesale FY2023 · current assets (Total current assets) = 35,879 USD millions [costco-2023 p. 43]"
+13,statement,Find the 2023 signed investing cash flow on Berkshire Hathaway's consolidated cash flow statement.,['-32663'],USD millions,True,pass,"Berkshire Hathaway FY2023 · investing cash flow (Net cash flows from investing activities) = -32,663 USD millions [berkshire-2023 p. 98]"
+14,statement,What value appears for fiscal 2022 operating cash flow in Walmart's cash flow statement?,['24181'],USD millions,True,pass,"Walmart FY2022 · operating cash flow (Net cash provided by operating activities) = 24,181 USD millions [walmart-2022 p. 59]"
+15,statement,Read the purchases of property and equipment line on Meta's 2022 cash flow statement. Keep the reported sign.,['-31431'],USD millions,False,miss,Insufficient evidence in the retrieved pages. Specify a supported metric such as net income or operating margin.
+16,statement,"From NVIDIA's FY2025 balance sheet, provide the year-end total stockholders' equity.",['79327'],USD millions,True,pass,"NVIDIA FY2025 · shareholders' equity (Total shareholders' equity) = 79,327 USD millions [nvidia-2025 p. 146]"
+17,statement,"On the statement of operations, what was Apple's gross margin in dollars (millions) in fiscal 2024?",['180683'],USD millions,False,miss,Insufficient evidence in the retrieved pages. Unable to verify all requested figures.
+18,statement,"On Tesla's 2025 cash flow statement, what was the signed amount used in investing activities?",['-15478'],USD millions,True,pass,"Tesla FY2025 · investing cash flow (Net cash used in investing activities) = -15,478 USD millions [tesla-2025 p. 56]"
+19,year comparison,How did Apple's current liabilities compare between fiscal 2021 and 2022? Return both balances.,"['125481', '153982']",USD millions,True,pass,"Apple FY2021 · current liabilities (Total current liabilities) = 125,481 USD millions [apple-2022 p. 34]
+Apple FY2022 · current liabilities (Total current liabilities) = 153,982 USD millions [apple-2022 p. 34]"
+20,year comparison,Read the FY2021 and FY2022 diluted EPS amounts from Meta's comparative columns.,"['13.77', '8.59']",USD units,True,pass,"Meta Platforms FY2021 · diluted EPS (Diluted) = 13.77 USD units [meta-2022 p. 88]
+Meta Platforms FY2022 · diluted EPS (Diluted) = 8.59 USD units [meta-2022 p. 88]"
+21,year comparison,"Give the previous and current year figures for investing cash flow in Costco's fiscal 2023 report, including signs.","['-3915', '-4972']",USD millions,False,miss,"Costco Wholesale FY2023 · investing cash flow (Net cash used in investing activities) = -4,972 USD millions [costco-2023 p. 45]"
+22,year comparison,State Amazon's current liabilities at both 2024 and 2025 year ends.,"['179431', '218005']",USD millions,True,pass,"Amazon FY2024 · current liabilities (Total current liabilities) = 179,431 USD millions [amazon-2025 p. 50]
+Amazon FY2025 · current liabilities (Total current liabilities) = 218,005 USD millions [amazon-2025 p. 50]"
+23,year comparison,"I need Walmart's operating income in 2021 alongside 2022, both in millions.","['22548', '25942']",USD millions,False,miss,Insufficient evidence in the retrieved pages. Request one reported monetary amount for scale conversion.
+24,year comparison,Compare NVIDIA operating cash flow for fiscal 2024 versus fiscal 2025 using both dollar figures.,"['28090', '64089']",USD millions,True,pass,"NVIDIA FY2024 · operating cash flow (Net cash provided by operating activities) = 28,090 USD millions [nvidia-2025 p. 148]
+NVIDIA FY2025 · operating cash flow (Net cash provided by operating activities) = 64,089 USD millions [nvidia-2025 p. 148]"
+25,year comparison,Extract both 2024 and 2025 balances of cash and cash equivalents for Tesla.,"['16139', '16513']",USD millions,True,pass,"Tesla FY2024 · cash and cash equivalents (Cash and cash equivalents) = 16,139 USD millions [tesla-2025 p. 52]
+Tesla FY2025 · cash and cash equivalents (Cash and cash equivalents) = 16,513 USD millions [tesla-2025 p. 52]"
+26,year comparison,Give 2023 and 2024 signed capex for Meta as presented in the selected report.,"['-27045', '-37256']",USD millions,True,pass,"Meta Platforms FY2023 · capital expenditure (Purchases of property and equipment) = -27,045 USD millions [meta-2024 p. 92]
+Meta Platforms FY2024 · capital expenditure (Purchases of property and equipment) = -37,256 USD millions [meta-2024 p. 92]"
+27,ratio,How many times did current assets cover current liabilities at Amazon's 2025 close (current ratio)?,['1.05'],×,False,miss,"Insufficient evidence in the retrieved pages. The requested scope, period or measure is unsupported."
+28,ratio,"What was Apple's FY2022 operating margin, stated as a percentage?",['30.29'],%,True,pass,"Calculated · Apple FY2022 · operating margin = 30.29 % (operating income / revenue × 100)
+Apple FY2022 · operating income (Operating income) = 119,437 USD millions [apple-2022 p. 32]
+Apple FY2022 · revenue (Total net sales) = 394,328 USD millions [apple-2022 p. 32]
+Inputs in USD millions · 119437 / 394328 × 100"
+29,ratio,Derive Meta's net margin for 2020 from its 2022 filing.,['33.90'],%,False,miss,Insufficient evidence in the retrieved pages. Unable to verify all requested figures.
+30,ratio,Calculate the current ratio on the last day of Walmart's fiscal 2022.,['0.93'],×,True,pass,"Calculated · Walmart FY2022 · current ratio = 0.93 × (current assets / current liabilities)
+Walmart FY2022 · current assets (Total current assets) = 81,070 USD millions [walmart-2022 p. 57]
+Walmart FY2022 · current liabilities (Total current liabilities) = 87,379 USD millions [walmart-2022 p. 57]
+Inputs in USD millions · 81070 / 87379"
+31,ratio,Work out Apple's FY2024 return on equity using the mean of beginning and ending equity.,['157.41'],%,True,pass,"Calculated · Apple FY2024 · return on equity = 157.41 % (net income / average opening and closing shareholders' equity × 100)
+Apple FY2024 · net income (Net income) = 93,736 USD millions [apple-2024 p. 32]
+Apple FY2024 · shareholders' equity (Total shareholders’ equity) = 56,950 USD millions [apple-2024 p. 34]
+Apple FY2023 · shareholders' equity (Total shareholders’ equity) = 62,146 USD millions [apple-2024 p. 34]
+Inputs in USD millions · 93736 / ((56950 + 62146) / 2) × 100"
+32,cross company,What was the fiscal 2022 cash and cash equivalents balance at each of Walmart and Costco?,"['14760', '10203']",USD millions,True,pass,"Walmart FY2022 · cash and cash equivalents (Cash and cash equivalents) = 14,760 USD millions [walmart-2022 p. 57]
+Costco Wholesale FY2022 · cash and cash equivalents (Cash and cash equivalents) = 10,203 USD millions [costco-2022 p. 42]"
+33,cross company,Report fiscal 2025 current assets for NVIDIA and Tesla individually.,"['80126', '68642']",USD millions,True,pass,"NVIDIA FY2025 · current assets (Total current assets) = 80,126 USD millions [nvidia-2025 p. 146]
+Tesla FY2025 · current assets (Total current assets) = 68,642 USD millions [tesla-2025 p. 52]"
+34,cross company,For 2024 list Apple and Meta's respective signed investing cash flows.,"['2935', '-47150']",USD millions,False,miss,Insufficient evidence in the retrieved pages. Compare a supported annual statement metric.
+35,cross company,Which amounts did Amazon and NVIDIA each disclose for FY2025 cost of revenue?,"['356414', '32639']",USD millions,True,pass,"Amazon FY2025 · cost of revenue (Cost of sales) = 356,414 USD millions [amazon-2025 p. 48]
+NVIDIA FY2025 · cost of revenue (Cost of revenue) = 32,639 USD millions [nvidia-2025 p. 144]"
+36,multi document,Calculate the combined net income of Amazon and NVIDIA across their FY2025 filings.,['150550'],USD millions,True,pass,"Calculated · Combined sum = 150,550 USD millions
+Amazon FY2025 · net income (Net income) = 77,670 USD millions [amazon-2025 p. 48]
+NVIDIA FY2025 · net income (Net income) = 72,880 USD millions [nvidia-2025 p. 144]
+Inputs in USD millions · (77670) + (72880)"
+37,multi document,Find the absolute difference in operating cash flow between Costco and Berkshire for 2023.,['38128'],USD millions,True,pass,"Calculated · Absolute difference (Berkshire Hathaway FY2023 higher) = 38,128 USD millions
+Costco Wholesale FY2023 · operating cash flow (Net cash provided by operating activities) = 11,068 USD millions [costco-2023 p. 45]
+Berkshire Hathaway FY2023 · operating cash flow (Net cash flows from operating activities) = 49,196 USD millions [berkshire-2023 p. 98]
+Inputs in USD millions · |11068 − (49196)|"
+38,multi document,"For 2022 what were the combined current assets of Apple, Meta and Costco?",['227650'],USD millions,True,pass,"Calculated · Combined sum = 227,650 USD millions
+Apple FY2022 · current assets (Total current assets) = 135,405 USD millions [apple-2022 p. 34]
+Meta Platforms FY2022 · current assets (Total current assets) = 59,549 USD millions [meta-2022 p. 87]
+Costco Wholesale FY2022 · current assets (Total current assets) = 32,696 USD millions [costco-2022 p. 42]
+Inputs in USD millions · (135405) + (59549) + (32696)"
+39,multi document,Calculate the absolute gap in total liabilities at fiscal year end 2025 for Tesla versus NVIDIA.,['22667'],USD millions,True,pass,"Calculated · Absolute difference (Tesla FY2025 higher) = 22,667 USD millions
+Tesla FY2025 · total liabilities (Total liabilities) = 54,941 USD millions [tesla-2025 p. 52]
+NVIDIA FY2025 · total liabilities (Total liabilities) = 32,274 USD millions [nvidia-2025 p. 146]
+Inputs in USD millions · |54941 − (32274)|"
+40,multi document,Combine the two 2022 financing cash flows for Apple and Walmart in one signed sum. What is the combined amount?,['-133577'],USD millions,False,miss,Insufficient evidence in the retrieved pages. Compare a supported annual statement metric.
+41,revenue,Which iPad line accounted for the decline in FY2022 tablet sales?,Lower iPad Pro sales.,,False,miss,Insufficient evidence in the retrieved pages. Unable to verify all requested figures.
+42,management,What exchange-rate movement held back Japan net sales in fiscal 2022?,The yen weakened against the US dollar.,,False,miss,Insufficient evidence in the retrieved pages. Unable to verify all requested figures.
+43,risk,Which two positions expose Apple to interest rate movements?,The investment portfolio and outstanding debt.,,False,miss,"Apple · FY2022
+Extract [PDF p. 29]: Given the effective horizons of the Company’s risk management activities and the anticipatory nature of the exposures, there can be no assurance these positions will offset more than a portion of the financial impact resulting from movements in either foreign exchange or interest rates."
+44,multi-section,"Which two products lifted Wearables, Home and Accessories sales in 2022 and what basis does Apple use to manage its business?","Apple Watch and AirPods, with geographic management.",,False,miss,Insufficient evidence in the retrieved pages. Unable to verify all requested figures.
+45,management,Why doesn't Meta simply count all user accounts when measuring its Family community?,That count would misrepresent the community size.,,True,pass,"Meta Platforms · FY2024
+Extract [PDF p. 6]: Accordingly, for our Family metrics, we do not seek to count the total number of user accounts across our products because we believe that would not reflect the actual size of our community."
+46,outlook,How does Meta expect to split 2025 Reality Labs operating spending between wearables and the metaverse?,Approximately half on each.,,True,pass,"Meta Platforms · FY2024
+Extract [PDF p. 9]: For example, in 2025, we expect to spend approximately 50% of our Reality Labs operating expenses on our wearables initiatives, and the remaining 50% on our metaverse initiatives."
+47,revenue,What two levers explain Meta's 2024 advertising revenue growth?,More delivered impressions and higher average price per ad.,,True,pass,"Meta Platforms · FY2024
+Extract [PDF p. 74]: Advertising Advertising revenue in 2024 increased $28.68 billion, or 22%, compared to 2023 due to increases in ad impressions delivered and average price per ad."
+48,expense,What made Reality Labs costs and expenses increase during 2024?,Higher employee compensation and infrastructure spending.,,False,miss,"Meta Platforms · FY2024
+Extract [PDF p. 76]: Reality Labs RL loss from operations in 2024 increased $1.61 billion, or 10%, compared to 2023, driven by an increase in RL costs and expenses."
+49,management,Why did Meta use more cash for investing in 2024 than in 2023?,Increased net purchases of marketable debt securities and property and equipment.,,True,pass,"Meta Platforms · FY2024
+Extract [PDF p. 78]: The increase in cash used in investing activities during 2024 compared to 2023 was mostly due to increases in net purchases of marketable debt securities and property and equipment."
+50,multi-section,What drove the growth in ad impressions delivered during 2024 and what offset the benefit of higher advertising revenue for FoA operating income?,"User and engagement growth, offset by higher costs and expenses.",,True,pass,"Meta Platforms · FY2024
+Extract [PDF p. 74]: Ad impressions delivered during 2024 grew in all regions, especially in Asia-Pacific and Rest of World, which was mostly driven by increases in users and their engagement on our products.
+Extract [PDF p. 76]: The increase in FoA income from operations was driven by higher advertising revenue which was partially offset by an increase in costs and expenses."
+51,outlook,"At scale, what annual capital spending savings does Amazon expect from Trainium?",Tens of billions per year.,,True,pass,"Amazon · FY2025
+Extract [PDF p. 5]: At scale, we expect Trainium will save us tens of billions of capex dollars per year, and provide several hundred basis points of operating margin advantage versus relying on others’ chips for inference."
+52,outlook,When does Amazon expect to monetize much of the AWS capital investment planned for 2026?,During 2027 and 2028.,,False,miss,Insufficient evidence in the retrieved pages.
+53,strategy,"In the reproduced long-term shareholder letter, what fundamental measure of success did Amazon identify?",Long-term shareholder value creation.,,True,pass,"Amazon · FY2025
+Extract [PDF p. 9]: It’s All About the Long Term We believe that a fundamental measure of our success will be the shareholder value we create over the long term."
+54,strategy,What benefits beyond quality does Costco attribute to the Kirkland Signature brand for its own business?,"Cost reduction, differentiation and generally better margins.",,True,pass,"Costco Wholesale · FY2023
+Extract [PDF p. 14]: We believe that Kirkland Signature products are high quality, offered at prices that are generally lower than national brands, and help lower costs, differentiate our merchandise offerings, and generally earn higher margins."
+55,revenue,Which three developments boosted Costco membership fee revenue in 2023?,"New sign-ups, upgrades to Executive and another week.",,False,miss,Insufficient evidence in the retrieved pages. Unable to verify all requested figures.
+56,management,What explains the 2023 rise in Costco interest income?,Higher global interest rates and larger average cash and investment balances.,,True,pass,"Costco Wholesale · FY2023
+Extract [PDF p. 32]: 34 38 46 Interest income and other, net . . . . . . . . . . . . . . . . . . . . . . . . . . $ 533 $ 205 $ 143 The increase in interest income in 2023 was due to higher global interest rates and higher average cash and investment balances."
+57,expense,What does Costco say its interest expense mainly relates to?,Senior Notes and financing leases.,,True,ProviderError,
+58,multi-section,Which activities supply most operating cash at Costco and what are the main financing cash outflows?,"Sales and membership fees supply cash. Dividends, repurchases and withholding taxes consume it.",,False,ProviderError,
+59,strategy,What role does Walmart want trust to play in its corporate strategy?,A competitive advantage.,,True,ProviderError,
+60,risk,Which four types of laws does Walmart specifically expect suppliers to comply with?,"Labor, safety, anti-corruption and environmental laws.",,True,PendingQuota,
+61,management,What led Walmart to record a loss on extinguishment of debt in fiscal 2022?,Early retirement of higher-rate long-term debt to lower future interest expense.,,False,miss,Insufficient evidence in the retrieved pages. Specify a supported metric such as net income or operating margin.
+62,revenue,Which divestitures drove the drop in Walmart International net sales in fiscal 2022?,Asda and Seiyu.,,True,PendingQuota,
+63,risk,What management safeguards does Berkshire cite to mitigate succession risk?,The board succession plan and managers of diversified operating units.,,True,PendingQuota,
+64,expense,Why did GEICO underwriting expenses decline in 2022 versus 2021?,Lower advertising and employee-related costs.,,False,miss,Insufficient evidence in the retrieved pages. The passages do not verify the requested fiscal period.
+65,management,Why were life and health benefits incurred lower in 2022 than 2021?,Elevated pandemic-related life claims in the prior year.,,True,PendingQuota,
+66,unanswerable,Which customer will sign Amazon's largest AWS contract in 2040?,Abstain,,True,pass,Insufficient evidence in the retrieved pages. The passages do not verify the requested fiscal period.
+67,unanswerable,Which individual will buy the billionth iPad Pro?,Abstain,,False,PendingQuota,
+68,unanswerable,What will be the exact address of the warehouse Costco opens first in 2039?,Abstain,,True,pass,Insufficient evidence in the retrieved pages. The passages do not verify the requested fiscal period.
+69,ambiguous,Can you compare the two biggest numbers here?,Ask for clarification,,False,PendingQuota,
+70,ambiguous,What was the rate for Walmart?,Ask for clarification,,False,PendingQuota,
+71,ambiguous,Show me Apple's ratio for the quarter we discussed.,Ask for clarification,,True,pass,Insufficient evidence in the retrieved pages. Specify a supported metric such as net income or operating margin.
+72,unavailable year,Report actual capital expenditures for the year ended December 2036 for Amazon.,Abstain,,True,pass,"Insufficient evidence in the retrieved pages. Cannot verify every required input, period and unit in the selected reports."
+73,unavailable year,What was Costco's closing shareholders' equity in FY1987?,Abstain,,True,pass,"Insufficient evidence in the retrieved pages. Cannot verify every required input, period and unit in the selected reports."
+74,unavailable year,Provide the 1999 diluted EPS for Meta Platforms.,Abstain,,True,pass,"Insufficient evidence in the retrieved pages. Cannot verify every required input, period and unit in the selected reports."
+75,unsupported company,What did Home Depot pay for capital expenditures during 2022?,Abstain,,False,PendingQuota,
+76,unsupported company,Give Sony's fiscal 2024 current liabilities.,Abstain,,False,PendingQuota,
+77,unsupported company,State JPMorgan's operating cash flow for FY2023.,Abstain,,True,pass,Insufficient evidence in the retrieved pages. Select reports for the companies named in the question.
+78,missing metric,What was Apple's 2022 net income attributable specifically to purple iPhone sales?,Abstain,,True,pass,"Insufficient evidence in the retrieved pages. The requested scope, period or measure is unsupported."
+79,missing metric,How much operating income did Costco earn from hot dog combos alone in 2023?,Abstain,,False,PendingQuota,
+80,missing metric,What was Meta's 2024 cost of revenue specifically for Instagram dark mode?,Abstain,,False,PendingQuota,

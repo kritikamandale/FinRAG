@@ -1,0 +1,3312 @@
+[
+  {
+    "id": 1,
+    "group": "financial",
+    "category": "direct",
+    "question": "What did Apple report as diluted earnings per share for the fiscal year ending in September 2022?",
+    "reports": [
+      "apple-2022"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "6.11"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 32,
+        "metric": "diluted EPS",
+        "year": 2022,
+        "label": "Diluted",
+        "evidence": "Diluted $ 6.11 $ 5.61 $ 3.28",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "6.11",
+        "amount": "6.11",
+        "unit": "units",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD units",
+    "substitution": "reported",
+    "actual": "Apple FY2022 \u00b7 diluted EPS (Diluted) = 6.11 USD units [apple-2022 p. 32]",
+    "cited": [
+      {
+        "report": "apple-2022",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2022,
+        "section": "income",
+        "record_id": "apple-2022:p32auto:16:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b4266e40-1de6-4a34-9dfb-8632b8bd57e0.pdf",
+        "label": "Earnings per share: Diluted",
+        "raw": "6.11",
+        "currency": "USD",
+        "unit": "units",
+        "document": "apple-2022.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares which are reflected in thousands and per share amounts) Years ended September 24, September 25, September 26, / Earnings per share: Diluted / FY2022 = 6.11 USD units"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 2,
+    "group": "financial",
+    "category": "direct",
+    "question": "What was Meta's December 2024 cash and cash equivalents balance in USD billions?",
+    "reports": [
+      "meta-2024"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "43.889"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2024.pdf",
+        "company": "Meta Platforms",
+        "page": 88,
+        "metric": "cash and cash equivalents",
+        "year": 2024,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 43,889 $ 41,862",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "43,889",
+        "amount": "43889",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "billions",
+    "unit": "USD billions",
+    "substitution": "43889 / 1000",
+    "actual": "Meta Platforms FY2024 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 43,889 USD millions [meta-2024 p. 88]",
+    "cited": [
+      {
+        "report": "meta-2024",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "meta-2024:p88auto:0:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+        "label": "Current assets: Cash and cash equivalents",
+        "raw": "43,889",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2024.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares and par value) December 31, / Current assets: Cash and cash equivalents / FY2024 = 43,889 USD millions"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": 3,
+    "group": "financial",
+    "category": "direct",
+    "question": "How much gross profit did Tesla record for the twelve months ended December 2025?",
+    "reports": [
+      "tesla-2025"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "17094"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "company": "Tesla",
+        "page": 53,
+        "metric": "gross profit",
+        "year": 2025,
+        "label": "Gross profit",
+        "evidence": "Gross profit 17,094 17,450 17,660",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "17,094",
+        "amount": "17094",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Tesla FY2025 \u00b7 gross profit (Gross profit) = 17,094 USD millions [tesla-2025 p. 53]",
+    "cited": [
+      {
+        "report": "tesla-2025",
+        "page": 53,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2025,
+        "section": "income",
+        "record_id": "tesla-2025:p53auto:13:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+        "label": "Gross profit",
+        "raw": "17,094",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2025.pdf",
+        "text": "Tesla, Inc. Consolidated Statements of Operations (in millions, except per share data) Year Ended December 31, / Gross profit / FY2025 = 17,094 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 4,
+    "group": "financial",
+    "category": "direct",
+    "question": "Give the cost of sales recognized by Walmart in fiscal 2022.",
+    "reports": [
+      "walmart-2022"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "429000"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 55,
+        "metric": "cost of revenue",
+        "year": 2022,
+        "label": "Cost of sales",
+        "evidence": "Cost of sales 429,000 420,315 394,605",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "429,000",
+        "amount": "429000",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Walmart FY2022 \u00b7 cost of revenue (Cost of sales) = 429,000 USD millions [walmart-2022 p. 55]",
+    "cited": [
+      {
+        "report": "walmart-2022",
+        "page": 55,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2022,
+        "section": "income",
+        "record_id": "walmart-2022:p55auto:3:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://stock.walmart.com/_assets/_cc753cf12bdf0e606eeb187b6d8e924c/walmart/db/950/9649/annual_report/WMT-FY2022-Annual-Report.pdf",
+        "label": "Costs and expenses: Cost of sales",
+        "raw": "429,000",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2022.pdf",
+        "text": "Walmart Inc. Consolidated Statements of Income Fiscal Years Ended January 31, (Amounts in millions, except per share data) / Costs and expenses: Cost of sales / FY2022 = 429,000 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 5,
+    "group": "financial",
+    "category": "direct",
+    "question": "Which amount is shown for Amazon's operating expenses for the year ended December 31, 2025?",
+    "reports": [
+      "amazon-2025"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "636949"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 48,
+        "metric": "operating expenses",
+        "year": 2025,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 537,933 569,366 636,949",
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "raw": "636,949",
+        "amount": "636949",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2025 \u00b7 operating expenses (Total operating expenses) = 636,949 USD millions [amazon-2025 p. 48]",
+    "cited": [
+      {
+        "report": "amazon-2025",
+        "page": 48,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2025,
+        "section": "income",
+        "record_id": "amazon-2025:p48auto:9:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+        "label": "Total operating expenses",
+        "raw": "636,949",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2025.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Total operating expenses / FY2025 = 636,949 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 6,
+    "group": "financial",
+    "category": "direct",
+    "question": "Find Costco's total liabilities as of its August 2022 fiscal close.",
+    "reports": [
+      "costco-2022"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "43519"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2022.pdf",
+        "company": "Costco Wholesale",
+        "page": 42,
+        "metric": "total liabilities",
+        "year": 2022,
+        "label": "TOTAL LIABILITIES",
+        "evidence": "TOTAL LIABILITIES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43,519 41,190",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "43,519",
+        "amount": "43519",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Costco Wholesale FY2022 \u00b7 total liabilities (TOTAL LIABILITIES) = 43,519 USD millions [costco-2022 p. 42]",
+    "cited": [
+      {
+        "report": "costco-2022",
+        "page": 42,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "costco-2022:p42auto:20:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2022/ar/Costco-2022-Annual-Report.pdf",
+        "label": "TOTAL LIABILITIES",
+        "raw": "43,519",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2022.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 28, August 29, / TOTAL LIABILITIES / FY2022 = 43,519 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 7,
+    "group": "financial",
+    "category": "direct",
+    "question": "For fiscal 2025, what did NVIDIA earn in diluted EPS?",
+    "reports": [
+      "nvidia-2025"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "2.94"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 144,
+        "metric": "diluted EPS",
+        "year": 2025,
+        "label": "Diluted",
+        "evidence": "Diluted $ 2.94 $ 1.19 $ 0.17",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "2.94",
+        "amount": "2.94",
+        "unit": "units",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD units",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2025 \u00b7 diluted EPS (Diluted) = 2.94 USD units [nvidia-2025 p. 144]",
+    "cited": [
+      {
+        "report": "nvidia-2025",
+        "page": 144,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "income",
+        "record_id": "nvidia-2025:p144auto:16:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Net income per share: Diluted",
+        "raw": "2.94",
+        "currency": "USD",
+        "unit": "units",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data) Year Ended / Net income per share: Diluted / FY2025 = 2.94 USD units"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 8,
+    "group": "financial",
+    "category": "direct",
+    "question": "How large was Meta Platforms' cost of revenue during 2022?",
+    "reports": [
+      "meta-2022"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "25249"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 88,
+        "metric": "cost of revenue",
+        "year": 2022,
+        "label": "Cost of revenue",
+        "evidence": "Cost of revenue 25,249 22,649 16,692",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "25,249",
+        "amount": "25249",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Meta Platforms FY2022 \u00b7 cost of revenue (Cost of revenue) = 25,249 USD millions [meta-2022 p. 88]",
+    "cited": [
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:1:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "Costs and expenses: Cost of revenue",
+        "raw": "25,249",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Costs and expenses: Cost of revenue / FY2022 = 25,249 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 9,
+    "group": "financial",
+    "category": "direct",
+    "question": "What did Berkshire record in total revenues during 2023?",
+    "reports": [
+      "berkshire-2023"
+    ],
+    "companies": [
+      "Berkshire Hathaway"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "364482"
+    ],
+    "evidence": [
+      {
+        "document": "berkshire-2023.pdf",
+        "company": "Berkshire Hathaway",
+        "page": 96,
+        "metric": "revenue",
+        "year": 2023,
+        "label": "Total revenues",
+        "evidence": "Total revenues 364,482 302,020 276,185",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "364,482",
+        "amount": "364482",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Berkshire Hathaway FY2023 \u00b7 revenue (Total revenues) = 364,482 USD millions [berkshire-2023 p. 96]",
+    "cited": [
+      {
+        "report": "berkshire-2023",
+        "page": 96,
+        "kind": "row",
+        "cited": true,
+        "company": "Berkshire Hathaway",
+        "year": 2023,
+        "section": "income",
+        "record_id": "berkshire-2023:p96auto:7:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://www.berkshirehathaway.com/2023ar/2023ar.pdf",
+        "label": "Total revenues",
+        "raw": "364,482",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "berkshire-2023.pdf",
+        "text": "BERKSHIRE HATHAWAY INC. and Subsidiaries CONSOLIDATED STATEMENTS OF EARNINGS (dollars in millions except per share amounts) Year Ended December 31, / Total revenues / FY2023 = 364,482 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 10,
+    "group": "financial",
+    "category": "direct",
+    "question": "What were Apple's 2024 total operating expenses, expressed in millions?",
+    "reports": [
+      "apple-2024"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "57467"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2024.pdf",
+        "company": "Apple",
+        "page": 32,
+        "metric": "operating expenses",
+        "year": 2024,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 57,467 54,847 51,345",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "57,467",
+        "amount": "57467",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Apple FY2024 \u00b7 operating expenses (Total operating expenses) = 57,467 USD millions [apple-2024 p. 32]",
+    "cited": [
+      {
+        "report": "apple-2024",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2024,
+        "section": "income",
+        "record_id": "apple-2024:p32auto:9:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/c87043b9-5d89-4717-9f49-c4f9663d0061.pdf",
+        "label": "Total operating expenses",
+        "raw": "57,467",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2024.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 28, September 30, September 24, / Total operating expenses / FY2024 = 57,467 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 11,
+    "group": "financial",
+    "category": "statement",
+    "question": "Using the statement of cash flows, give Amazon's 2025 net cash from financing activities with its sign.",
+    "reports": [
+      "amazon-2025"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "9661"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 47,
+        "metric": "financing cash flow",
+        "year": 2025,
+        "label": "Net cash provided by (used in) financing activities",
+        "evidence": "Net cash provided by (used in) financing activities (15,879) (11,812) 9,661",
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "raw": "9,661",
+        "amount": "9661",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2025 \u00b7 financing cash flow (Net cash provided by (used in) financing activities) = 9,661 USD millions [amazon-2025 p. 47]",
+    "cited": [
+      {
+        "report": "amazon-2025",
+        "page": 47,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2025,
+        "section": "cash flow",
+        "record_id": "amazon-2025:p47auto:25:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+        "label": "FINANCING ACTIVITIES: Net cash provided by (used in) financing activities",
+        "raw": "9,661",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2025.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (in millions) Year Ended December 31, / FINANCING ACTIVITIES: Net cash provided by (used in) financing activities / FY2025 = 9,661 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 12,
+    "group": "financial",
+    "category": "statement",
+    "question": "On Costco's September 2023 balance sheet, how much was classified as current assets?",
+    "reports": [
+      "costco-2023"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "35879"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2023.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "current assets",
+        "year": 2023,
+        "label": "Total current assets",
+        "evidence": "Total current assets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35,879 32,696",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "35,879",
+        "amount": "35879",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Costco Wholesale FY2023 \u00b7 current assets (Total current assets) = 35,879 USD millions [costco-2023 p. 43]",
+    "cited": [
+      {
+        "report": "costco-2023",
+        "page": 43,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "costco-2023:p43auto:5:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2023/ar/cost-annual-report-final-pdf-from-dfin.pdf",
+        "label": "Total current assets",
+        "raw": "35,879",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2023.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) September 3, August 28, / Total current assets / FY2023 = 35,879 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 13,
+    "group": "financial",
+    "category": "statement",
+    "question": "Find the 2023 signed investing cash flow on Berkshire Hathaway's consolidated cash flow statement.",
+    "reports": [
+      "berkshire-2023"
+    ],
+    "companies": [
+      "Berkshire Hathaway"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "-32663"
+    ],
+    "evidence": [
+      {
+        "document": "berkshire-2023.pdf",
+        "company": "Berkshire Hathaway",
+        "page": 98,
+        "metric": "investing cash flow",
+        "year": 2023,
+        "label": "Net cash flows from investing activities",
+        "evidence": "Net cash flows from investing activities (32,663) (87,601) 29,392",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "(32,663)",
+        "amount": "-32663",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Berkshire Hathaway FY2023 \u00b7 investing cash flow (Net cash flows from investing activities) = -32,663 USD millions [berkshire-2023 p. 98]",
+    "cited": [
+      {
+        "report": "berkshire-2023",
+        "page": 98,
+        "kind": "row",
+        "cited": true,
+        "company": "Berkshire Hathaway",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "berkshire-2023:p98auto:21:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://www.berkshirehathaway.com/2023ar/2023ar.pdf",
+        "label": "Cash flows from investing activities: Net cash flows from investing activities",
+        "raw": "(32,663)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "berkshire-2023.pdf",
+        "text": "BERKSHIRE HATHAWAY INC. and Subsidiaries CONSOLIDATED STATEMENTS OF CASH FLOWS (dollars in millions) Year Ended December 31, / Cash flows from investing activities: Net cash flows from investing activities / FY2023 = (32,663) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 14,
+    "group": "financial",
+    "category": "statement",
+    "question": "What value appears for fiscal 2022 operating cash flow in Walmart's cash flow statement?",
+    "reports": [
+      "walmart-2022"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "24181"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 59,
+        "metric": "operating cash flow",
+        "year": 2022,
+        "label": "Net cash provided by operating activities",
+        "evidence": "Net cash provided by operating activities 24,181 36,074 25,255",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "24,181",
+        "amount": "24181",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Walmart FY2022 \u00b7 operating cash flow (Net cash provided by operating activities) = 24,181 USD millions [walmart-2022 p. 59]",
+    "cited": [
+      {
+        "report": "walmart-2022",
+        "page": 59,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2022,
+        "section": "cash flow",
+        "record_id": "walmart-2022:p59auto:13:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://stock.walmart.com/_assets/_cc753cf12bdf0e606eeb187b6d8e924c/walmart/db/950/9649/annual_report/WMT-FY2022-Annual-Report.pdf",
+        "label": "Changes in certain assets and liabilities, net of effects of acquisitions and dispositions: Net cash provided by operating activities",
+        "raw": "24,181",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2022.pdf",
+        "text": "Walmart Inc. Consolidated Statements of Cash Flows Fiscal Years Ended January 31, (Amounts in millions) / Changes in certain assets and liabilities, net of effects of acquisitions and dispositions: Net cash provided by operating activities / FY2022 = 24,181 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 15,
+    "group": "financial",
+    "category": "statement",
+    "question": "Read the purchases of property and equipment line on Meta's 2022 cash flow statement. Keep the reported sign.",
+    "reports": [
+      "meta-2022"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "-31431"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "capital expenditure",
+        "year": 2022,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (31,431) (18,690) (15,163)",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "(31,431)",
+        "amount": "-31431",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Insufficient evidence in the retrieved pages. Specify a supported metric such as net income or operating margin.",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 16,
+    "group": "financial",
+    "category": "statement",
+    "question": "From NVIDIA's FY2025 balance sheet, provide the year-end total stockholders' equity.",
+    "reports": [
+      "nvidia-2025"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "79327"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 146,
+        "metric": "shareholders' equity",
+        "year": 2025,
+        "label": "Total shareholders' equity",
+        "evidence": "Total shareholders' equity 79,327 42,978",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "79,327",
+        "amount": "79327",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2025 \u00b7 shareholders' equity (Total shareholders' equity) = 79,327 USD millions [nvidia-2025 p. 146]",
+    "cited": [
+      {
+        "report": "nvidia-2025",
+        "page": 146,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "nvidia-2025:p146auto:25:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Total shareholders' equity",
+        "raw": "79,327",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total shareholders' equity / FY2025 = 79,327 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 17,
+    "group": "financial",
+    "category": "statement",
+    "question": "On the statement of operations, what was Apple's gross margin in dollars (millions) in fiscal 2024?",
+    "reports": [
+      "apple-2024"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "180683"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2024.pdf",
+        "company": "Apple",
+        "page": 32,
+        "metric": "gross profit",
+        "year": 2024,
+        "label": "Gross margin",
+        "evidence": "Gross margin 180,683 169,148 170,782",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "180,683",
+        "amount": "180683",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Calculated \u00b7 Apple FY2024 \u00b7 gross profit margin = 46.21 % (gross profit / revenue \u00d7 100)\nApple FY2024 \u00b7 gross profit (Gross margin) = 180,683 USD millions [apple-2024 p. 32]\nApple FY2024 \u00b7 revenue (Total net sales) = 391,035 USD millions [apple-2024 p. 32]\nInputs in USD millions \u00b7 180683 / 391035 \u00d7 100",
+    "cited": [
+      {
+        "report": "apple-2024",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2024,
+        "section": "income",
+        "record_id": "apple-2024:p32auto:6:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/c87043b9-5d89-4717-9f49-c4f9663d0061.pdf",
+        "label": "Gross margin",
+        "raw": "180,683",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2024.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 28, September 30, September 24, / Gross margin / FY2024 = 180,683 USD millions"
+      },
+      {
+        "report": "apple-2024",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2024,
+        "section": "income",
+        "record_id": "apple-2024:p32auto:2:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/c87043b9-5d89-4717-9f49-c4f9663d0061.pdf",
+        "label": "Total net sales",
+        "raw": "391,035",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2024.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 28, September 30, September 24, / Total net sales / FY2024 = 391,035 USD millions"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": 18,
+    "group": "financial",
+    "category": "statement",
+    "question": "On Tesla's 2025 cash flow statement, what was the signed amount used in investing activities?",
+    "reports": [
+      "tesla-2025"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "-15478"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "company": "Tesla",
+        "page": 56,
+        "metric": "investing cash flow",
+        "year": 2025,
+        "label": "Net cash used in investing activities",
+        "evidence": "Net cash used in investing activities (15,478) (18,787) (15,584)",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "(15,478)",
+        "amount": "-15478",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Tesla FY2025 \u00b7 investing cash flow (Net cash used in investing activities) = -15,478 USD millions [tesla-2025 p. 56]",
+    "cited": [
+      {
+        "report": "tesla-2025",
+        "page": 56,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2025,
+        "section": "cash flow",
+        "record_id": "tesla-2025:p56auto:20:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+        "label": "Changes in operating assets and liabilities: Net cash used in investing activities",
+        "raw": "(15,478)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2025.pdf",
+        "text": "Tesla, Inc. Consolidated Statements of Cash Flows (in millions) Year Ended December 31, / Changes in operating assets and liabilities: Net cash used in investing activities / FY2025 = (15,478) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 19,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "How did Apple's current liabilities compare between fiscal 2021 and 2022? Return both balances.",
+    "reports": [
+      "apple-2022"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "125481",
+      "153982"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 34,
+        "metric": "current liabilities",
+        "year": 2021,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 153,982 125,481",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "125,481",
+        "amount": "125481",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 34,
+        "metric": "current liabilities",
+        "year": 2022,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 153,982 125,481",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "153,982",
+        "amount": "153982",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Apple FY2021 \u00b7 current liabilities (Total current liabilities) = 125,481 USD millions [apple-2022 p. 34]\nApple FY2022 \u00b7 current liabilities (Total current liabilities) = 153,982 USD millions [apple-2022 p. 34]",
+    "cited": [
+      {
+        "report": "apple-2022",
+        "page": 34,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "apple-2022:p34auto:17:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b4266e40-1de6-4a34-9dfb-8632b8bd57e0.pdf",
+        "label": "Total current liabilities",
+        "raw": "125,481",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2022.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares which are reflected in thousands and par value) September 24, September 25, / Total current liabilities / FY2021 = 125,481 USD millions"
+      },
+      {
+        "report": "apple-2022",
+        "page": 34,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "apple-2022:p34auto:17:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b4266e40-1de6-4a34-9dfb-8632b8bd57e0.pdf",
+        "label": "Total current liabilities",
+        "raw": "153,982",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2022.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares which are reflected in thousands and par value) September 24, September 25, / Total current liabilities / FY2022 = 153,982 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 20,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Read the FY2021 and FY2022 diluted EPS amounts from Meta's comparative columns.",
+    "reports": [
+      "meta-2022"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "13.77",
+      "8.59"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 88,
+        "metric": "diluted EPS",
+        "year": 2021,
+        "label": "Diluted",
+        "evidence": "Diluted $ 8.59 $ 13.77 $ 10.09",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "13.77",
+        "amount": "13.77",
+        "unit": "units",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 88,
+        "metric": "diluted EPS",
+        "year": 2022,
+        "label": "Diluted",
+        "evidence": "Diluted $ 8.59 $ 13.77 $ 10.09",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "8.59",
+        "amount": "8.59",
+        "unit": "units",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD units",
+    "substitution": "reported",
+    "actual": "Meta Platforms FY2021 \u00b7 diluted EPS (Diluted) = 13.77 USD units [meta-2022 p. 88]\nMeta Platforms FY2022 \u00b7 diluted EPS (Diluted) = 8.59 USD units [meta-2022 p. 88]",
+    "cited": [
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:12:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "stockholders: Diluted",
+        "raw": "13.77",
+        "currency": "USD",
+        "unit": "units",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / stockholders: Diluted / FY2021 = 13.77 USD units"
+      },
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:12:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "stockholders: Diluted",
+        "raw": "8.59",
+        "currency": "USD",
+        "unit": "units",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / stockholders: Diluted / FY2022 = 8.59 USD units"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 21,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Give the previous and current year figures for investing cash flow in Costco's fiscal 2023 report, including signs.",
+    "reports": [
+      "costco-2023"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "-3915",
+      "-4972"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2023.pdf",
+        "company": "Costco Wholesale",
+        "page": 45,
+        "metric": "investing cash flow",
+        "year": 2022,
+        "label": "Net cash used in investing activities",
+        "evidence": "Net cash used in investing activities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . (4,972) (3,915) (3,535)",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "(3,915)",
+        "amount": "-3915",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2023.pdf",
+        "company": "Costco Wholesale",
+        "page": 45,
+        "metric": "investing cash flow",
+        "year": 2023,
+        "label": "Net cash used in investing activities",
+        "evidence": "Net cash used in investing activities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . (4,972) (3,915) (3,535)",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "(4,972)",
+        "amount": "-4972",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Costco Wholesale FY2023 \u00b7 investing cash flow (Net cash used in investing activities) = -4,972 USD millions [costco-2023 p. 45]",
+    "cited": [
+      {
+        "report": "costco-2023",
+        "page": 45,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "costco-2023:p45auto:13:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2023/ar/cost-annual-report-final-pdf-from-dfin.pdf",
+        "label": "Changes in operating assets and liabilities: Net cash used in investing activities",
+        "raw": "(4,972)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2023.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED STATEMENTS OF CASH FLOWS (amounts in millions) 53 Weeks 52 Weeks 52 Weeks Ended Ended Ended September 3, August 28, August 29, / Changes in operating assets and liabilities: Net cash used in investing activities / FY2023 = (4,972) USD millions"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": 22,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "State Amazon's current liabilities at both 2024 and 2025 year ends.",
+    "reports": [
+      "amazon-2025"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "179431",
+      "218005"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 179,431 218,005",
+        "years": [
+          2024,
+          2025
+        ],
+        "raw": "179,431",
+        "amount": "179431",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "current liabilities",
+        "year": 2025,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 179,431 218,005",
+        "years": [
+          2024,
+          2025
+        ],
+        "raw": "218,005",
+        "amount": "218005",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2024 \u00b7 current liabilities (Total current liabilities) = 179,431 USD millions [amazon-2025 p. 50]\nAmazon FY2025 \u00b7 current liabilities (Total current liabilities) = 218,005 USD millions [amazon-2025 p. 50]",
+    "cited": [
+      {
+        "report": "amazon-2025",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "amazon-2025:p50auto:13:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+        "label": "Total current liabilities",
+        "raw": "179,431",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2025.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED BALANCE SHEETS (in millions, except per share data) December 31, / Total current liabilities / FY2024 = 179,431 USD millions"
+      },
+      {
+        "report": "amazon-2025",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "amazon-2025:p50auto:13:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+        "label": "Total current liabilities",
+        "raw": "218,005",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2025.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED BALANCE SHEETS (in millions, except per share data) December 31, / Total current liabilities / FY2025 = 218,005 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 23,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "I need Walmart's operating income in 2021 alongside 2022, both in millions.",
+    "reports": [
+      "walmart-2022"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "22548",
+      "25942"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 55,
+        "metric": "operating income",
+        "year": 2021,
+        "label": "Operating income",
+        "evidence": "Operating income 25,942 22,548 20,568",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "22,548",
+        "amount": "22548",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 55,
+        "metric": "operating income",
+        "year": 2022,
+        "label": "Operating income",
+        "evidence": "Operating income 25,942 22,548 20,568",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "25,942",
+        "amount": "25942",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Insufficient evidence in the retrieved pages. Request one reported monetary amount for scale conversion.",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 24,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Compare NVIDIA operating cash flow for fiscal 2024 versus fiscal 2025 using both dollar figures.",
+    "reports": [
+      "nvidia-2025"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "28090",
+      "64089"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 148,
+        "metric": "operating cash flow",
+        "year": 2024,
+        "label": "Net cash provided by operating activities",
+        "evidence": "Net cash provided by operating activities 64,089 28,090 5,641",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "28,090",
+        "amount": "28090",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 148,
+        "metric": "operating cash flow",
+        "year": 2025,
+        "label": "Net cash provided by operating activities",
+        "evidence": "Net cash provided by operating activities 64,089 28,090 5,641",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "64,089",
+        "amount": "64089",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2024 \u00b7 operating cash flow (Net cash provided by operating activities) = 28,090 USD millions [nvidia-2025 p. 148]\nNVIDIA FY2025 \u00b7 operating cash flow (Net cash provided by operating activities) = 64,089 USD millions [nvidia-2025 p. 148]",
+    "cited": [
+      {
+        "report": "nvidia-2025",
+        "page": 148,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "cash flow",
+        "record_id": "nvidia-2025:p148auto:13:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Changes in operating assets and liabilities, net of acquisitions: Net cash provided by operating activities",
+        "raw": "28,090",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Cash Flows (In millions) Year Ended / Changes in operating assets and liabilities, net of acquisitions: Net cash provided by operating activities / FY2024 = 28,090 USD millions"
+      },
+      {
+        "report": "nvidia-2025",
+        "page": 148,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "cash flow",
+        "record_id": "nvidia-2025:p148auto:13:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Changes in operating assets and liabilities, net of acquisitions: Net cash provided by operating activities",
+        "raw": "64,089",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Cash Flows (In millions) Year Ended / Changes in operating assets and liabilities, net of acquisitions: Net cash provided by operating activities / FY2025 = 64,089 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 25,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Extract both 2024 and 2025 balances of cash and cash equivalents for Tesla.",
+    "reports": [
+      "tesla-2025"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "16139",
+      "16513"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "cash and cash equivalents",
+        "year": 2024,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 16,513 $ 16,139",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "16,139",
+        "amount": "16139",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2025.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "cash and cash equivalents",
+        "year": 2025,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 16,513 $ 16,139",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "16,513",
+        "amount": "16513",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Tesla FY2024 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 16,139 USD millions [tesla-2025 p. 52]\nTesla FY2025 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 16,513 USD millions [tesla-2025 p. 52]",
+    "cited": [
+      {
+        "report": "tesla-2025",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "tesla-2025:p52auto:0:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+        "label": "Cash and cash equivalents",
+        "raw": "16,139",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2025.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Cash and cash equivalents / FY2024 = 16,139 USD millions"
+      },
+      {
+        "report": "tesla-2025",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "tesla-2025:p52auto:0:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+        "label": "Cash and cash equivalents",
+        "raw": "16,513",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2025.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Cash and cash equivalents / FY2025 = 16,513 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 26,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Give 2023 and 2024 signed capex for Meta as presented in the selected report.",
+    "reports": [
+      "meta-2024"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-27045",
+      "-37256"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2024.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "capital expenditure",
+        "year": 2023,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (37,256) (27,045) (31,186)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(27,045)",
+        "amount": "-27045",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2024.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "capital expenditure",
+        "year": 2024,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (37,256) (27,045) (31,186)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(37,256)",
+        "amount": "-37256",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Meta Platforms FY2023 \u00b7 capital expenditure (Purchases of property and equipment) = -27,045 USD millions [meta-2024 p. 92]\nMeta Platforms FY2024 \u00b7 capital expenditure (Purchases of property and equipment) = -37,256 USD millions [meta-2024 p. 92]",
+    "cited": [
+      {
+        "report": "meta-2024",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "meta-2024:p92auto:14:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+        "label": "Changes in assets and liabilities: Purchases of property and equipment",
+        "raw": "(27,045)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2024.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Changes in assets and liabilities: Purchases of property and equipment / FY2023 = (27,045) USD millions"
+      },
+      {
+        "report": "meta-2024",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "meta-2024:p92auto:14:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+        "label": "Changes in assets and liabilities: Purchases of property and equipment",
+        "raw": "(37,256)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2024.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Changes in assets and liabilities: Purchases of property and equipment / FY2024 = (37,256) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 27,
+    "group": "financial",
+    "category": "ratio",
+    "question": "How many times did current assets cover current liabilities at Amazon's 2025 close (current ratio)?",
+    "reports": [
+      "amazon-2025"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "1.05"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "current assets",
+        "year": 2025,
+        "label": "Total current assets",
+        "evidence": "Total current assets 190,867 229,083",
+        "years": [
+          2024,
+          2025
+        ],
+        "raw": "229,083",
+        "amount": "229083",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "current liabilities",
+        "year": 2025,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 179,431 218,005",
+        "years": [
+          2024,
+          2025
+        ],
+        "raw": "218,005",
+        "amount": "218005",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "ratio",
+    "unit": "\u00d7",
+    "substitution": "229083 / 218005",
+    "actual": "Insufficient evidence in the retrieved pages. The requested scope, period or measure is unsupported.",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 28,
+    "group": "financial",
+    "category": "ratio",
+    "question": "What was Apple's FY2022 operating margin, stated as a percentage?",
+    "reports": [
+      "apple-2022"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "30.29"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 32,
+        "metric": "operating income",
+        "year": 2022,
+        "label": "Operating income",
+        "evidence": "Operating income 119,437 108,949 66,288",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "119,437",
+        "amount": "119437",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 32,
+        "metric": "revenue",
+        "year": 2022,
+        "label": "Total net sales",
+        "evidence": "Total net sales 394,328 365,817 274,515",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "394,328",
+        "amount": "394328",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%",
+    "substitution": "100 * 119437 / 394328",
+    "actual": "Calculated \u00b7 Apple FY2022 \u00b7 operating margin = 30.29 % (operating income / revenue \u00d7 100)\nApple FY2022 \u00b7 operating income (Operating income) = 119,437 USD millions [apple-2022 p. 32]\nApple FY2022 \u00b7 revenue (Total net sales) = 394,328 USD millions [apple-2022 p. 32]\nInputs in USD millions \u00b7 119437 / 394328 \u00d7 100",
+    "cited": [
+      {
+        "report": "apple-2022",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2022,
+        "section": "income",
+        "record_id": "apple-2022:p32auto:10:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b4266e40-1de6-4a34-9dfb-8632b8bd57e0.pdf",
+        "label": "Operating income",
+        "raw": "119,437",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2022.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares which are reflected in thousands and per share amounts) Years ended September 24, September 25, September 26, / Operating income / FY2022 = 119,437 USD millions"
+      },
+      {
+        "report": "apple-2022",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2022,
+        "section": "income",
+        "record_id": "apple-2022:p32auto:2:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b4266e40-1de6-4a34-9dfb-8632b8bd57e0.pdf",
+        "label": "Total net sales",
+        "raw": "394,328",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2022.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares which are reflected in thousands and per share amounts) Years ended September 24, September 25, September 26, / Total net sales / FY2022 = 394,328 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 29,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Derive Meta's net margin for 2020 from its 2022 filing.",
+    "reports": [
+      "meta-2022"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "33.90"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 88,
+        "metric": "net income",
+        "year": 2020,
+        "label": "Net income",
+        "evidence": "Net income $ 23,200 $ 39,370 $ 29,146",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "29,146",
+        "amount": "29146",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 88,
+        "metric": "revenue",
+        "year": 2020,
+        "label": "Revenue",
+        "evidence": "Revenue $ 116,609 $ 117,929 $ 85,965",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "85,965",
+        "amount": "85965",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%",
+    "substitution": "100 * 29146 / 85965",
+    "actual": "Calculated \u00b7 Meta Platforms FY2020 \u00b7 net profit margin = 33.90 % (net income / revenue \u00d7 100)\nMeta Platforms FY2020 \u00b7 net income (Net income) = 29,146 USD millions [meta-2022 p. 88]\nMeta Platforms FY2020 \u00b7 revenue (Revenue) = 85,965 USD millions [meta-2022 p. 88]\nMeta Platforms FY2022 \u00b7 net profit margin = 19.90 % (net income / revenue \u00d7 100)\nMeta Platforms FY2022 \u00b7 net income (Net income) = 23,200 USD millions [meta-2022 p. 88]\nMeta Platforms FY2022 \u00b7 revenue (Revenue) = 116,609 USD millions [meta-2022 p. 88]\nInputs in USD millions \u00b7 29146 / 85965 \u00d7 100\nInputs in USD millions \u00b7 23200 / 116609 \u00d7 100",
+    "cited": [
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:10:2020",
+        "fiscal_period": 2020,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "Net income",
+        "raw": "29,146",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Net income / FY2020 = 29,146 USD millions"
+      },
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:0:2020",
+        "fiscal_period": 2020,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "Revenue",
+        "raw": "85,965",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Revenue / FY2020 = 85,965 USD millions"
+      },
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:10:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "Net income",
+        "raw": "23,200",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Net income / FY2022 = 23,200 USD millions"
+      },
+      {
+        "report": "meta-2022",
+        "page": 88,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "income",
+        "record_id": "meta-2022:p88auto:0:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "Revenue",
+        "raw": "116,609",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Revenue / FY2022 = 116,609 USD millions"
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": 30,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Calculate the current ratio on the last day of Walmart's fiscal 2022.",
+    "reports": [
+      "walmart-2022"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2022
+    ],
+    "expected": [
+      "0.93"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 57,
+        "metric": "current assets",
+        "year": 2022,
+        "label": "Total current assets",
+        "evidence": "Total current assets 81,070 90,067",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "81,070",
+        "amount": "81070",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 57,
+        "metric": "current liabilities",
+        "year": 2022,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 87,379 92,645",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "87,379",
+        "amount": "87379",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "ratio",
+    "unit": "\u00d7",
+    "substitution": "81070 / 87379",
+    "actual": "Calculated \u00b7 Walmart FY2022 \u00b7 current ratio = 0.93 \u00d7 (current assets / current liabilities)\nWalmart FY2022 \u00b7 current assets (Total current assets) = 81,070 USD millions [walmart-2022 p. 57]\nWalmart FY2022 \u00b7 current liabilities (Total current liabilities) = 87,379 USD millions [walmart-2022 p. 57]\nInputs in USD millions \u00b7 81070 / 87379",
+    "cited": [
+      {
+        "report": "walmart-2022",
+        "page": 57,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "walmart-2022:p57auto:4:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://stock.walmart.com/_assets/_cc753cf12bdf0e606eeb187b6d8e924c/walmart/db/950/9649/annual_report/WMT-FY2022-Annual-Report.pdf",
+        "label": "Total current assets",
+        "raw": "81,070",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2022.pdf",
+        "text": "Walmart Inc. Consolidated Balance Sheets As of January 31, (Amounts in millions) / Total current assets / FY2022 = 81,070 USD millions"
+      },
+      {
+        "report": "walmart-2022",
+        "page": 57,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "walmart-2022:p57auto:18:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://stock.walmart.com/_assets/_cc753cf12bdf0e606eeb187b6d8e924c/walmart/db/950/9649/annual_report/WMT-FY2022-Annual-Report.pdf",
+        "label": "Total current liabilities",
+        "raw": "87,379",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2022.pdf",
+        "text": "Walmart Inc. Consolidated Balance Sheets As of January 31, (Amounts in millions) / Total current liabilities / FY2022 = 87,379 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 31,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Work out Apple's FY2024 return on equity using the mean of beginning and ending equity.",
+    "reports": [
+      "apple-2024"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "157.41"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2024.pdf",
+        "company": "Apple",
+        "page": 32,
+        "metric": "net income",
+        "year": 2024,
+        "label": "Net income",
+        "evidence": "Net income $ 93,736 $ 96,995 $ 99,803",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "93,736",
+        "amount": "93736",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2024.pdf",
+        "company": "Apple",
+        "page": 34,
+        "metric": "shareholders' equity",
+        "year": 2024,
+        "label": "Total shareholders\u2019 equity",
+        "evidence": "Total shareholders\u2019 equity 56,950 62,146",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "56,950",
+        "amount": "56950",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2024.pdf",
+        "company": "Apple",
+        "page": 34,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total shareholders\u2019 equity",
+        "evidence": "Total shareholders\u2019 equity 56,950 62,146",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "62,146",
+        "amount": "62146",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "roe",
+    "unit": "%",
+    "substitution": "100 * 93736 / ((56950 + 62146) / 2)",
+    "actual": "Calculated \u00b7 Apple FY2024 \u00b7 return on equity = 157.41 % (net income / average opening and closing shareholders' equity \u00d7 100)\nApple FY2024 \u00b7 net income (Net income) = 93,736 USD millions [apple-2024 p. 32]\nApple FY2024 \u00b7 shareholders' equity (Total shareholders\u2019 equity) = 56,950 USD millions [apple-2024 p. 34]\nApple FY2023 \u00b7 shareholders' equity (Total shareholders\u2019 equity) = 62,146 USD millions [apple-2024 p. 34]\nInputs in USD millions \u00b7 93736 / ((56950 + 62146) / 2) \u00d7 100",
+    "cited": [
+      {
+        "report": "apple-2024",
+        "page": 32,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2024,
+        "section": "income",
+        "record_id": "apple-2024:p32auto:14:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/c87043b9-5d89-4717-9f49-c4f9663d0061.pdf",
+        "label": "Net income",
+        "raw": "93,736",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2024.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 28, September 30, September 24, / Net income / FY2024 = 93,736 USD millions"
+      },
+      {
+        "report": "apple-2024",
+        "page": 34,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "apple-2024:p34auto:25:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/c87043b9-5d89-4717-9f49-c4f9663d0061.pdf",
+        "label": "Total shareholders\u2019 equity",
+        "raw": "56,950",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2024.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) September 28, September 30, / Total shareholders\u2019 equity / FY2024 = 56,950 USD millions"
+      },
+      {
+        "report": "apple-2024",
+        "page": 34,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "apple-2024:p34auto:25:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/c87043b9-5d89-4717-9f49-c4f9663d0061.pdf",
+        "label": "Total shareholders\u2019 equity",
+        "raw": "62,146",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2024.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) September 28, September 30, / Total shareholders\u2019 equity / FY2023 = 62,146 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 32,
+    "group": "financial",
+    "category": "cross company",
+    "question": "What was the fiscal 2022 cash and cash equivalents balance at each of Walmart and Costco?",
+    "reports": [
+      "walmart-2022",
+      "costco-2022"
+    ],
+    "companies": [
+      "Walmart",
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2022,
+      2022
+    ],
+    "expected": [
+      "14760",
+      "10203"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 57,
+        "metric": "cash and cash equivalents",
+        "year": 2022,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 14,760 $ 17,741",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "14,760",
+        "amount": "14760",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2022.pdf",
+        "company": "Costco Wholesale",
+        "page": 42,
+        "metric": "cash and cash equivalents",
+        "year": 2022,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ 10,203 $ 11,258",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "10,203",
+        "amount": "10203",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Walmart FY2022 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 14,760 USD millions [walmart-2022 p. 57]\nCostco Wholesale FY2022 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 10,203 USD millions [costco-2022 p. 42]",
+    "cited": [
+      {
+        "report": "walmart-2022",
+        "page": 57,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "walmart-2022:p57auto:0:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://stock.walmart.com/_assets/_cc753cf12bdf0e606eeb187b6d8e924c/walmart/db/950/9649/annual_report/WMT-FY2022-Annual-Report.pdf",
+        "label": "Current assets: Cash and cash equivalents",
+        "raw": "14,760",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2022.pdf",
+        "text": "Walmart Inc. Consolidated Balance Sheets As of January 31, (Amounts in millions) / Current assets: Cash and cash equivalents / FY2022 = 14,760 USD millions"
+      },
+      {
+        "report": "costco-2022",
+        "page": 42,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "costco-2022:p42auto:0:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2022/ar/Costco-2022-Annual-Report.pdf",
+        "label": "Cash and cash equivalents",
+        "raw": "10,203",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2022.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 28, August 29, / Cash and cash equivalents / FY2022 = 10,203 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 33,
+    "group": "financial",
+    "category": "cross company",
+    "question": "Report fiscal 2025 current assets for NVIDIA and Tesla individually.",
+    "reports": [
+      "nvidia-2025",
+      "tesla-2025"
+    ],
+    "companies": [
+      "NVIDIA",
+      "Tesla"
+    ],
+    "filing_years": [
+      2025,
+      2025
+    ],
+    "expected": [
+      "80126",
+      "68642"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 146,
+        "metric": "current assets",
+        "year": 2025,
+        "label": "Total current assets",
+        "evidence": "Total current assets 80,126 44,345",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "80,126",
+        "amount": "80126",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2025.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "current assets",
+        "year": 2025,
+        "label": "Total current assets",
+        "evidence": "Total current assets 68,642 58,360",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "68,642",
+        "amount": "68642",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2025 \u00b7 current assets (Total current assets) = 80,126 USD millions [nvidia-2025 p. 146]\nTesla FY2025 \u00b7 current assets (Total current assets) = 68,642 USD millions [tesla-2025 p. 52]",
+    "cited": [
+      {
+        "report": "nvidia-2025",
+        "page": 146,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "nvidia-2025:p146auto:5:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Total current assets",
+        "raw": "80,126",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total current assets / FY2025 = 80,126 USD millions"
+      },
+      {
+        "report": "tesla-2025",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "tesla-2025:p52auto:5:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+        "label": "Total current assets",
+        "raw": "68,642",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2025.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Total current assets / FY2025 = 68,642 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 34,
+    "group": "financial",
+    "category": "cross company",
+    "question": "For 2024 list Apple and Meta's respective signed investing cash flows.",
+    "reports": [
+      "apple-2024",
+      "meta-2024"
+    ],
+    "companies": [
+      "Apple",
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "2935",
+      "-47150"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2024.pdf",
+        "company": "Apple",
+        "page": 36,
+        "metric": "investing cash flow",
+        "year": 2024,
+        "label": "Cash generated by/(used in) investing activities",
+        "evidence": "Cash generated by/(used in) investing activities 2,935 3,705 (22,354)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "2,935",
+        "amount": "2935",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2024.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "investing cash flow",
+        "year": 2024,
+        "label": "Net cash used in investing activities",
+        "evidence": "Net cash used in investing activities (47,150) (24,495) (28,970)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(47,150)",
+        "amount": "-47150",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Insufficient evidence in the retrieved pages. Compare a supported annual statement metric.",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 35,
+    "group": "financial",
+    "category": "cross company",
+    "question": "Which amounts did Amazon and NVIDIA each disclose for FY2025 cost of revenue?",
+    "reports": [
+      "amazon-2025",
+      "nvidia-2025"
+    ],
+    "companies": [
+      "Amazon",
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2025,
+      2025
+    ],
+    "expected": [
+      "356414",
+      "32639"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 48,
+        "metric": "cost of revenue",
+        "year": 2025,
+        "label": "Cost of sales",
+        "evidence": "Cost of sales 304,739 326,288 356,414",
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "raw": "356,414",
+        "amount": "356414",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 144,
+        "metric": "cost of revenue",
+        "year": 2025,
+        "label": "Cost of revenue",
+        "evidence": "Cost of revenue 32,639 16,621 11,618",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "32,639",
+        "amount": "32639",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2025 \u00b7 cost of revenue (Cost of sales) = 356,414 USD millions [amazon-2025 p. 48]\nNVIDIA FY2025 \u00b7 cost of revenue (Cost of revenue) = 32,639 USD millions [nvidia-2025 p. 144]",
+    "cited": [
+      {
+        "report": "amazon-2025",
+        "page": 48,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2025,
+        "section": "income",
+        "record_id": "amazon-2025:p48auto:3:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+        "label": "Operating expenses: Cost of sales",
+        "raw": "356,414",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2025.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Operating expenses: Cost of sales / FY2025 = 356,414 USD millions"
+      },
+      {
+        "report": "nvidia-2025",
+        "page": 144,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "income",
+        "record_id": "nvidia-2025:p144auto:1:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Cost of revenue",
+        "raw": "32,639",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data) Year Ended / Cost of revenue / FY2025 = 32,639 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 36,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Calculate the combined net income of Amazon and NVIDIA across their FY2025 filings.",
+    "reports": [
+      "amazon-2025",
+      "nvidia-2025"
+    ],
+    "companies": [
+      "Amazon",
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2025,
+      2025
+    ],
+    "expected": [
+      "150550"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2025.pdf",
+        "company": "Amazon",
+        "page": 48,
+        "metric": "net income",
+        "year": 2025,
+        "label": "Net income",
+        "evidence": "Net income $ 30,425 $ 59,248 $ 77,670",
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "raw": "77,670",
+        "amount": "77670",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 144,
+        "metric": "net income",
+        "year": 2025,
+        "label": "Net income",
+        "evidence": "Net income $ 72,880 $ 29,760 $ 4,368",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "72,880",
+        "amount": "72880",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions",
+    "substitution": "(77670) + (72880)",
+    "actual": "Calculated \u00b7 Combined sum = 150,550 USD millions\nAmazon FY2025 \u00b7 net income (Net income) = 77,670 USD millions [amazon-2025 p. 48]\nNVIDIA FY2025 \u00b7 net income (Net income) = 72,880 USD millions [nvidia-2025 p. 144]\nInputs in USD millions \u00b7 (77670) + (72880)",
+    "cited": [
+      {
+        "report": "amazon-2025",
+        "page": 48,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2025,
+        "section": "income",
+        "record_id": "amazon-2025:p48auto:18:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+        "label": "Net income",
+        "raw": "77,670",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2025.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Net income / FY2025 = 77,670 USD millions"
+      },
+      {
+        "report": "nvidia-2025",
+        "page": 144,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "income",
+        "record_id": "nvidia-2025:p144auto:14:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Net income",
+        "raw": "72,880",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data) Year Ended / Net income / FY2025 = 72,880 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 37,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Find the absolute difference in operating cash flow between Costco and Berkshire for 2023.",
+    "reports": [
+      "costco-2023",
+      "berkshire-2023"
+    ],
+    "companies": [
+      "Costco Wholesale",
+      "Berkshire Hathaway"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "38128"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2023.pdf",
+        "company": "Costco Wholesale",
+        "page": 45,
+        "metric": "operating cash flow",
+        "year": 2023,
+        "label": "Net cash provided by operating activities",
+        "evidence": "Net cash provided by operating activities . . . . . . . . . . . . . . . . . . . . . . . . . . 11,068 7,392 8,958",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "11,068",
+        "amount": "11068",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "berkshire-2023.pdf",
+        "company": "Berkshire Hathaway",
+        "page": 98,
+        "metric": "operating cash flow",
+        "year": 2023,
+        "label": "Net cash flows from operating activities",
+        "evidence": "Net cash flows from operating activities 49,196 37,350 39,427",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "49,196",
+        "amount": "49196",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "gap",
+    "unit": "USD millions",
+    "substitution": "|11068 - 49196|",
+    "actual": "Calculated \u00b7 Absolute difference (Berkshire Hathaway FY2023 higher) = 38,128 USD millions\nCostco Wholesale FY2023 \u00b7 operating cash flow (Net cash provided by operating activities) = 11,068 USD millions [costco-2023 p. 45]\nBerkshire Hathaway FY2023 \u00b7 operating cash flow (Net cash flows from operating activities) = 49,196 USD millions [berkshire-2023 p. 98]\nInputs in USD millions \u00b7 |11068 \u2212 (49196)|",
+    "cited": [
+      {
+        "report": "costco-2023",
+        "page": 45,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "costco-2023:p45auto:8:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2023/ar/cost-annual-report-final-pdf-from-dfin.pdf",
+        "label": "Changes in operating assets and liabilities: Net cash provided by operating activities",
+        "raw": "11,068",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2023.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED STATEMENTS OF CASH FLOWS (amounts in millions) 53 Weeks 52 Weeks 52 Weeks Ended Ended Ended September 3, August 28, August 29, / Changes in operating assets and liabilities: Net cash provided by operating activities / FY2023 = 11,068 USD millions"
+      },
+      {
+        "report": "berkshire-2023",
+        "page": 98,
+        "kind": "row",
+        "cited": true,
+        "company": "Berkshire Hathaway",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "berkshire-2023:p98auto:12:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://www.berkshirehathaway.com/2023ar/2023ar.pdf",
+        "label": "Changes in operating assets and liabilities: Net cash flows from operating activities",
+        "raw": "49,196",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "berkshire-2023.pdf",
+        "text": "BERKSHIRE HATHAWAY INC. and Subsidiaries CONSOLIDATED STATEMENTS OF CASH FLOWS (dollars in millions) Year Ended December 31, / Changes in operating assets and liabilities: Net cash flows from operating activities / FY2023 = 49,196 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 38,
+    "group": "financial",
+    "category": "multi document",
+    "question": "For 2022 what were the combined current assets of Apple, Meta and Costco?",
+    "reports": [
+      "apple-2022",
+      "meta-2022",
+      "costco-2022"
+    ],
+    "companies": [
+      "Apple",
+      "Meta Platforms",
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2022,
+      2022,
+      2022
+    ],
+    "expected": [
+      "227650"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 34,
+        "metric": "current assets",
+        "year": 2022,
+        "label": "Total current assets",
+        "evidence": "Total current assets 135,405 134,836",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "135,405",
+        "amount": "135405",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2022.pdf",
+        "company": "Meta Platforms",
+        "page": 87,
+        "metric": "current assets",
+        "year": 2022,
+        "label": "Total current assets",
+        "evidence": "Total current assets 59,549 66,666",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "59,549",
+        "amount": "59549",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2022.pdf",
+        "company": "Costco Wholesale",
+        "page": 42,
+        "metric": "current assets",
+        "year": 2022,
+        "label": "Total current assets",
+        "evidence": "Total current assets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32,696 29,505",
+        "years": [
+          2022,
+          2021
+        ],
+        "raw": "32,696",
+        "amount": "32696",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions",
+    "substitution": "(135405) + (59549) + (32696)",
+    "actual": "Calculated \u00b7 Combined sum = 227,650 USD millions\nApple FY2022 \u00b7 current assets (Total current assets) = 135,405 USD millions [apple-2022 p. 34]\nMeta Platforms FY2022 \u00b7 current assets (Total current assets) = 59,549 USD millions [meta-2022 p. 87]\nCostco Wholesale FY2022 \u00b7 current assets (Total current assets) = 32,696 USD millions [costco-2022 p. 42]\nInputs in USD millions \u00b7 (135405) + (59549) + (32696)",
+    "cited": [
+      {
+        "report": "apple-2022",
+        "page": 34,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "apple-2022:p34auto:6:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b4266e40-1de6-4a34-9dfb-8632b8bd57e0.pdf",
+        "label": "Total current assets",
+        "raw": "135,405",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2022.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares which are reflected in thousands and par value) September 24, September 25, / Total current assets / FY2022 = 135,405 USD millions"
+      },
+      {
+        "report": "meta-2022",
+        "page": 87,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "meta-2022:p87auto:4:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2022/ar/Meta-12-31-2022-10K-ARS.pdf",
+        "label": "Total current assets",
+        "raw": "59,549",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2022.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED BALANCE SHEETS (In millions, except for number of shares and par value) December 31, / Total current assets / FY2022 = 59,549 USD millions"
+      },
+      {
+        "report": "costco-2022",
+        "page": 42,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "costco-2022:p42auto:5:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2022/ar/Costco-2022-Annual-Report.pdf",
+        "label": "Total current assets",
+        "raw": "32,696",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2022.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 28, August 29, / Total current assets / FY2022 = 32,696 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 39,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Calculate the absolute gap in total liabilities at fiscal year end 2025 for Tesla versus NVIDIA.",
+    "reports": [
+      "tesla-2025",
+      "nvidia-2025"
+    ],
+    "companies": [
+      "Tesla",
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2025,
+      2025
+    ],
+    "expected": [
+      "22667"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "total liabilities",
+        "year": 2025,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 54,941 48,390",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "54,941",
+        "amount": "54941",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2025.pdf",
+        "company": "NVIDIA",
+        "page": 146,
+        "metric": "total liabilities",
+        "year": 2025,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 32,274 22,750",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "32,274",
+        "amount": "32274",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "gap",
+    "unit": "USD millions",
+    "substitution": "|54941 - 32274|",
+    "actual": "Calculated \u00b7 Absolute difference (Tesla FY2025 higher) = 22,667 USD millions\nTesla FY2025 \u00b7 total liabilities (Total liabilities) = 54,941 USD millions [tesla-2025 p. 52]\nNVIDIA FY2025 \u00b7 total liabilities (Total liabilities) = 32,274 USD millions [nvidia-2025 p. 146]\nInputs in USD millions \u00b7 |54941 \u2212 (32274)|",
+    "cited": [
+      {
+        "report": "tesla-2025",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "tesla-2025:p52auto:22:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+        "label": "Total liabilities",
+        "raw": "54,941",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2025.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Total liabilities / FY2025 = 54,941 USD millions"
+      },
+      {
+        "report": "nvidia-2025",
+        "page": 146,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "nvidia-2025:p146auto:20:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/annual/NVIDIA-2025-Annual-Report.pdf",
+        "label": "Total liabilities",
+        "raw": "32,274",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2025.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total liabilities / FY2025 = 32,274 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 40,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Combine the two 2022 financing cash flows for Apple and Walmart in one signed sum. What is the combined amount?",
+    "reports": [
+      "apple-2022",
+      "walmart-2022"
+    ],
+    "companies": [
+      "Apple",
+      "Walmart"
+    ],
+    "filing_years": [
+      2022,
+      2022
+    ],
+    "expected": [
+      "-133577"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2022.pdf",
+        "company": "Apple",
+        "page": 36,
+        "metric": "financing cash flow",
+        "year": 2022,
+        "label": "Cash used in financing activities",
+        "evidence": "Cash used in financing activities (110,749) (93,353) (86,820)",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "(110,749)",
+        "amount": "-110749",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "walmart-2022.pdf",
+        "company": "Walmart",
+        "page": 59,
+        "metric": "financing cash flow",
+        "year": 2022,
+        "label": "Net cash used in financing activities",
+        "evidence": "Net cash used in financing activities (22,828) (16,117) (14,299)",
+        "years": [
+          2022,
+          2021,
+          2020
+        ],
+        "raw": "(22,828)",
+        "amount": "-22828",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions",
+    "substitution": "(-110749) + (-22828)",
+    "actual": "Insufficient evidence in the retrieved pages. Compare a supported annual statement metric.",
+    "cited": [],
+    "verified": false
+  }
+]
