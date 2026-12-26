@@ -152,5 +152,3 @@ $env:FINRAG_LIVE = '1'
 .\.venv\Scripts\python.exe -m pytest tests/test_berkshire_live.py -q -s
 Remove-Item Env:FINRAG_LIVE
 ```
-#   F i n R A G  
- 
