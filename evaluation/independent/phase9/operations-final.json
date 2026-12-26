@@ -1,0 +1,82 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "cores": 12,
+  "versions": {
+    "langchain-core": "1.9.6",
+    "langchain-google-genai": "4.6.1",
+    "onnxruntime": "1.32.0",
+    "faiss-cpu": "1.16.1",
+    "fastapi": "0.168.4",
+    "pymupdf": "2.3",
+    "psutil": "7.2.2"
+  },
+  "large": {
+    "child_peak_MiB": 797.4,
+    "wall": 121.969,
+    "workers": 1,
+    "median": 121967.844,
+    "p95": 121967.844,
+    "peakMiB": 164.6,
+    "cpu_percent": 0.47,
+    "rows": [
+      {
+        "case": "walmart-2024",
+        "ms": 121967.844,
+        "result": {
+          "status": 201,
+          "id": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+          "name": "walmart-2024",
+          "year": null,
+          "source": null,
+          "pages": 180,
+          "chunks": 693,
+          "tables": 14,
+          "tableRows": 168
+        }
+      }
+    ]
+  },
+  "duplicate": {
+    "child_peak_MiB": 0.0,
+    "wall": 0.227,
+    "workers": 2,
+    "median": 200.73399999999998,
+    "p95": 224.32,
+    "peakMiB": 192.1,
+    "cpu_percent": 9.73,
+    "rows": [
+      {
+        "case": "walmart-2024",
+        "ms": 177.148,
+        "result": {
+          "status": 201,
+          "id": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+          "name": "walmart-2024",
+          "year": null,
+          "source": null,
+          "pages": 180,
+          "chunks": 693,
+          "tables": 14,
+          "tableRows": 168
+        }
+      },
+      {
+        "case": "walmart-2024",
+        "ms": 224.32,
+        "result": {
+          "status": 201,
+          "id": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+          "name": "walmart-2024",
+          "year": null,
+          "source": null,
+          "pages": 180,
+          "chunks": 693,
+          "tables": 14,
+          "tableRows": 168
+        }
+      }
+    ]
+  },
+  "builds": 1
+}

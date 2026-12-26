@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test"
+
+test.beforeEach(async ({ page }) => {
+  const key = process.env.FINRAG_E2E_KEY
+  if (!key) return
+  await page.goto("/")
+  await page.getByLabel("Username").fill("browsercheck")
+  await page.getByLabel("Access key").fill(key)
+  await page.getByRole("button", {name:"Sign in"}).click()
+  await expect(page.getByLabel("Company",{exact:true})).toBeVisible({timeout:20000})
+})
+
+test("search, select, compare, verify evidence and return to benchmark", async ({ page }) => {
+  await page.goto("/")
+  const search = page.getByLabel("Find a report")
+  await search.fill("Apple 2025")
+  await page.locator(".docs button").first().click()
+  await expect(page.getByLabel("Company", {exact:true})).toHaveValue("Apple")
+  await page.getByLabel("Answer mode").selectOption("local")
+  await page.getByLabel("Fiscal year").selectOption("apple-2024")
+  await page.getByLabel("Compare another report").selectOption("apple-2025")
+  await page.getByRole("button",{name:/Compare revenue/}).click()
+  await expect(page.locator(".answer")).toContainText("391,035")
+  await expect(page.locator(".answer")).toContainText("416,161")
+  await expect(page.locator(".answer a").nth(1)).toHaveAttribute("href","/api/reports/apple-2025/pdf#page=32")
+  await page.locator("summary").first().click()
+  await expect(page.locator(".hit").first()).toContainText("apple-2024.pdf")
+  await page.getByRole("button",{name:"New chat"}).click()
+  await page.getByLabel("Compare another report").selectOption("amazon-2024")
+  await page.getByRole("button",{name:/Compare revenue/}).click()
+  await expect(page.locator(".answer")).toContainText("637,959")
+  await expect(page.locator(".answer a").nth(1)).toHaveAttribute("href","/api/reports/amazon-2024/pdf#page=49")
+  await page.getByRole("button",{name:"New chat"}).click()
+  await page.getByLabel("Question",{exact:true}).fill("What was revenue in FY2031?")
+  await page.getByRole("button",{name:"Send question"}).click()
+  await expect(page.locator(".answer")).toContainText("Insufficient evidence")
+  await expect(page.locator(".answer a")).toHaveCount(0)
+  await page.getByRole("button",{name:"Benchmarks"}).click()
+  await expect(page.locator(".bench details")).toHaveCount(20)
+})
+
+test("mobile company and fiscal year selection",async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto("/")
+  await page.getByLabel("Company",{exact:true}).selectOption("Walmart")
+  await page.getByLabel("Fiscal year").selectOption("walmart-2025")
+  await expect(page.locator(".hero h1")).toHaveText("Walmart")
+  await expect(page.locator(".hero small")).toContainText("2025")
+  await expect(page.getByLabel("Compare another report")).toBeVisible()
+})
+
+test("adaptive inputs and narrative evidence",async({page})=>{
+  await page.goto("/")
+  await page.getByLabel("Company",{exact:true}).selectOption("Apple")
+  await page.getByLabel("Fiscal year").selectOption("apple-2025")
+  await page.getByLabel("Answer mode").selectOption("local")
+  async function ask(text:string){
+    await page.getByLabel("Question",{exact:true}).fill(text)
+    await page.getByRole("button",{name:"Send question"}).click()
+  }
+  await ask("Calculate Apple's current ratio")
+  await expect(page.locator(".answer").last()).toContainText("current assets / current liabilities")
+  await expect(page.locator(".answer a")).toHaveCount(2)
+  await page.locator("summary").last().click()
+  await expect(page.locator(".hit")).toHaveCount(2)
+  await expect(page.locator(".hit").first()).toContainText("Record apple-2025")
+  await ask("What drove growth in Services net sales?")
+  await expect(page.locator(".answer").last()).toContainText("App Store")
+  await expect(page.locator(".answer").last().locator("a").first()).toHaveAttribute("href","/api/reports/apple-2025/pdf#page=26")
+})

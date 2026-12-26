@@ -1,0 +1,17 @@
+.venv/
+.study/
+__pycache__/
+.pytest_cache/
+.env
+models/
+data/*
+!data/.gitkeep
+*.docx
+*.pdf
+!examples/northstar.pdf
+*.log
+node_modules/
+.next/
+.next-test/
+*.tsbuildinfo
+.env.local

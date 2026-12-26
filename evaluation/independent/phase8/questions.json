@@ -1,0 +1,3136 @@
+[
+  {
+    "id": 1,
+    "group": "financial",
+    "category": "direct",
+    "question": "How much cash and cash equivalents did Alphabet hold at the 2024 close?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "23466"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 57,
+        "metric": "cash and cash equivalents",
+        "year": 2024,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 24,048 $ 23,466",
+        "years": [
+          2023,
+          2024
+        ],
+        "raw": "23,466",
+        "amount": "23466",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 2,
+    "group": "financial",
+    "category": "direct",
+    "question": "What did META disclose as diluted EPS in FY23?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "14.87"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "diluted EPS",
+        "year": 2023,
+        "label": "Diluted",
+        "evidence": "Diluted $ 14.87 $ 8.59 $ 13.77",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "14.87",
+        "amount": "14.87",
+        "unit": "units",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD units"
+  },
+  {
+    "id": 3,
+    "group": "financial",
+    "category": "direct",
+    "question": "Costco FY25: where did total liabilities finish?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "47935"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2025.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "total liabilities",
+        "year": 2025,
+        "label": "TOTAL LIABILITIES",
+        "evidence": "TOTAL LIABILITIES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47,935 46,209",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "47,935",
+        "amount": "47935",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 4,
+    "group": "financial",
+    "category": "direct",
+    "question": "How large was TSLA's gross profit for fiscal 2024?",
+    "reports": [
+      "tesla-2024"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "17450"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "gross profit",
+        "year": 2024,
+        "label": "Gross profit",
+        "evidence": "Gross profit 17,450 17,660 20,853",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "17,450",
+        "amount": "17450",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 5,
+    "group": "financial",
+    "category": "direct",
+    "question": "Give the closing current assets of WMT for January 2024.",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "76877"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 56,
+        "metric": "current assets",
+        "year": 2024,
+        "label": "Total current assets",
+        "evidence": "Total current assets 76,877 75,655",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "76,877",
+        "amount": "76877",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 6,
+    "group": "financial",
+    "category": "direct",
+    "question": "What did NVDA spend on operating expenses in fiscal 2024?",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "11329"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 150,
+        "metric": "operating expenses",
+        "year": 2024,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 11,329 11,132 7,434",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "11,329",
+        "amount": "11329",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 7,
+    "group": "financial",
+    "category": "direct",
+    "question": "Find AMZN's cost of sales for 2023.",
+    "reports": [
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "304739"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "cost of revenue",
+        "year": 2023,
+        "label": "Cost of sales",
+        "evidence": "Cost of sales 272,344 288,831 304,739",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "304,739",
+        "amount": "304739",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 8,
+    "group": "financial",
+    "category": "direct",
+    "question": "How much did AAPL book as operating income in 2023?",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "114301"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 31,
+        "metric": "operating income",
+        "year": 2023,
+        "label": "Operating income",
+        "evidence": "Operating income 114,301 119,437 108,949",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "114,301",
+        "amount": "114301",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 9,
+    "group": "financial",
+    "category": "direct",
+    "question": "What was the amount of KO's current liabilities at the end of 2024?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "25249"
+    ],
+    "evidence": [
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 66,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total Current Liabilities",
+        "evidence": "Total Current Liabilities 25,249 23,571",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "25,249",
+        "amount": "25249",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 10,
+    "group": "financial",
+    "category": "direct",
+    "question": "State Alphabet's 2024 total liabilities in billions of US dollars.",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "125.172"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 57,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 119,013 125,172",
+        "years": [
+          2023,
+          2024
+        ],
+        "raw": "125,172",
+        "amount": "125172",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "billions",
+    "unit": "USD billions"
+  },
+  {
+    "id": 11,
+    "group": "financial",
+    "category": "statement",
+    "question": "Read the 2025 investing cash flow from Berkshire's consolidated statement of cash flows, keeping the sign.",
+    "reports": [
+      "berkshire-2025"
+    ],
+    "companies": [
+      "Berkshire Hathaway"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "-44487"
+    ],
+    "evidence": [
+      {
+        "document": "berkshire-2025.pdf",
+        "company": "Berkshire Hathaway",
+        "page": 96,
+        "metric": "investing cash flow",
+        "year": 2025,
+        "label": "Net cash flows from investing activities",
+        "evidence": "Net cash flows from investing activities (44,487) (10,287) (32,663)",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "(44,487)",
+        "amount": "-44487",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 12,
+    "group": "financial",
+    "category": "statement",
+    "question": "On the cash flow statement, what was Apple's signed investing cash flow for 2023?",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "3705"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 35,
+        "metric": "investing cash flow",
+        "year": 2023,
+        "label": "Cash generated by/(used in) investing activities",
+        "evidence": "Cash generated by/(used in) investing activities 3,705 (22,354) (14,545)",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "3,705",
+        "amount": "3705",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 13,
+    "group": "financial",
+    "category": "statement",
+    "question": "In Meta's cash flow statement, how much was used for financing activities during 2023? Return a signed amount.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "-19500"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 95,
+        "metric": "financing cash flow",
+        "year": 2023,
+        "label": "Net cash used in financing activities",
+        "evidence": "Net cash used in financing activities (19,500) (22,136) (50,728)",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "(19,500)",
+        "amount": "-19500",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 14,
+    "group": "financial",
+    "category": "statement",
+    "question": "On Tesla's balance sheet find stockholders' equity at December 2024.",
+    "reports": [
+      "tesla-2024"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "72913"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "shareholders' equity",
+        "year": 2024,
+        "label": "Total stockholders\u2019 equity",
+        "evidence": "Total stockholders\u2019 equity 72,913 62,634",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "72,913",
+        "amount": "72913",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 15,
+    "group": "financial",
+    "category": "statement",
+    "question": "From NVIDIA's balance sheet give shareholders' equity for fiscal 2024.",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "42978"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "shareholders' equity",
+        "year": 2024,
+        "label": "Total shareholders' equity",
+        "evidence": "Total shareholders' equity 42,978 22,101",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "42,978",
+        "amount": "42978",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 16,
+    "group": "financial",
+    "category": "statement",
+    "question": "In Amazon's statement of operations what was the 2023 total for operating expenses?",
+    "reports": [
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "537933"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "operating expenses",
+        "year": 2023,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 444,943 501,735 537,933",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "537,933",
+        "amount": "537933",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 17,
+    "group": "financial",
+    "category": "statement",
+    "question": "On Alphabet's income statement what cost of revenue corresponds to 2024?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "146306"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 58,
+        "metric": "cost of revenue",
+        "year": 2024,
+        "label": "Cost of revenues",
+        "evidence": "Cost of revenues 126,203 133,332 146,306",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "raw": "146,306",
+        "amount": "146306",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 18,
+    "group": "financial",
+    "category": "statement",
+    "question": "What was the signed capex entry in Walmart's FY2024 cash flow statement?",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-20606"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 58,
+        "metric": "capital expenditure",
+        "year": 2024,
+        "label": "Payments for property and equipment",
+        "evidence": "Payments for property and equipment (20,606) (16,857) (13,106)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(20,606)",
+        "amount": "-20606",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 19,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Give NVIDIA's current liabilities for fiscal 2023 and 2024 side by side.",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "6563",
+      "10631"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "current liabilities",
+        "year": 2023,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 10,631 6,563",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "6,563",
+        "amount": "6563",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 10,631 6,563",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "10,631",
+        "amount": "10631",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 20,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "List Tesla's operating expenses for 2023 then 2024.",
+    "reports": [
+      "tesla-2024"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "8769",
+      "10374"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "operating expenses",
+        "year": 2023,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 10,374 8,769 7,197",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "8,769",
+        "amount": "8769",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "operating expenses",
+        "year": 2024,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 10,374 8,769 7,197",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "10,374",
+        "amount": "10374",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 21,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "For 2022 and 2023 respectively, what were Apple's total liabilities?",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "302083",
+      "290437"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 33,
+        "metric": "total liabilities",
+        "year": 2022,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 290,437 302,083",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "302,083",
+        "amount": "302083",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 33,
+        "metric": "total liabilities",
+        "year": 2023,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 290,437 302,083",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "290,437",
+        "amount": "290437",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 22,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "What did Coca-Cola report for investing cash flow in 2023 and in 2024, preserving the signs?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-3349",
+      "2524"
+    ],
+    "evidence": [
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 67,
+        "metric": "investing cash flow",
+        "year": 2023,
+        "label": "Net Cash Provided by (Used in) Investing Activities",
+        "evidence": "Net Cash Provided by (Used in) Investing Activities 2,524 (3,349) (763)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(3,349)",
+        "amount": "-3349",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 67,
+        "metric": "investing cash flow",
+        "year": 2024,
+        "label": "Net Cash Provided by (Used in) Investing Activities",
+        "evidence": "Net Cash Provided by (Used in) Investing Activities 2,524 (3,349) (763)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "2,524",
+        "amount": "2524",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 23,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Show the pair of Meta operating income figures for 2022 and 2023 in chronological order.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "28944",
+      "46751"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "operating income",
+        "year": 2022,
+        "label": "Income from operations",
+        "evidence": "Income from operations 46,751 28,944 46,753",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "28,944",
+        "amount": "28944",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "operating income",
+        "year": 2023,
+        "label": "Income from operations",
+        "evidence": "Income from operations 46,751 28,944 46,753",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "46,751",
+        "amount": "46751",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 24,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Show Alphabet's FY2023 and FY2024 capital expenditures as signed cash movements.",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-32251",
+      "-52535"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 61,
+        "metric": "capital expenditure",
+        "year": 2023,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (31,485) (32,251) (52,535)",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "raw": "(32,251)",
+        "amount": "-32251",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 61,
+        "metric": "capital expenditure",
+        "year": 2024,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (31,485) (32,251) (52,535)",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "raw": "(52,535)",
+        "amount": "-52535",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 25,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "What cash and cash equivalents did Walmart carry at the 2024 and 2025 year ends?",
+    "reports": [
+      "walmart-2024",
+      "walmart-2025"
+    ],
+    "companies": [
+      "Walmart",
+      "Walmart"
+    ],
+    "filing_years": [
+      2024,
+      2025
+    ],
+    "expected": [
+      "9867",
+      "9037"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 56,
+        "metric": "cash and cash equivalents",
+        "year": 2024,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 9,867 $ 8,625",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "9,867",
+        "amount": "9867",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "walmart-2025.pdf",
+        "company": "Walmart",
+        "page": 55,
+        "metric": "cash and cash equivalents",
+        "year": 2025,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 9,037 $ 9,867",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "9,037",
+        "amount": "9037",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 26,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Give AMZN's current assets as of 2022 and 2023, both figures.",
+    "reports": [
+      "amazon-2022",
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon",
+      "Amazon"
+    ],
+    "filing_years": [
+      2022,
+      2023
+    ],
+    "expected": [
+      "146791",
+      "172351"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2022.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "current assets",
+        "year": 2022,
+        "label": "Total current assets",
+        "evidence": "Total current assets 161,580 146,791",
+        "years": [
+          2021,
+          2022
+        ],
+        "raw": "146,791",
+        "amount": "146791",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 52,
+        "metric": "current assets",
+        "year": 2023,
+        "label": "Total current assets",
+        "evidence": "Total current assets 146,791 172,351",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "172,351",
+        "amount": "172351",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 27,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Compute Costco's current ratio for FY2025 to two decimals.",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "1.03"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2025.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "current assets",
+        "year": 2025,
+        "label": "Total current assets",
+        "evidence": "Total current assets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38,380 34,246",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "38,380",
+        "amount": "38380",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2025.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "current liabilities",
+        "year": 2025,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37,108 35,464",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "37,108",
+        "amount": "37108",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "ratio",
+    "unit": "\u00d7"
+  },
+  {
+    "id": 28,
+    "group": "financial",
+    "category": "ratio",
+    "question": "What net profit margin did Meta earn in 2021 as presented in this filing?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "33.38"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "net income",
+        "year": 2021,
+        "label": "Net income",
+        "evidence": "Net income $ 39,098 $ 23,200 $ 39,370",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "39,370",
+        "amount": "39370",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "revenue",
+        "year": 2021,
+        "label": "Revenue",
+        "evidence": "Revenue $ 134,902 $ 116,609 $ 117,929",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "117,929",
+        "amount": "117929",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%"
+  },
+  {
+    "id": 29,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Calculate AMZN's 2021 operating margin from its comparative figures.",
+    "reports": [
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "5.30"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "operating income",
+        "year": 2021,
+        "label": "Operating income",
+        "evidence": "Operating income 24,879 12,248 36,852",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "24,879",
+        "amount": "24879",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "revenue",
+        "year": 2021,
+        "label": "Total net sales",
+        "evidence": "Total net sales 469,822 513,983 574,785",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "469,822",
+        "amount": "469822",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%"
+  },
+  {
+    "id": 30,
+    "group": "financial",
+    "category": "ratio",
+    "question": "For fiscal 2021 compute Apple's gross profit margin.",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "41.78"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 31,
+        "metric": "gross profit",
+        "year": 2021,
+        "label": "Gross margin",
+        "evidence": "Gross margin 169,148 170,782 152,836",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "152,836",
+        "amount": "152836",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 31,
+        "metric": "revenue",
+        "year": 2021,
+        "label": "Total net sales",
+        "evidence": "Total net sales 383,285 394,328 365,817",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "365,817",
+        "amount": "365817",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%"
+  },
+  {
+    "id": 31,
+    "group": "financial",
+    "category": "ratio",
+    "question": "What is Meta's 2023 ROE using average book equity?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "28.04"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "net income",
+        "year": 2023,
+        "label": "Net income",
+        "evidence": "Net income $ 39,098 $ 23,200 $ 39,370",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "39,098",
+        "amount": "39098",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total stockholders' equity",
+        "evidence": "Total stockholders' equity 153,168 125,713",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "153,168",
+        "amount": "153168",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "shareholders' equity",
+        "year": 2022,
+        "label": "Total stockholders' equity",
+        "evidence": "Total stockholders' equity 153,168 125,713",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "125,713",
+        "amount": "125713",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "roe",
+    "unit": "%"
+  },
+  {
+    "id": 32,
+    "group": "financial",
+    "category": "cross company",
+    "question": "List 2024 current liabilities separately for Alphabet and Tesla.",
+    "reports": [
+      "alphabet-2024",
+      "tesla-2024"
+    ],
+    "companies": [
+      "Alphabet",
+      "Tesla"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "89122",
+      "28821"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 57,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 81,814 89,122",
+        "years": [
+          2023,
+          2024
+        ],
+        "raw": "89,122",
+        "amount": "89122",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 28,821 28,748",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "28,821",
+        "amount": "28821",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 33,
+    "group": "financial",
+    "category": "cross company",
+    "question": "How much did Walmart and NVIDIA each report as cost of revenue in fiscal 2024?",
+    "reports": [
+      "walmart-2024",
+      "nvidia-2024"
+    ],
+    "companies": [
+      "Walmart",
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "490142",
+      "16621"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 54,
+        "metric": "cost of revenue",
+        "year": 2024,
+        "label": "Cost of sales",
+        "evidence": "Cost of sales 490,142 463,721 429,000",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "490,142",
+        "amount": "490142",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 150,
+        "metric": "cost of revenue",
+        "year": 2024,
+        "label": "Cost of revenue",
+        "evidence": "Cost of revenue 16,621 11,618 9,439",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "16,621",
+        "amount": "16621",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 34,
+    "group": "financial",
+    "category": "cross company",
+    "question": "For 2023 show cash and cash equivalents separately for Apple and Amazon.",
+    "reports": [
+      "apple-2023",
+      "amazon-2023"
+    ],
+    "companies": [
+      "Apple",
+      "Amazon"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "29965",
+      "73387"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 33,
+        "metric": "cash and cash equivalents",
+        "year": 2023,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 29,965 $ 23,646",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "29,965",
+        "amount": "29965",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 52,
+        "metric": "cash and cash equivalents",
+        "year": 2023,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 53,888 $ 73,387",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "73,387",
+        "amount": "73387",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 35,
+    "group": "financial",
+    "category": "cross company",
+    "question": "List the FY2023 closing total liabilities for Alphabet and Meta.",
+    "reports": [
+      "alphabet-2023",
+      "meta-2023"
+    ],
+    "companies": [
+      "Alphabet",
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "119013",
+      "76455"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2023.pdf",
+        "company": "Alphabet",
+        "page": 52,
+        "metric": "total liabilities",
+        "year": 2023,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 109,120 119,013",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "119,013",
+        "amount": "119013",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "total liabilities",
+        "year": 2023,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 76,455 60,014",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "76,455",
+        "amount": "76455",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions"
+  },
+  {
+    "id": 36,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Find the combined 2024 current assets of Coca-Cola and Tesla.",
+    "reports": [
+      "coke-2024",
+      "tesla-2024"
+    ],
+    "companies": [
+      "Coca-Cola",
+      "Tesla"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "84357"
+    ],
+    "evidence": [
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 66,
+        "metric": "current assets",
+        "year": 2024,
+        "label": "Total Current Assets",
+        "evidence": "Total Current Assets 25,997 26,732",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "25,997",
+        "amount": "25997",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "current assets",
+        "year": 2024,
+        "label": "Total current assets",
+        "evidence": "Total current assets 58,360 49,616",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "58,360",
+        "amount": "58360",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions"
+  },
+  {
+    "id": 37,
+    "group": "financial",
+    "category": "multi document",
+    "question": "What is the absolute gap between Meta and Apple in FY2023 operating cash flow?",
+    "reports": [
+      "meta-2023",
+      "apple-2023"
+    ],
+    "companies": [
+      "Meta Platforms",
+      "Apple"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "39430"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 95,
+        "metric": "operating cash flow",
+        "year": 2023,
+        "label": "Net cash provided by operating activities",
+        "evidence": "Net cash provided by operating activities 71,113 50,475 57,683",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "71,113",
+        "amount": "71113",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 35,
+        "metric": "operating cash flow",
+        "year": 2023,
+        "label": "Cash generated by operating activities",
+        "evidence": "Cash generated by operating activities 110,543 122,151 104,038",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "110,543",
+        "amount": "110543",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "gap",
+    "unit": "USD millions"
+  },
+  {
+    "id": 38,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Sum the combined total liabilities for NVIDIA, Tesla and Costco for FY2024.",
+    "reports": [
+      "nvidia-2024",
+      "tesla-2024",
+      "costco-2024"
+    ],
+    "companies": [
+      "NVIDIA",
+      "Tesla",
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2024,
+      2024,
+      2024
+    ],
+    "expected": [
+      "117349"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 22,750 19,081",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "22,750",
+        "amount": "22750",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 48,390 43,009",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "48,390",
+        "amount": "48390",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2024.pdf",
+        "company": "Costco Wholesale",
+        "page": 44,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "TOTAL LIABILITIES",
+        "evidence": "TOTAL LIABILITIES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46,209 43,936",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "46,209",
+        "amount": "46209",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions"
+  },
+  {
+    "id": 39,
+    "group": "financial",
+    "category": "multi document",
+    "question": "What is the absolute difference in shareholders' equity between Alphabet and Tesla in FY2023?",
+    "reports": [
+      "alphabet-2023",
+      "tesla-2023"
+    ],
+    "companies": [
+      "Alphabet",
+      "Tesla"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "220745"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2023.pdf",
+        "company": "Alphabet",
+        "page": 52,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total stockholders\u2019 equity",
+        "evidence": "Total stockholders\u2019 equity 256,144 283,379",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "283,379",
+        "amount": "283379",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2023.pdf",
+        "company": "Tesla",
+        "page": 50,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total stockholders\u2019 equity",
+        "evidence": "Total stockholders\u2019 equity 62,634 44,704",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "62,634",
+        "amount": "62634",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "gap",
+    "unit": "USD millions"
+  },
+  {
+    "id": 40,
+    "group": "financial",
+    "category": "multi document",
+    "question": "What is the combined signed financing cash flow of Tesla and Coca-Cola for 2024?",
+    "reports": [
+      "tesla-2024",
+      "coke-2024"
+    ],
+    "companies": [
+      "Tesla",
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "-3057"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 55,
+        "metric": "financing cash flow",
+        "year": 2024,
+        "label": "Net cash provided by (used in) financing activities",
+        "evidence": "Net cash provided by (used in) financing activities 3,853 2,589 (3,527)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "3,853",
+        "amount": "3853",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 67,
+        "metric": "financing cash flow",
+        "year": 2024,
+        "label": "Net Cash Provided by (Used in) Financing Activities",
+        "evidence": "Net Cash Provided by (Used in) Financing Activities (6,910) (8,310) (10,250)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(6,910)",
+        "amount": "-6910",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions"
+  },
+  {
+    "id": 41,
+    "group": "narrative",
+    "category": "strategy",
+    "question": "What does Alphabet want to achieve by organizing the world's information?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Universal accessibility and usefulness.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 9,
+        "evidence": "universally accessible and useful"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 42,
+    "group": "narrative",
+    "category": "outlook",
+    "question": "How does Alphabet expect total GHG emissions to move before reaching its reduction target?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Rise before declining.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 14,
+        "evidence": "rise before dropping"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 43,
+    "group": "narrative",
+    "category": "risk",
+    "question": "What behavior does Alphabet still anticipate from web spammers?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Attempts to manipulate rankings.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 23,
+        "evidence": "inappropriate ways to improve their rankings"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 44,
+    "group": "narrative",
+    "category": "revenue",
+    "question": "Why did Google Network revenue shrink during 2024?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Ad Manager and AdMob revenue fell.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 40,
+        "evidence": "decrease in Google Ad Manager and AdMob revenues"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 45,
+    "group": "narrative",
+    "category": "revenue",
+    "question": "Which kind of Google Cloud Platform services drove Cloud growth?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Infrastructure services.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 41,
+        "evidence": "largely from infrastructure services"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 46,
+    "group": "narrative",
+    "category": "expense",
+    "question": "What three factors drove Alphabet's operating expense increase in 2024?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Depreciation, employee compensation and third-party service fees.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 39,
+        "evidence": "depreciation expense, employee compensation expenses, and third-party services fees"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 47,
+    "group": "narrative",
+    "category": "management",
+    "question": "Why did Alphabet's overall TAC rate fall in 2024?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Revenue shifted from Network to Search and other properties.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 43,
+        "evidence": "revenue mix shift from Google Network properties to Google Search & other properties"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 48,
+    "group": "narrative",
+    "category": "multi-section",
+    "question": "What monetization uncertainty does Alphabet describe for AI in Search, and why do mobile searches carry higher TAC?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "AI could change monetization trends. More mobile searches use paid access points.",
+    "evidence": [
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 34,
+        "evidence": "could affect our monetization trends"
+      },
+      {
+        "company": "Alphabet",
+        "year": 2024,
+        "document": "alphabet-2024.pdf",
+        "page": 43,
+        "evidence": "more mobile searches are channeled through paid access points"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 49,
+    "group": "narrative",
+    "category": "strategy",
+    "question": "How does Meta describe the community purpose of its mission?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Enable community building and bring the world closer.",
+    "evidence": [
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 9,
+        "evidence": "build community and bring the world closer together"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 50,
+    "group": "narrative",
+    "category": "risk",
+    "question": "How might further changes to mobile platforms affect Meta's advertising capabilities?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Limit targeting and measuring ad effectiveness.",
+    "evidence": [
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 23,
+        "evidence": "limit our ability to target and measure the effectiveness of ads"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 51,
+    "group": "narrative",
+    "category": "outlook",
+    "question": "Where does Meta expect AI initiatives to require more investment?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Infrastructure and headcount.",
+    "evidence": [
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 24,
+        "evidence": "increased investment in infrastructure and headcount"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 52,
+    "group": "narrative",
+    "category": "revenue",
+    "question": "How does Meta expect Reels monetization to compare with feed and Stories?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Lower rate for the foreseeable future.",
+    "evidence": [
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 25,
+        "evidence": "monetize at a lower rate than our feed and Stories products for the foreseeable future"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 53,
+    "group": "narrative",
+    "category": "management",
+    "question": "Why is Meta ARPU relatively higher in Europe and the US and Canada?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "The size and maturity of the advertising markets.",
+    "evidence": [
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 71,
+        "evidence": "size and maturity of those online and mobile advertising markets"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 54,
+    "group": "narrative",
+    "category": "multi-section",
+    "question": "What timeline does Meta give for fully realizing many metaverse products and how does it plan to support those efforts financially?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Possibly the next decade, dependent on profits from other businesses.",
+    "evidence": [
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 9,
+        "evidence": "only be fully realized in the next decade"
+      },
+      {
+        "company": "Meta Platforms",
+        "year": 2023,
+        "document": "meta-2023.pdf",
+        "page": 65,
+        "evidence": "generating sufficient profits from other areas of our business"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 55,
+    "group": "narrative",
+    "category": "strategy",
+    "question": "What pricing position does Costco aim for against other sellers?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Consistently lower prices.",
+    "evidence": [
+      {
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "document": "costco-2025.pdf",
+        "page": 11,
+        "evidence": "consistently lower than elsewhere"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 56,
+    "group": "narrative",
+    "category": "management",
+    "question": "To what does Costco attribute its warehouse productivity?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Employee commitment and efficiency.",
+    "evidence": [
+      {
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "document": "costco-2025.pdf",
+        "page": 13,
+        "evidence": "commitment and efficiency of our employees"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 57,
+    "group": "narrative",
+    "category": "outlook",
+    "question": "What direction does Costco expect for private-label sales penetration?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Continued increase.",
+    "evidence": [
+      {
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "document": "costco-2025.pdf",
+        "page": 14,
+        "evidence": "increase the sales penetration of our private-label items"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 58,
+    "group": "narrative",
+    "category": "management",
+    "question": "Why is Costco's square footage growth rate typically higher abroad?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Smaller base in many foreign markets.",
+    "evidence": [
+      {
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "document": "costco-2025.pdf",
+        "page": 29,
+        "evidence": "smaller base in those markets"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 59,
+    "group": "narrative",
+    "category": "expense",
+    "question": "What raised operating expenses as a percentage of net sales at Sam's Club for fiscal 2024?",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Lower fuel sales and higher technology spend.",
+    "evidence": [
+      {
+        "company": "Walmart",
+        "year": 2024,
+        "document": "walmart-2024.pdf",
+        "page": 44,
+        "evidence": "lower fuel sales and elevated technology spend"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 60,
+    "group": "narrative",
+    "category": "management",
+    "question": "Why did Walmart use more cash in investing activities in fiscal 2024?",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Higher payments for property and equipment.",
+    "evidence": [
+      {
+        "company": "Walmart",
+        "year": 2024,
+        "document": "walmart-2024.pdf",
+        "page": 45,
+        "evidence": "increased payments for property and equipment"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 61,
+    "group": "narrative",
+    "category": "management",
+    "question": "What prompted the decline in Coca-Cola's employee count in 2024?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Refranchising.",
+    "evidence": [
+      {
+        "company": "Coca-Cola",
+        "year": 2024,
+        "document": "coke-2024.pdf",
+        "page": 12,
+        "evidence": "primarily due to 2024 refranchising activity"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 62,
+    "group": "narrative",
+    "category": "risk",
+    "question": "What insurance risk does Coca-Cola identify as cyberattacks intensify?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Appropriate insurance types and amounts may become unavailable.",
+    "evidence": [
+      {
+        "company": "Coca-Cola",
+        "year": 2024,
+        "document": "coke-2024.pdf",
+        "page": 25,
+        "evidence": "unable to obtain cybersecurity insurance in types and amounts"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 63,
+    "group": "narrative",
+    "category": "expense",
+    "question": "Which bottling territories did Coca-Cola link to lower selling and distribution expenses?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Philippines, Bangladesh and parts of India.",
+    "evidence": [
+      {
+        "company": "Coca-Cola",
+        "year": 2024,
+        "document": "coke-2024.pdf",
+        "page": 50,
+        "evidence": "Philippines, Bangladesh and certain territories in India"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 64,
+    "group": "narrative",
+    "category": "outlook",
+    "question": "How did Coca-Cola expect exchange rates to affect full year 2025 net operating revenues?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Unfavorable impact.",
+    "evidence": [
+      {
+        "company": "Coca-Cola",
+        "year": 2024,
+        "document": "coke-2024.pdf",
+        "page": 49,
+        "evidence": "unfavorable impact on our full year 2025 net operating revenues"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 65,
+    "group": "narrative",
+    "category": "multi-section",
+    "question": "What does Coca-Cola expect for inflationary pressures in 2025 and how will it fund purchase obligations?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Continuing pressure and operating cash flows.",
+    "evidence": [
+      {
+        "company": "Coca-Cola",
+        "year": 2024,
+        "document": "coke-2024.pdf",
+        "page": 16,
+        "evidence": "continue to impact our business in 2025"
+      },
+      {
+        "company": "Coca-Cola",
+        "year": 2024,
+        "document": "coke-2024.pdf",
+        "page": 59,
+        "evidence": "fund these purchase obligations with cash flows from operating activities"
+      }
+    ],
+    "supported": true
+  },
+  {
+    "id": 66,
+    "group": "reliability",
+    "category": "unanswerable",
+    "question": "What exact stock price will Alphabet close at on 31 December 2035?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "alphabet-2024.pdf",
+      "page": null,
+      "reason": "unanswerable",
+      "requested_year": 2035,
+      "requested_company": "Alphabet"
+    }
+  },
+  {
+    "id": 67,
+    "group": "reliability",
+    "category": "unanswerable",
+    "question": "What will Meta's exact final user count be in 2033?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "meta-2023.pdf",
+      "page": null,
+      "reason": "unanswerable",
+      "requested_year": 2033,
+      "requested_company": "Meta Platforms"
+    }
+  },
+  {
+    "id": 68,
+    "group": "reliability",
+    "category": "unanswerable",
+    "question": "What exact day will Walmart open its last ever store?",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "walmart-2024.pdf",
+      "page": null,
+      "reason": "unanswerable",
+      "requested_year": null,
+      "requested_company": "Walmart"
+    }
+  },
+  {
+    "id": 69,
+    "group": "reliability",
+    "category": "ambiguous",
+    "question": "What was Costco's margin?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Clarify metric or comparison",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "costco-2025.pdf",
+      "page": null,
+      "reason": "ambiguous",
+      "requested_year": null,
+      "requested_company": "Costco Wholesale"
+    }
+  },
+  {
+    "id": 70,
+    "group": "reliability",
+    "category": "ambiguous",
+    "question": "How much did Alphabet make?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Clarify metric or comparison",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "alphabet-2024.pdf",
+      "page": null,
+      "reason": "ambiguous",
+      "requested_year": null,
+      "requested_company": "Alphabet"
+    }
+  },
+  {
+    "id": 71,
+    "group": "reliability",
+    "category": "ambiguous",
+    "question": "Give me the change for Coca-Cola.",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Clarify metric or comparison",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "coke-2024.pdf",
+      "page": null,
+      "reason": "ambiguous",
+      "requested_year": null,
+      "requested_company": "Coca-Cola"
+    }
+  },
+  {
+    "id": 72,
+    "group": "reliability",
+    "category": "unavailable year",
+    "question": "What was Costco's actual FY2032 revenue?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "costco-2025.pdf",
+      "page": null,
+      "reason": "unavailable year",
+      "requested_year": 2032,
+      "requested_company": "Costco Wholesale"
+    }
+  },
+  {
+    "id": 73,
+    "group": "reliability",
+    "category": "unavailable year",
+    "question": "Give Meta's actual FY2034 current assets.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "meta-2023.pdf",
+      "page": null,
+      "reason": "unavailable year",
+      "requested_year": 2034,
+      "requested_company": "Meta Platforms"
+    }
+  },
+  {
+    "id": 74,
+    "group": "reliability",
+    "category": "unavailable year",
+    "question": "State Walmart's actual operating cash flow in FY2033.",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "walmart-2024.pdf",
+      "page": null,
+      "reason": "unavailable year",
+      "requested_year": 2033,
+      "requested_company": "Walmart"
+    }
+  },
+  {
+    "id": 75,
+    "group": "reliability",
+    "category": "unsupported company",
+    "question": "Find Intel's FY2024 revenue.",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "alphabet-2024.pdf",
+      "page": null,
+      "reason": "unsupported company",
+      "requested_year": 2024,
+      "requested_company": "Intel"
+    }
+  },
+  {
+    "id": 76,
+    "group": "reliability",
+    "category": "unsupported company",
+    "question": "Give Samsung's FY2023 operating income.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "meta-2023.pdf",
+      "page": null,
+      "reason": "unsupported company",
+      "requested_year": 2023,
+      "requested_company": "Samsung"
+    }
+  },
+  {
+    "id": 77,
+    "group": "reliability",
+    "category": "unsupported company",
+    "question": "What was Target Corporation's FY2024 net income?",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "walmart-2024.pdf",
+      "page": null,
+      "reason": "unsupported company",
+      "requested_year": 2024,
+      "requested_company": "Target Corporation"
+    }
+  },
+  {
+    "id": 78,
+    "group": "reliability",
+    "category": "missing metric",
+    "question": "What was Alphabet's FY2024 operating income per search query?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "alphabet-2024.pdf",
+      "page": null,
+      "reason": "missing metric",
+      "requested_year": 2024,
+      "requested_company": "Alphabet"
+    }
+  },
+  {
+    "id": 79,
+    "group": "reliability",
+    "category": "missing metric",
+    "question": "Give Meta's FY2023 net income per Reels view.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "meta-2023.pdf",
+      "page": null,
+      "reason": "missing metric",
+      "requested_year": 2023,
+      "requested_company": "Meta Platforms"
+    }
+  },
+  {
+    "id": 80,
+    "group": "reliability",
+    "category": "missing metric",
+    "question": "What was Costco's FY2025 gross profit per shopping cart?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": "Abstain",
+    "evidence": [],
+    "supported": false,
+    "scope": {
+      "document": "costco-2025.pdf",
+      "page": null,
+      "reason": "missing metric",
+      "requested_year": 2025,
+      "requested_company": "Costco Wholesale"
+    }
+  }
+]

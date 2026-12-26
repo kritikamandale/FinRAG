@@ -1,0 +1,501 @@
+﻿id,mode,rank,report,page,record,kind,status,evidence,targets,digest
+1,hybrid,1,apple-2025,32,E125,row,linked,Earnings per share: Diluted,"[('apple-2025', 32, 'diluted EPS', 2025)]",65dcd3e15e56bb2f08f66f6ea38687027d76fe75129437c8be77ca7a6d22d332
+1,hybrid,2,apple-2025,32,E127,row,no exact link,Shares used in computing earnings per share: Diluted,[],4d61645911063068b0fff1354d0708499915bf102471004c8cb93c785b37d57c
+1,hybrid,3,apple-2025,39,E222,text,no exact link,"27, 2025, the Company expects 66% of total deferred revenue to be realized in less than a year, 23% within one",[],026abd5a4270fffe2cdd6d6fd1a88a436b672d20c7da29e545199bf212faaea7
+1,hybrid,4,apple-2025,33,E134,row,no exact link,"Change in unrealized gains/losses on marketable debt securities, net of tax: Change in fair value of marketable debt securities",[],f438b874e9ed525afe7da59ebf148b9b1ba9c3783c47ba8514fde974e5bd76a5
+1,hybrid,5,apple-2025,34,E167,text,no exact link,"Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands",[],a8434b53690e8672c564961d99782fcc99987fe8f011a8951e32b785bc9b38ea
+1,dense,1,apple-2025,32,E125,row,linked,Earnings per share: Diluted,"[('apple-2025', 32, 'diluted EPS', 2025)]",65dcd3e15e56bb2f08f66f6ea38687027d76fe75129437c8be77ca7a6d22d332
+1,dense,2,apple-2025,32,E127,row,no exact link,Shares used in computing earnings per share: Diluted,[],4d61645911063068b0fff1354d0708499915bf102471004c8cb93c785b37d57c
+1,dense,3,apple-2025,39,E222,text,no exact link,"27, 2025, the Company expects 66% of total deferred revenue to be realized in less than a year, 23% within one",[],026abd5a4270fffe2cdd6d6fd1a88a436b672d20c7da29e545199bf212faaea7
+1,dense,4,apple-2025,33,E134,row,no exact link,"Change in unrealized gains/losses on marketable debt securities, net of tax: Change in fair value of marketable debt securities",[],f438b874e9ed525afe7da59ebf148b9b1ba9c3783c47ba8514fde974e5bd76a5
+1,dense,5,apple-2025,34,E167,text,no exact link,"Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands",[],a8434b53690e8672c564961d99782fcc99987fe8f011a8951e32b785bc9b38ea
+2,hybrid,1,amazon-2022,49,E216,row,no exact link,Net income (loss),[],689a61ffd6f6f114531c9036539ee3d29b978b84fc882058727b74dc5f5bade1
+2,hybrid,2,amazon-2022,48,E210,row,linked,Net income (loss),"[('amazon-2022', 48, 'net income', 2022)]",dbfab0720346cb4fea5eb7045aabb438ad5c1bb1e1a05f3270805450c7f1afe1
+2,hybrid,3,amazon-2022,47,E163,row,no exact link,OPERATING ACTIVITIES: Net income (loss),[],b96206f56ccbb7eb9816cda247e870744371359434853445b6e007cb2383456c
+2,hybrid,4,amazon-2022,48,E205,row,no exact link,"Other income (expense), net",[],53282ea7f91a5b3edb82cbcf5fed1d89d58d19fc5fabef6b84146067c8097b28
+2,hybrid,5,amazon-2022,47,E166,row,no exact link,"Adjustments to reconcile net income (loss) to net cash from operating activities: Other expense (income), net",[],5bf48980c61fad5d24859a13562460bb685cc712d5c0d4c47128af798c038db1
+2,dense,1,amazon-2022,49,E216,row,no exact link,Net income (loss),[],689a61ffd6f6f114531c9036539ee3d29b978b84fc882058727b74dc5f5bade1
+2,dense,2,amazon-2022,48,E207,row,no exact link,Income (loss) before income taxes,[],e9c0c5e47fccb48bac08a432cab12603f0d9228b5ba7bbaf72dbcde4abbc7047
+2,dense,3,amazon-2022,48,E210,row,linked,Net income (loss),"[('amazon-2022', 48, 'net income', 2022)]",dbfab0720346cb4fea5eb7045aabb438ad5c1bb1e1a05f3270805450c7f1afe1
+2,dense,4,amazon-2022,48,E205,row,no exact link,"Other income (expense), net",[],53282ea7f91a5b3edb82cbcf5fed1d89d58d19fc5fabef6b84146067c8097b28
+2,dense,5,amazon-2022,48,E206,row,no exact link,Total non-operating income (expense),[],feb6483f714ed680aa58fa915f89d98cb4b6e1057ff467344b14fbb171d39767
+3,hybrid,1,alphabet-2023,52,E176,row,no exact link,Current liabilities: Deferred revenue,[],ef6fb16ed003ec3faabef4602484e9a57b8c24a049316499f13249d40eb8a95a
+3,hybrid,2,alphabet-2023,56,E228,row,no exact link,"Changes in assets and liabilities, net of effects of acquisitions: Deferred revenue",[],68b4463037e49911ee24f28c993285849f62912c02a50bde9b8c137bfdf7c20f
+3,hybrid,3,alphabet-2023,56,E227,row,no exact link,"Changes in assets and liabilities, net of effects of acquisitions: Accrued revenue share",[],2d193764c05a12d34f57f82482120fee28d2867fbf154d74bed025fc48218006
+3,hybrid,4,alphabet-2023,52,E175,row,no exact link,Current liabilities: Accrued revenue share,[],075fbe40a2dd87cb60afebd1827c74f425d3348aedba26a7adcd4f9eccdaa40c
+3,hybrid,5,alphabet-2023,52,E179,row,no exact link,"Deferred revenue, non-current",[],f7999a9d4cb5299d86d00948a62477f00aba9a60f341abdd212a65624e4e69fd
+3,dense,1,alphabet-2023,64,E271,text,no exact link,Table of Contents Alphabet Inc. Note 2. Revenues Disaggregated Revenues The following table presents revenues ,[],6144c9b5719924ee8e0b23ac608b0d0fb34867951563c0a7537fa1d326c3d443
+3,dense,2,alphabet-2023,53,E191,row,linked,Revenues,"[('alphabet-2023', 53, 'revenue', 2023)]",2a0ddf565031ce4a71303f7d9e9be5a639afd6e8f82ddf39ea3451a7fec880df
+3,dense,3,alphabet-2023,53,E192,row,no exact link,Costs and expenses: Cost of revenues,[],cce80d02c34e1176f30d743c09e52642e69d46d0a7e8d35cf9ab40db49e2241c
+3,dense,4,alphabet-2023,53,E200,row,no exact link,Provision for income taxes,[],bc8afa1fc303b37dd5d38bdf68254d0476629c2891d01cfc0ab621e1b858eace
+3,dense,5,alphabet-2023,77,E310,row,no exact link,Cost of revenues,[],b6f99e4f22e17142caafe62f781b642d4d68b54dcb067d2f0360c7edfa7c9573
+4,hybrid,1,meta-2022,87,E263,row,linked,Total assets,"[('meta-2022', 87, 'total assets', 2022)]",82517fa3738288798a537cfc70a4494d17166d3e609885d45260414d1edf56ed
+4,hybrid,2,meta-2022,87,E256,row,no exact link,Total current assets,[],59332531ffd729027186f764adbf5bb692e40b95b19ee006d561b96ad1c5b5ee
+4,hybrid,3,meta-2022,91,E318,row,no exact link,Changes in assets and liabilities: Other assets,[],221fd6062f907859d805fa4c7fbb351ab6d9ed6fb8db272cd21318df2901d92f
+4,hybrid,4,meta-2022,87,E262,row,no exact link,Other assets,[],fb9083e5149866fba7e2b42a3c2bfaa03a33235d92989618746979477dd47b63
+4,hybrid,5,meta-2022,88,E285,row,no exact link,Total costs and expenses,[],84496ec4a4080b704eee911004a6abe0e7ce34398834fb90ded80fe3d9735d5c
+4,dense,1,meta-2022,88,E282,row,no exact link,Costs and expenses: Research and development,[],d48b14901dd3880059de51bea401c54e4aafde9a743263b88c7e3f916eaddc55
+4,dense,2,meta-2022,87,E256,row,no exact link,Total current assets,[],59332531ffd729027186f764adbf5bb692e40b95b19ee006d561b96ad1c5b5ee
+4,dense,3,meta-2022,91,E345,row,no exact link,"Restricted cash, included in other assets",[],9cfb6327d22185ea6d6a0ff50184c858dc08e6867dcd5370ee52708ab329c6a7
+4,dense,4,meta-2022,87,E263,row,linked,Total assets,"[('meta-2022', 87, 'total assets', 2022)]",82517fa3738288798a537cfc70a4494d17166d3e609885d45260414d1edf56ed
+4,dense,5,meta-2022,88,E287,row,no exact link,"Interest and other income (expense), net",[],51c2e46c22e5266a1b61f3a889d08c4a9604a34d23478f054a83aaa6d2459da1
+5,hybrid,1,costco-2021,40,E108,row,linked,Operating income,"[('costco-2021', 40, 'operating income', 2021)]",f77820193ea1736cdcfcc95f988fcbc77120c5c3c998fcb22abaea4ae045cb9a
+5,hybrid,2,costco-2021,41,E125,row,no exact link,TO COSTCO,[],fb6534c61eb669bf552486accc29e08764b7b1e60ff7ca97c0880ac87fc37e2c
+5,hybrid,3,costco-2021,40,E115,row,no exact link,NET INCOME ATTRIBUTABLE TO COSTCO,[],a19b42b90fead94e1b992f872c7f14db41dd862b4470db493eb776c73702211c
+5,hybrid,4,costco-2021,41,E123,row,no exact link,Comprehensive income,[],c1cf9f0fdfd668817d34833a0008cd1ba2eb9a6d3e70326055708aa7f4eef58b
+5,hybrid,5,costco-2021,40,E111,row,no exact link,INCOME BEFORE INCOME TAXES,[],d02aab3e57d4b5d5b2e1e8cea3d626ea6a916ea335a96f523238bbaa7e95bf7c
+5,dense,1,costco-2021,40,E108,row,linked,Operating income,"[('costco-2021', 40, 'operating income', 2021)]",f77820193ea1736cdcfcc95f988fcbc77120c5c3c998fcb22abaea4ae045cb9a
+5,dense,2,costco-2021,42,E128,row,no exact link,Short-term investments,[],dcd13c6eee29cc69fe7b5f79d959014b0befc3e4dec0a34130753a6c0d908f00
+5,dense,3,costco-2021,42,E145,row,no exact link,Long-term operating lease liabilities,[],8f7a7fe0b15d7755671905591370f48f9316a770c0d6c1a510f17251d13b8e76
+5,dense,4,costco-2021,40,E104,row,no exact link,Total revenue,[],e2eca48694c365831c10ed58c1daa051431bdd6367390eb9d82dab7797a64b15
+5,dense,5,costco-2021,42,E132,row,no exact link,Total current assets,[],937b07102043585ef53227a61936c9d86d7b99bb598eaef228b9da895f73ff0c
+6,hybrid,1,tesla-2025,56,E243,row,linked,Changes in operating assets and liabilities: Net cash provided by operating activities,"[('tesla-2025', 56, 'operating cash flow', 2025)]",d1f8ee66d7fe72b0500160f7b31a22a02838afe5fe1454e96203919bc4cb4e30
+6,hybrid,2,tesla-2025,56,E235,row,no exact link,Adjustments to reconcile net income to net cash provided by operating activities: Non-cash interest and other operating activities,[],a4f37e4bc8e98471d514120c8cee9df812f9450944fd921fbd58e7f52238e503
+6,hybrid,3,tesla-2025,56,E239,row,no exact link,Changes in operating assets and liabilities: Operating lease vehicles,[],28b05d9b55bd9af0b37d8bc8069038f8280dd028f28f7d572b575b142b5cd41a
+6,hybrid,4,tesla-2025,56,E259,row,no exact link,Changes in operating assets and liabilities: Net cash provided by financing activities,[],d90b82a0e02c149af92a0878e5f6869d3225ccdc42ac9527a4dc8dcd6beddead
+6,hybrid,5,tesla-2025,56,E262,row,no exact link,"Changes in operating assets and liabilities: Cash and cash equivalents and restricted cash, beginning of period",[],5ecdb177b7b35653b334493f17b2ed1034d3236d57d2ab25abb17778ea5a9934
+6,dense,1,tesla-2025,56,E243,row,linked,Changes in operating assets and liabilities: Net cash provided by operating activities,"[('tesla-2025', 56, 'operating cash flow', 2025)]",d1f8ee66d7fe72b0500160f7b31a22a02838afe5fe1454e96203919bc4cb4e30
+6,dense,2,tesla-2025,56,E239,row,no exact link,Changes in operating assets and liabilities: Operating lease vehicles,[],28b05d9b55bd9af0b37d8bc8069038f8280dd028f28f7d572b575b142b5cd41a
+6,dense,3,tesla-2025,56,E259,row,no exact link,Changes in operating assets and liabilities: Net cash provided by financing activities,[],d90b82a0e02c149af92a0878e5f6869d3225ccdc42ac9527a4dc8dcd6beddead
+6,dense,4,tesla-2025,56,E247,row,no exact link,Changes in operating assets and liabilities: Proceeds from sales of investments,[],d824e80eae14d6d165f10cec812c00757d1091165ff7f6f479a4efdd57a9f364
+6,dense,5,tesla-2025,56,E262,row,no exact link,"Changes in operating assets and liabilities: Cash and cash equivalents and restricted cash, beginning of period",[],5ecdb177b7b35653b334493f17b2ed1034d3236d57d2ab25abb17778ea5a9934
+7,hybrid,1,walmart-2022,55,E210,row,no exact link,Interest: Consolidated net income attributable to Walmart,[],dc3981a417e0a9a0acfbeec26c39edf11b606e6d18b2c466c63b8a4a35155848
+7,hybrid,2,walmart-2022,56,E229,row,no exact link,Comprehensive income attributable to Walmart,[],2e621abb5d30149a91adcd2425673ee77b5b43f5a0545e399fb509a79e41081d
+7,hybrid,3,walmart-2022,56,E219,row,no exact link,Consolidated net income attributable to Walmart,[],9514b3976c56f3e46576ae82c00429365b1be6792c79932eee52dc51b20a3e2a
+7,hybrid,4,walmart-2022,56,E226,row,no exact link,Other comprehensive income (loss) attributable to Walmart,[],32dc8875a08aa4532d8f6686c2ec65ad60d8c72ca7b5dca025426016732014b5
+7,hybrid,5,walmart-2022,80,E372,row,no exact link,Walmart U.S. net sales by merchandise category,[],eddb5cae80e3068f32f48529bd2cfe571684544572d7921b28e6a1d1d592ec2a
+7,dense,1,walmart-2022,55,E206,row,no exact link,Interest: Income before income taxes,[],9d82069441a3056ccc0e39fe642ee5eb0939fc360a5f4c71b0643be2f0a01fcc
+7,dense,2,walmart-2022,55,E207,row,no exact link,Interest: Provision for income taxes,[],041f2ce3647c04b40289eac91bd8957b51924d4295ccd760ad4c5c33693e3b69
+7,dense,3,walmart-2022,55,E194,row,no exact link,Revenues: Net sales,[],f1e8cbd43f8d900eaa7a47c5a0b2c2230ec959bc008d321354b6ef5c667f955d
+7,dense,4,walmart-2022,55,E202,row,no exact link,Interest: Interest income,[],9e286913d3dabecfa8bfb39e4b1a0cc41da69f8a3dca3ad9566d613da3da28c3
+7,dense,5,walmart-2022,59,E302,row,no exact link,Supplemental disclosure of cash flow information: Interest paid,[],860dcc2b62e71b8124bf73f14743841ebc0d5206d49aebb8323e0364b29755d1
+8,hybrid,1,berkshire-2023,95,E353,row,linked,Total liabilities,"[('berkshire-2023', 95, 'total liabilities', 2023)]",2070161ed8191fc83e0ad96783be791d7f5e0aead16728b9a99ed9b4946009f4
+8,hybrid,2,berkshire-2023,97,E410,row,no exact link,Other comprehensive income: Comprehensive income attributable to Berkshire Hathaway shareholders,[],f4f75e6a977682acfcea0eae90293eab12aa8412b59232ab5012f14463b10a8e
+8,hybrid,3,berkshire-2023,98,E433,row,no exact link,Changes in operating assets and liabilities: Other liabilities,[],b512b4254c57f852757cd69331474c37e201cbafe3ca295eb2d7c3b99763a74b
+8,hybrid,4,berkshire-2023,95,E346,row,no exact link,"Insurance and Other: Accounts payable, accruals and other liabilities",[],f7d0e1b836f0fe89bdfcdb911cf8b8bf7fa42440b9039f718530306365120418
+8,hybrid,5,berkshire-2023,95,E345,row,no exact link,Insurance and Other: Other policyholder liabilities,[],34bd28961da6372a77f4047f946bf0a438fb483aea45aa2e7e3b3cd29fe474ad
+8,dense,1,berkshire-2023,1,E1,text,no exact link,BERKSHIRE HATHAWAY INC. 2023 ANNUAL REPORT,[],7dab66e779f8cf2d95a46210b2d9c4370b658fd7b9a4661ea80d492eca0d9f70
+8,dense,2,berkshire-2023,95,E353,row,linked,Total liabilities,"[('berkshire-2023', 95, 'total liabilities', 2023)]",2070161ed8191fc83e0ad96783be791d7f5e0aead16728b9a99ed9b4946009f4
+8,dense,3,berkshire-2023,95,E346,row,no exact link,"Insurance and Other: Accounts payable, accruals and other liabilities",[],f7d0e1b836f0fe89bdfcdb911cf8b8bf7fa42440b9039f718530306365120418
+8,dense,4,berkshire-2023,98,E446,row,no exact link,Cash flows from financing activities: Repayments of borrowings of insurance and other businesses,[],b16424f91d8ae4d91c6f6f9e6a47bdc32cdf1a8bd130a34249078740a29c2c3e
+8,dense,5,berkshire-2023,97,E421,row,no exact link,Transactions with noncontrolling interests and other (687) — —,[],aa5b68f566066d77bded8a2d442bbb29dca6b7084ae497a6a3700c11cbba0dbf
+9,hybrid,1,nvidia-2024,150,E411,row,linked,Gross profit,"[('nvidia-2024', 150, 'gross profit', 2024)]",de56e6e956a318b99934e4df74f7ecdec8ff70e553c9ae4a1c33f2f510475e52
+9,hybrid,2,nvidia-2024,151,E429,row,no exact link,Net income,[],9bbd4a8e7d60a3fe2b676db210eb84333194508d5e021c245cab26af5c242484
+9,hybrid,3,nvidia-2024,150,E424,row,no exact link,Net income per share: Basic,[],fda61dc106828f2e6240b9e15633cfb1141cf081a37bde66002b92dbe0f93e7c
+9,hybrid,4,nvidia-2024,150,E425,row,no exact link,Net income per share: Diluted,[],5a006e4bdbe97dbb81df53cb5ac4e053f35bd5f97eb3e1fbd0a968a59ee2b7eb
+9,hybrid,5,nvidia-2024,151,E434,row,no exact link,Cash flow hedges: net income,[],a37f1d289bcf19be300cad4981d9b424131929b128c871472e368ba6b2402a41
+9,dense,1,nvidia-2024,150,E411,row,linked,Gross profit,"[('nvidia-2024', 150, 'gross profit', 2024)]",de56e6e956a318b99934e4df74f7ecdec8ff70e553c9ae4a1c33f2f510475e52
+9,dense,2,nvidia-2024,151,E429,row,no exact link,Net income,[],9bbd4a8e7d60a3fe2b676db210eb84333194508d5e021c245cab26af5c242484
+9,dense,3,nvidia-2024,150,E424,row,no exact link,Net income per share: Basic,[],fda61dc106828f2e6240b9e15633cfb1141cf081a37bde66002b92dbe0f93e7c
+9,dense,4,nvidia-2024,150,E425,row,no exact link,Net income per share: Diluted,[],5a006e4bdbe97dbb81df53cb5ac4e053f35bd5f97eb3e1fbd0a968a59ee2b7eb
+9,dense,5,nvidia-2024,151,E434,row,no exact link,Cash flow hedges: net income,[],a37f1d289bcf19be300cad4981d9b424131929b128c871472e368ba6b2402a41
+10,hybrid,1,coke-2024,64,E251,row,linked,Operating Income,"[('coke-2024', 64, 'operating income', 2024)]",ab9f0237f0cc9705cd51e175eaf7e722676c4a1615ed45bdbf4a6261f4fdc302
+10,hybrid,2,coke-2024,65,E272,row,no exact link,The Coca-Cola Company,[],dfa8ffa35f8b70c974a6079bf5db92b56ba66c9c05c76402e75c90087c872af8
+10,hybrid,3,coke-2024,64,E260,row,no exact link,Net Income Attributable to Shareowners of The Coca-Cola Company,[],34f5569ac2619a85c1ac3a52ea1b10706fcbb447da4ea9712afb5eb8bcc3d848
+10,hybrid,4,coke-2024,68,E353,row,no exact link,Net income attributable to shareowners of The Coca-Cola Company,[],34609bcbb4b2fee290a8b4f843e89b596a9cfaed75a23cefa8c1833c573707eb
+10,hybrid,5,coke-2024,64,E250,row,no exact link,Other operating charges,[],89d7e157505857fe922fccde74a2ac75bbebfc085bd8e4d0b737a68889add41a
+10,dense,1,coke-2024,64,E250,row,no exact link,Other operating charges,[],89d7e157505857fe922fccde74a2ac75bbebfc085bd8e4d0b737a68889add41a
+10,dense,2,coke-2024,64,E246,row,no exact link,Net Operating Revenues,[],357441e806fcf3e5aad8a8e3a1228b912494b950c80a1c1d4d1649f7ad766a72
+10,dense,3,coke-2024,64,E251,row,linked,Operating Income,"[('coke-2024', 64, 'operating income', 2024)]",ab9f0237f0cc9705cd51e175eaf7e722676c4a1615ed45bdbf4a6261f4fdc302
+10,dense,4,coke-2024,64,E248,row,no exact link,Gross Profit,[],3b871e0ae7566cb65cad53112ff2788baa886ffe3ff0c8644f80fc48aff13fbe
+10,dense,5,coke-2024,64,E256,row,no exact link,Income Before Income Taxes,[],dc5a43f875bb69ff151063ce1577593baca32201839a57bec442fd2cc88285c4
+11,hybrid,1,apple-2025,34,E140,row,linked,Current assets: Cash and cash equivalents,"[('apple-2025', 34, 'cash and cash equivalents', 2025)]",731795d300784f3f038becb7b875f73df6122772ba080e2ddd5f67dd0244333e
+11,hybrid,2,apple-2025,36,E213,row,no exact link,"Financing activities: Cash, cash equivalents, and restricted cash and cash equivalents, ending balances",[],335a0897b69c27e4c6ca28c5881d767e51b2f698d578d684d92d80b8b3a219a1
+11,hybrid,3,apple-2025,36,E212,row,no exact link,"Financing activities: Increase/(Decrease) in cash, cash equivalents, and restricted cash and cash equivalents",[],13f46dca04aca590547852b5ddb0c83218f1f983a4cee5e937218399fdd2fde4
+11,hybrid,4,apple-2025,36,E186,row,no exact link,"Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances",[],30d26211d62c247bfff3a844f63cb52ce150e15fa2a2484fe451d4e764f23bba
+11,hybrid,5,apple-2025,36,E211,row,no exact link,Financing activities: Cash used in financing activities,[],0710929dbced9ccf885359e0e9dc245b531c04db94f45eaadb805d48dac3c03f
+11,dense,1,apple-2025,34,E140,row,linked,Current assets: Cash and cash equivalents,"[('apple-2025', 34, 'cash and cash equivalents', 2025)]",731795d300784f3f038becb7b875f73df6122772ba080e2ddd5f67dd0244333e
+11,dense,2,apple-2025,36,E213,row,no exact link,"Financing activities: Cash, cash equivalents, and restricted cash and cash equivalents, ending balances",[],335a0897b69c27e4c6ca28c5881d767e51b2f698d578d684d92d80b8b3a219a1
+11,dense,3,apple-2025,34,E167,text,no exact link,"Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands",[],a8434b53690e8672c564961d99782fcc99987fe8f011a8951e32b785bc9b38ea
+11,dense,4,apple-2025,36,E212,row,no exact link,"Financing activities: Increase/(Decrease) in cash, cash equivalents, and restricted cash and cash equivalents",[],13f46dca04aca590547852b5ddb0c83218f1f983a4cee5e937218399fdd2fde4
+11,dense,5,apple-2025,36,E186,row,no exact link,"Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances",[],30d26211d62c247bfff3a844f63cb52ce150e15fa2a2484fe451d4e764f23bba
+12,hybrid,1,meta-2024,92,E345,row,no exact link,Changes in assets and liabilities: cash,[],6a502534a5b40bcc529cf51b35fd8589d6afcb9d54b68c275677b0f5e7d745fb
+12,hybrid,2,meta-2024,92,E344,row,linked,Changes in assets and liabilities: Net cash used in financing activities,"[('meta-2024', 92, 'financing cash flow', 2024)]",8bf47e8b9a64cc92c184458d499d7f97afe3795b1b03634ece89b0db83067c33
+12,hybrid,3,meta-2024,92,E349,row,no exact link,Cash and cash equivalents,[],ecd4df180e24f42f86fb48f3a629d92fb44fe3c693654694ac743d3d98327773
+12,hybrid,4,meta-2024,92,E352,row,no exact link,"Total cash, cash equivalents, and restricted cash",[],1c7c5c579d23eaeabccd8bd8ca745ef41251b18511238b8833160c1eeabe26ef
+12,hybrid,5,meta-2024,93,E355,row,no exact link,"Cash paid for interest, net of amounts capitalized",[],808d3a9a36c92c2db8382d070860d128c503801af7bbbdc1c2d0ce53b01d380f
+12,dense,1,meta-2024,93,E355,row,no exact link,"Cash paid for interest, net of amounts capitalized",[],808d3a9a36c92c2db8382d070860d128c503801af7bbbdc1c2d0ce53b01d380f
+12,dense,2,meta-2024,92,E352,row,no exact link,"Total cash, cash equivalents, and restricted cash",[],1c7c5c579d23eaeabccd8bd8ca745ef41251b18511238b8833160c1eeabe26ef
+12,dense,3,meta-2024,92,E349,row,no exact link,Cash and cash equivalents,[],ecd4df180e24f42f86fb48f3a629d92fb44fe3c693654694ac743d3d98327773
+12,dense,4,meta-2024,93,E354,row,no exact link,"Cash paid for income taxes, net",[],981f0acbe0ff2ada297ef4b1d495cb0e0c812e21e96c266bb0e37df7b560267e
+12,dense,5,meta-2024,93,E358,row,no exact link,Non-cash investing and financing activities: other current liabilities,[],8f3be4339d5205150c65fc426410cfc1275ead61b53d0e65b3ba759d4f4fd582
+13,hybrid,1,walmart-2025,57,E304,row,linked,Cash flows from investing activities: Net cash used in investing activities,"[('walmart-2025', 57, 'investing cash flow', 2025)]",58fbfd327d3ece5a7b533d27f43d31cace9a45311fdc9f8ea7ce4e2f7e0b8661
+13,hybrid,2,walmart-2025,54,E244,row,no exact link,Cash flow hedges,[],74d6f99bef5e2647c1119e4214194038a48f52292ad0c0ae8d4ca56c4d016829
+13,hybrid,3,walmart-2025,57,E303,row,no exact link,Cash flows from investing activities: Other investing activities,[],7ef6a92a0c0f6fae28a71b5ff8dd20bf0dd695c877d745668ad2af5053c970d1
+13,hybrid,4,walmart-2025,57,E302,row,no exact link,"Cash flows from investing activities: Payments for business acquisitions, net of cash acquired",[],816269ea62cfadcacfddb306bb103148f4c3a8b8352b60c8176ea4f62577b15c
+13,hybrid,5,walmart-2025,57,E317,row,no exact link,"Cash flows from financing activities: Cash, cash equivalents and restricted cash at beginning of year",[],5255002afeef446a0e9bf20d7d5039d5d986e61ed0c0af1c8bc6f3873c958ec4
+13,dense,1,walmart-2025,57,E304,row,linked,Cash flows from investing activities: Net cash used in investing activities,"[('walmart-2025', 57, 'investing cash flow', 2025)]",58fbfd327d3ece5a7b533d27f43d31cace9a45311fdc9f8ea7ce4e2f7e0b8661
+13,dense,2,walmart-2025,57,E303,row,no exact link,Cash flows from investing activities: Other investing activities,[],7ef6a92a0c0f6fae28a71b5ff8dd20bf0dd695c877d745668ad2af5053c970d1
+13,dense,3,walmart-2025,57,E302,row,no exact link,"Cash flows from investing activities: Payments for business acquisitions, net of cash acquired",[],816269ea62cfadcacfddb306bb103148f4c3a8b8352b60c8176ea4f62577b15c
+13,dense,4,walmart-2025,57,E301,row,no exact link,Cash flows from investing activities: Proceeds from disposal of certain strategic investments,[],c456fb494a6440272fccb802e07ae8f302b2b229d67cc248cb6bcb14d582b993
+13,dense,5,walmart-2025,57,E320,row,no exact link,Supplemental disclosure of cash flow information: Interest paid,[],601c8e822748f1157857bab157c793ad021d97b14dcd51cc14ba7f28cef361d6
+14,hybrid,1,walmart-2025,53,E224,row,no exact link,Interest: Debt,[],08f121c5993fe6166b9cd5094fd653f4a707138f14d30117872242fbcb5cb82f
+14,hybrid,2,walmart-2025,55,E270,row,no exact link,Total current liabilities,[],6b51c696b5119f9c75adc3ba57e68eba7f321e4524506a68067fb173ac67fb12
+14,hybrid,3,walmart-2025,55,E256,row,no exact link,Total current assets,[],78ae0c5b90213ee4671ddedf12c514135e8725ef7d48628e26dafbcc7bcd6ac8
+14,hybrid,4,walmart-2025,55,E271,row,no exact link,Long-term debt,[],cf81eaca7809e27836d0e3eaac9c15941aeb8e591240cadd4dedea3ba8137a70
+14,hybrid,5,walmart-2025,55,E267,row,no exact link,Current liabilities: Long-term debt due within one year,[],6425b4ec9a519878d3dc595b1a475a1f100498958a45e064ebccc27386b8b0e7
+14,dense,1,walmart-2025,55,E267,row,no exact link,Current liabilities: Long-term debt due within one year,[],6425b4ec9a519878d3dc595b1a475a1f100498958a45e064ebccc27386b8b0e7
+14,dense,2,walmart-2025,55,E271,row,no exact link,Long-term debt,[],cf81eaca7809e27836d0e3eaac9c15941aeb8e591240cadd4dedea3ba8137a70
+14,dense,3,walmart-2025,53,E224,row,no exact link,Interest: Debt,[],08f121c5993fe6166b9cd5094fd653f4a707138f14d30117872242fbcb5cb82f
+14,dense,4,walmart-2025,55,E263,row,no exact link,Current liabilities: Short-term borrowings,[],4ae17afe288fc95696205c450b5cc2c8c0202309fed155e801df78f4e271209b
+14,dense,5,walmart-2025,44,E195,text,no exact link,of both Massmart and Alert Innovation. The Alert Innovation entity was subsequently sold and deconsolidated in,[],52f36dfc7c71c43c92d21906ef5d61e52b60ec297f2d88c120ca6dd22bed86fa
+15,hybrid,1,tesla-2025,53,E202,row,linked,Total operating expenses,"[('tesla-2025', 53, 'operating expenses', 2025)]",e98cd25e9768e87dcd839783c1fd0e5042049ec94b3bc4585fbc4cfabdad9793
+15,hybrid,2,tesla-2025,56,E239,row,no exact link,Changes in operating assets and liabilities: Operating lease vehicles,[],28b05d9b55bd9af0b37d8bc8069038f8280dd028f28f7d572b575b142b5cd41a
+15,hybrid,3,tesla-2025,53,E203,row,no exact link,Income from operations,[],d5023b2730cef3f4c09ff5e59ac9612ebd22030955cda2cb611b665e2a1dc811
+15,hybrid,4,tesla-2025,53,E207,row,no exact link,Income before income taxes,[],38f1b1d2e25ac7e1dbeccfcf1b3de86b0743b9f245944c3bc3a8bc4bfceb5f77
+15,hybrid,5,tesla-2025,56,E234,row,no exact link,Adjustments to reconcile net income to net cash provided by operating activities: Deferred income taxes,[],c53cf2d88994111d5970a111841f5a0097f34de5152a2ff580b150a935cbeb1f
+15,dense,1,tesla-2025,53,E202,row,linked,Total operating expenses,"[('tesla-2025', 53, 'operating expenses', 2025)]",e98cd25e9768e87dcd839783c1fd0e5042049ec94b3bc4585fbc4cfabdad9793
+15,dense,2,tesla-2025,56,E239,row,no exact link,Changes in operating assets and liabilities: Operating lease vehicles,[],28b05d9b55bd9af0b37d8bc8069038f8280dd028f28f7d572b575b142b5cd41a
+15,dense,3,tesla-2025,53,E205,row,no exact link,Interest expense,[],415fcbbc5bfa2663c8828e2cf14b4469dfea9abdca5c9546a84c517c026e5332
+15,dense,4,tesla-2025,53,E207,row,no exact link,Income before income taxes,[],38f1b1d2e25ac7e1dbeccfcf1b3de86b0743b9f245944c3bc3a8bc4bfceb5f77
+15,dense,5,tesla-2025,56,E240,row,no exact link,Changes in operating assets and liabilities: Prepaid expenses and other assets,[],7c5493fe425f456c2b287714f6324bab1ba9b5d5bd362d51279c411c913be612
+16,hybrid,1,amazon-2025,47,E187,row,no exact link,"FINANCING ACTIVITIES: CASH, CASH EQUIVALENTS, AND RESTRICTED CASH, END OF PERIOD",[],950414a32244ab4e46fa749b9c3af871dd226305bbb912a8132e9842eec921fc
+16,hybrid,2,amazon-2025,47,E185,row,no exact link,"FINANCING ACTIVITIES: Foreign currency effect on cash, cash equivalents, and restricted cash",[],07c969bb7ffb4a433173d5c90d865300dac1caac1bd36c03d126f67bddbd9aac
+16,hybrid,3,amazon-2025,47,E186,row,no exact link,"FINANCING ACTIVITIES: Net increase (decrease) in cash, cash equivalents, and restricted cash",[],38d1bd17349685c948cc9321381811ff493f83a0ded5647dc58f6b9985a7d3ec
+16,hybrid,4,amazon-2025,47,E184,row,no exact link,FINANCING ACTIVITIES: Net cash provided by (used in) financing activities,[],0bf7bde4131c31180848b7d7830106f5aba79d1624118c5ced88bd241d09f5f0
+16,hybrid,5,amazon-2025,50,E219,row,no exact link,Current assets: Cash and cash equivalents,[],8587273e8918416daa288b57e0a8d04721d62580c5cfad0209c3187ca28ea591
+16,dense,1,amazon-2025,47,E185,row,no exact link,"FINANCING ACTIVITIES: Foreign currency effect on cash, cash equivalents, and restricted cash",[],07c969bb7ffb4a433173d5c90d865300dac1caac1bd36c03d126f67bddbd9aac
+16,dense,2,amazon-2025,47,E178,row,no exact link,"FINANCING ACTIVITIES: Proceeds from short-term debt, and other",[],21436e553b76f23bb514c7b5261d48017a9dbdd44ec3d46d2814716dde7c14af
+16,dense,3,amazon-2025,47,E187,row,no exact link,"FINANCING ACTIVITIES: CASH, CASH EQUIVALENTS, AND RESTRICTED CASH, END OF PERIOD",[],950414a32244ab4e46fa749b9c3af871dd226305bbb912a8132e9842eec921fc
+16,dense,4,amazon-2025,47,E179,row,no exact link,"FINANCING ACTIVITIES: Repayments of short-term debt, and other",[],b0deb569050c5940ec694b761d3f269696b4e229aa137560bfd7cda5b8729353
+16,dense,5,amazon-2025,47,E182,row,no exact link,FINANCING ACTIVITIES: Principal repayments of finance leases,[],cda8b718e90bc4005c0b655f3864706f29c5f90fbd6becb59146b063c18f6361
+17,hybrid,1,berkshire-2024,88,E313,row,linked,Total assets,"[('berkshire-2024', 88, 'total assets', 2024)]",12d26c8e7a33119f7885b6890f2971cadb99b17e9bbc0fa7620e04f43b7870b9
+17,hybrid,2,berkshire-2024,89,E328,row,no exact link,Total liabilities,[],b71456ea671ad4e61649a6efa0db9c6fbe28f1cf8e61b31dfece5148f48da20c
+17,hybrid,3,berkshire-2024,89,E335,row,no exact link,Shareholders’ equity: Berkshire shareholders’ equity,[],b85685c4049bf497088fe205403a19d41538fdd0ac4396822db0bd4c2289ad6c
+17,hybrid,4,berkshire-2024,88,E304,row,no exact link,Insurance and Other: Other intangible assets,[],91cccfcdbc0d94cd76b5aed8cb7b142d154ed423c2754b572d0066096dae91bc
+17,hybrid,5,berkshire-2024,88,E311,row,no exact link,"Railroad, Utilities and Energy: Regulatory assets",[],e3375fee120dc6913728c6d4b5ab051d2f4af1cbcfbbe4a0dec9e3a58931e4c2
+17,dense,1,berkshire-2024,88,E313,row,linked,Total assets,"[('berkshire-2024', 88, 'total assets', 2024)]",12d26c8e7a33119f7885b6890f2971cadb99b17e9bbc0fa7620e04f43b7870b9
+17,dense,2,berkshire-2024,89,E328,row,no exact link,Total liabilities,[],b71456ea671ad4e61649a6efa0db9c6fbe28f1cf8e61b31dfece5148f48da20c
+17,dense,3,berkshire-2024,89,E335,row,no exact link,Shareholders’ equity: Berkshire shareholders’ equity,[],b85685c4049bf497088fe205403a19d41538fdd0ac4396822db0bd4c2289ad6c
+17,dense,4,berkshire-2024,130,E554,text,no exact link,Notes to Consolidated Financial Statements (24) Pension plans A reconciliation of the pre-tax accumulated othe,[],112576459257c1c67c8cc444ff3517990783d114e87ffd9aaae2a3f032172a2b
+17,dense,5,berkshire-2024,77,E255,text,no exact link,Management’s Discussion and Analysis Financial Condition Our Consolidated Balance Sheet continues to reflect s,[],a806bdbd1fa7b96f19351834e04b3ba32f5a52fa3201e9f705281b5efff6fc86
+18,hybrid,1,coke-2024,65,E272,row,no exact link,The Coca-Cola Company,[],dfa8ffa35f8b70c974a6079bf5db92b56ba66c9c05c76402e75c90087c872af8
+18,hybrid,2,coke-2024,64,E247,row,linked,Cost of goods sold,"[('coke-2024', 64, 'cost of revenue', 2024)]",b13316e05ded62432870dd224cd6edab7adfdfd96ac1cc4d3c60bec908a79f8c
+18,hybrid,3,coke-2024,64,E260,row,no exact link,Net Income Attributable to Shareowners of The Coca-Cola Company,[],34f5569ac2619a85c1ac3a52ea1b10706fcbb447da4ea9712afb5eb8bcc3d848
+18,hybrid,4,coke-2024,68,E353,row,no exact link,Net income attributable to shareowners of The Coca-Cola Company,[],34609bcbb4b2fee290a8b4f843e89b596a9cfaed75a23cefa8c1833c573707eb
+18,hybrid,5,coke-2024,68,E363,row,no exact link,Total Equity Attributable to Shareowners of The Coca-Cola Company,[],c8e8ea0a4ab2378e675e9407a9c67321ae075f9ad5a71fd1fa0c87c972c0bcc2
+18,dense,1,coke-2024,64,E247,row,linked,Cost of goods sold,"[('coke-2024', 64, 'cost of revenue', 2024)]",b13316e05ded62432870dd224cd6edab7adfdfd96ac1cc4d3c60bec908a79f8c
+18,dense,2,coke-2024,64,E249,row,no exact link,"Selling, general and administrative expenses",[],70f8d518be3febf4cc9170003e75553af58b678b00d372d327c6237b29618954
+18,dense,3,coke-2024,64,E250,row,no exact link,Other operating charges,[],89d7e157505857fe922fccde74a2ac75bbebfc085bd8e4d0b737a68889add41a
+18,dense,4,coke-2024,64,E256,row,no exact link,Income Before Income Taxes,[],dc5a43f875bb69ff151063ce1577593baca32201839a57bec442fd2cc88285c4
+18,dense,5,coke-2024,64,E248,row,no exact link,Gross Profit,[],3b871e0ae7566cb65cad53112ff2788baa886ffe3ff0c8644f80fc48aff13fbe
+19,hybrid,1,alphabet-2024,61,E248,row,linked,Net cash used in financing activities,"[('alphabet-2024', 61, 'financing cash flow', 2024)]",f7298370eb6c84a9622ac451c7bf3395aa7fda47156d7a2b58641e7623b9b222
+19,hybrid,2,alphabet-2024,61,E252,row,no exact link,Cash and cash equivalents at end of period,[],4d971cf431d1e9c1b229ac10842f6341211d674fbad565756783e93d7226a1d8
+19,hybrid,3,alphabet-2024,61,E251,row,no exact link,Cash and cash equivalents at beginning of period,[],62f698d96de9657b0eb1be53c5df15716790cbf6a9700ca54aef1c19e345744f
+19,hybrid,4,alphabet-2024,61,E241,row,no exact link,Net cash used in investing activities,[],386399da12b319416b4bdaa209e8449cf0c5388658c73562d8774cb3e1bc5825
+19,hybrid,5,alphabet-2024,57,E165,row,no exact link,Current assets: Cash and cash equivalents,[],2255ac02e516c3afa3e1e5ddc9b0cffc9aaa8c087fd44cfa4d3d81de12f79aed
+19,dense,1,alphabet-2024,61,E248,row,linked,Net cash used in financing activities,"[('alphabet-2024', 61, 'financing cash flow', 2024)]",f7298370eb6c84a9622ac451c7bf3395aa7fda47156d7a2b58641e7623b9b222
+19,dense,2,alphabet-2024,61,E252,row,no exact link,Cash and cash equivalents at end of period,[],4d971cf431d1e9c1b229ac10842f6341211d674fbad565756783e93d7226a1d8
+19,dense,3,alphabet-2024,61,E251,row,no exact link,Cash and cash equivalents at beginning of period,[],62f698d96de9657b0eb1be53c5df15716790cbf6a9700ca54aef1c19e345744f
+19,dense,4,alphabet-2024,61,E241,row,no exact link,Net cash used in investing activities,[],386399da12b319416b4bdaa209e8449cf0c5388658c73562d8774cb3e1bc5825
+19,dense,5,alphabet-2024,61,E246,row,no exact link,Repayments of debt,[],373e9c569c5aa2840f9840ff0f571f15757151521890dd4befd1667e4d176867
+20,hybrid,1,amazon-2022,48,E212,row,linked,Diluted earnings per share,"[('amazon-2022', 48, 'diluted EPS', 2022)]",04413fbf64fe859c201d110e2d1af82cadc2026ca11b7fd0a894794f5ba91ffc
+20,hybrid,2,amazon-2022,48,E211,row,no exact link,Basic earnings per share,[],abc59b34d2b9740574fff2b901879674c0b598d959e3311299c77b70298f3dc3
+20,hybrid,3,amazon-2022,48,E214,row,no exact link,Weighted-average shares used in computation of earnings per share: Diluted,[],0cf84acf2836ba6622c6e4da927f52646ad95b30b70db177058ab8dd0b6c5766
+20,hybrid,4,amazon-2022,48,E202,row,no exact link,Operating income,[],283e9fe64fac75ed0de093f6a1c46797e8d5f703347690533343869a4bb58c60
+20,hybrid,5,amazon-2022,48,E210,row,no exact link,Net income (loss),[],dbfab0720346cb4fea5eb7045aabb438ad5c1bb1e1a05f3270805450c7f1afe1
+20,dense,1,amazon-2022,48,E212,row,linked,Diluted earnings per share,"[('amazon-2022', 48, 'diluted EPS', 2022)]",04413fbf64fe859c201d110e2d1af82cadc2026ca11b7fd0a894794f5ba91ffc
+20,dense,2,amazon-2022,48,E211,row,no exact link,Basic earnings per share,[],abc59b34d2b9740574fff2b901879674c0b598d959e3311299c77b70298f3dc3
+20,dense,3,amazon-2022,48,E214,row,no exact link,Weighted-average shares used in computation of earnings per share: Diluted,[],0cf84acf2836ba6622c6e4da927f52646ad95b30b70db177058ab8dd0b6c5766
+20,dense,4,amazon-2022,48,E206,row,no exact link,Total non-operating income (expense),[],feb6483f714ed680aa58fa915f89d98cb4b6e1057ff467344b14fbb171d39767
+20,dense,5,amazon-2022,48,E207,row,no exact link,Income (loss) before income taxes,[],e9c0c5e47fccb48bac08a432cab12603f0d9228b5ba7bbaf72dbcde4abbc7047
+21,hybrid,1,apple-2022,24,E72,text,no exact link,"Products and Services Performance The following table shows net sales by category for 2022, 2021 and 2020 (dol",[],b5c1a5a75118f2894d1fd850d11851feea61efd18852a34edf42643802090892
+21,hybrid,2,apple-2023,33,E137,row,no exact link,Current liabilities: Deferred revenue,[],caddf147cfb816b1725ca88e633450a1f8716dc24abe4c6dbe0508b501a98bc9
+21,hybrid,3,apple-2022,24,E73,text,no exact link,net sales from the Company’s new iPhone models released since the beginning of the fourth quarter of 2021. Mac,[],888fd1153b38e99b3e35fcc49bff234361bc63e16e05e76d01f830773bbcf2de
+21,hybrid,4,apple-2023,38,E206,text,no exact link,"Note 13, “Segment Information and Geographic Data” for 2023, 2022 and 2021, except in Greater China, where iPh",[],ea574aa0a7ccbb805b22cbe7d165ae9af048cdfc798b96b3254966cc74292723
+21,hybrid,5,apple-2022,40,E215,text,no exact link,Operating income for each segment excludes other income and expense and certain expenses managed outside the r,[],f8bd9dd5d17bc0f14545fbec8bad1c7e061d45db092895cd32a3c8bf6e207689
+21,dense,1,apple-2022,24,E72,text,no exact link,"Products and Services Performance The following table shows net sales by category for 2022, 2021 and 2020 (dol",[],b5c1a5a75118f2894d1fd850d11851feea61efd18852a34edf42643802090892
+21,dense,2,apple-2023,38,E206,text,no exact link,"Note 13, “Segment Information and Geographic Data” for 2023, 2022 and 2021, except in Greater China, where iPh",[],ea574aa0a7ccbb805b22cbe7d165ae9af048cdfc798b96b3254966cc74292723
+21,dense,3,apple-2022,24,E73,text,no exact link,net sales from the Company’s new iPhone models released since the beginning of the fourth quarter of 2021. Mac,[],888fd1153b38e99b3e35fcc49bff234361bc63e16e05e76d01f830773bbcf2de
+21,dense,4,apple-2023,25,E77,text,no exact link,"Products and Services Performance The following table shows net sales by category for 2023, 2022 and 2021 (dol",[],41ddb3f2036419a36cc41c891d89592b230dd18d2aaa6bd55b88ef5e7c6cc4e9
+21,dense,5,apple-2022,40,E215,text,no exact link,Operating income for each segment excludes other income and expense and certain expenses managed outside the r,[],f8bd9dd5d17bc0f14545fbec8bad1c7e061d45db092895cd32a3c8bf6e207689
+22,hybrid,1,amazon-2023,51,E215,row,no exact link,Net income (loss),[],d95f8bbab0f7fb33e1801855643acd264e1ad54a61725ad5aa97a463793a2ddf
+22,hybrid,2,amazon-2024,50,E222,row,no exact link,Net income (loss),[],65d07a53a0ae8ee7adb06d6d63f46930f49e86a236a78ba0a49b86542f3fa0fc
+22,hybrid,3,amazon-2023,43,E149,text,no exact link,"Guidance We provided guidance on February 1, 2024, in our earnings release furnished on Form 8-K as set forth ",[],add144525c621cb91de2d9bd7b5b6bb09e9eaa2cab3911857ea17809e898567b
+22,hybrid,4,amazon-2024,49,E216,row,linked,Net income (loss),"[('amazon-2024', 49, 'net income', 2024)]",09dce912ec5edb3320d0dce85d3b890a4a49ca745b3a2711362f37d0b9e4c866
+22,hybrid,5,amazon-2023,51,E221,text,no exact link,"AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (LOSS) (in millions) Year Ended December 31, ",[],3ca8a6ed56ce283213f9e3e330025b85c838f6e868d3b8779ff9b245c5ef57d7
+22,dense,1,amazon-2023,51,E215,row,no exact link,Net income (loss),[],d95f8bbab0f7fb33e1801855643acd264e1ad54a61725ad5aa97a463793a2ddf
+22,dense,2,amazon-2024,50,E222,row,no exact link,Net income (loss),[],65d07a53a0ae8ee7adb06d6d63f46930f49e86a236a78ba0a49b86542f3fa0fc
+22,dense,3,amazon-2023,51,E220,row,no exact link,Comprehensive income (loss),[],0d1dcbfd32d0194a10dbbf77c4f887dafa07a336dfad080dc1f72d98bb3fe6c9
+22,dense,4,amazon-2024,51,E233,row,no exact link,"Property and equipment, net",[],3ebe3bebe818298b5f95230c7b23bb26c1ebdd44a33259ebdeef1363433c20da
+22,dense,5,amazon-2023,51,E219,row,no exact link,Total other comprehensive income (loss),[],0cc2b1d810a3acb93b55105ec0a292c13f1aaad35abe6f93a79665b89b91a9d0
+23,hybrid,1,nvidia-2024,150,E416,row,linked,Operating income,"[('nvidia-2024', 150, 'operating income', 2024)]",f71d2286ca3620a788a828d3aab374bcdea7454c22cda649ebf6769dc4f5c208
+23,hybrid,2,nvidia-2025,144,E444,row,linked,Operating income,"[('nvidia-2025', 144, 'operating income', 2025)]",6f12d70131bd1c5d7b6fcca9708e03ec8c14b1364c2285a2b14502448cfb5a81
+23,hybrid,3,nvidia-2024,151,E431,row,no exact link,Available-for-sale securities: income,[],3a779959a61de6eedfd3db800de6e34b19bacedcd6fef2f2ff53127f7b38def0
+23,hybrid,4,nvidia-2025,145,E462,row,no exact link,Cash flow hedges: income,[],376e5297761da117206fff4e24e63e193c02bdeb66a5f4bd57ccf974b82707ab
+23,hybrid,5,nvidia-2024,150,E428,text,no exact link,"NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data) Yea",[],ee5565d79e260d5bcacc8504f3a42b199fee81708d03ffea9db019267eaf2630
+23,dense,1,nvidia-2024,150,E425,row,no exact link,Net income per share: Diluted,[],5a006e4bdbe97dbb81df53cb5ac4e053f35bd5f97eb3e1fbd0a968a59ee2b7eb
+23,dense,2,nvidia-2025,144,E453,row,no exact link,Net income per share: Diluted,[],7c6039761036525fdc7557c5ab4b20a77daf19f19165f06647a4749b411f420a
+23,dense,3,nvidia-2024,150,E421,row,no exact link,Income before income tax,[],35517be4fe6dd8a2fcba88f045207dae11a68f88decd61f59d95ef78add3d3cc
+23,dense,4,nvidia-2025,144,E452,row,no exact link,Net income per share: Basic,[],288193e9fd97acaff244d86ab1bc1ae4fd132374e0fb001bd336462ed2fd5655
+23,dense,5,nvidia-2024,150,E416,row,linked,Operating income,"[('nvidia-2024', 150, 'operating income', 2024)]",f71d2286ca3620a788a828d3aab374bcdea7454c22cda649ebf6769dc4f5c208
+24,hybrid,1,alphabet-2023,56,E249,text,no exact link,Table of Contents Alphabet Inc. Alphabet Inc. CONSOLIDATED STATEMENTS OF CASH FLOWS (in millions) Year Ended D,[],8f87b9f48b76d99b0a0a12ce070b2f6cc2ff8b781c761d9ecb5666e9a364c7e1
+24,hybrid,2,alphabet-2024,61,E233,row,linked,"Changes in assets and liabilities, net of effects of acquisitions: Net cash provided by operating activities","[('alphabet-2024', 61, 'operating cash flow', 2024)]",68af536f1cc4ef5a5b6bf806298e6f43e92f752095cb88a2925c07e1a62a799f
+24,hybrid,3,alphabet-2023,42,E130,text,no exact link,Table of Contents Alphabet Inc. The following table presents our cash flows (in millions): Year Ended December,[],6039a658b4984f77bef555b43cfb2d41e1fad743b772c976de0ce43dddd608a9
+24,hybrid,4,alphabet-2024,61,E252,row,no exact link,Cash and cash equivalents at end of period,[],4d971cf431d1e9c1b229ac10842f6341211d674fbad565756783e93d7226a1d8
+24,hybrid,5,alphabet-2023,36,E112,text,no exact link,"Table of Contents Alphabet Inc. • On July 21, 2023, the IRS announced a rule change allowing taxpayers to temp",[],ec2b92438197da7841b5dabdcdf10d5e23261aba32437661311d939e7c328d4f
+24,dense,1,alphabet-2023,42,E127,row,no exact link,Net cash provided by operating activities,[],55242233ea4290022c6b4865f3654c4aa8dcee5db753557769ca047904014483
+24,dense,2,alphabet-2024,61,E252,row,no exact link,Cash and cash equivalents at end of period,[],4d971cf431d1e9c1b229ac10842f6341211d674fbad565756783e93d7226a1d8
+24,dense,3,alphabet-2023,42,E129,row,no exact link,Net cash used in financing activities,[],6a5be819a82bc070f0529dfdfeec4f98f9a6f60df704e1bd91eddaeb59ff5002
+24,dense,4,alphabet-2024,61,E251,row,no exact link,Cash and cash equivalents at beginning of period,[],62f698d96de9657b0eb1be53c5df15716790cbf6a9700ca54aef1c19e345744f
+24,dense,5,alphabet-2023,56,E246,row,no exact link,Cash and cash equivalents at beginning of period,[],86d0fd8ea035bdfb5fab414d48c4db3922fb866bcbc115344441e0f73c519d65
+25,hybrid,1,meta-2022,88,E280,row,linked,Revenue,"[('meta-2022', 88, 'revenue', 2022)]",9dbba7f972300f56960b13f6bb4476ffd9ccde2cefd2b1c5c44dc1fb75c897e0
+25,hybrid,2,meta-2023,92,E296,row,linked,Revenue,"[('meta-2023', 92, 'revenue', 2023)]",1e196b9e5324bfa4149756f0c71ff5f8c38ba3bd2c62ff65cb21c72cf0912089
+25,hybrid,3,meta-2022,72,E219,text,no exact link,"Revenue The following table sets forth our revenue by source and by segment. For comparative purposes, amounts",[],2cf63eed659b775b01f8404709ea60b47bcd49a0b94f3f771343a69652891f51
+25,hybrid,4,meta-2023,92,E297,row,no exact link,Costs and expenses: Cost of revenue,[],d639ec98bd97b0f83f1edb37f3c77b968893760e5163ca62dfe25a04b6995f30
+25,hybrid,5,meta-2022,72,E220,text,no exact link,"foreign exchange impact. In addition, the decrease in average price per ad was impacted by a reduction in adve",[],3fbc635cdf36608e678349b730c18fdde7bbb74771d43d826b7f6003d270df64
+25,dense,1,meta-2022,72,E219,text,no exact link,"Revenue The following table sets forth our revenue by source and by segment. For comparative purposes, amounts",[],2cf63eed659b775b01f8404709ea60b47bcd49a0b94f3f771343a69652891f51
+25,dense,2,meta-2023,92,E297,row,no exact link,Costs and expenses: Cost of revenue,[],d639ec98bd97b0f83f1edb37f3c77b968893760e5163ca62dfe25a04b6995f30
+25,dense,3,meta-2022,88,E281,row,no exact link,Costs and expenses: Cost of revenue,[],847f25ca26f202234ccb0d8222c58063a442863f3cab87836adc23d34c87194c
+25,dense,4,meta-2023,77,E236,text,no exact link,"Revenue The following table sets forth our revenue by source and by segment: Year Ended December 31, 2023 vs 2",[],60178308df8ba9ee5f04da82b06a4dc3b8173ba72412e34160c314db094ef660
+25,dense,5,meta-2022,88,E280,row,linked,Revenue,"[('meta-2022', 88, 'revenue', 2022)]",9dbba7f972300f56960b13f6bb4476ffd9ccde2cefd2b1c5c44dc1fb75c897e0
+26,hybrid,1,berkshire-2024,88,E313,row,linked,Total assets,"[('berkshire-2024', 88, 'total assets', 2024)]",12d26c8e7a33119f7885b6890f2971cadb99b17e9bbc0fa7620e04f43b7870b9
+26,hybrid,2,berkshire-2025,92,E343,row,linked,Total assets,"[('berkshire-2025', 92, 'total assets', 2025)]",f5b67769f55773684db0f84916808ae7a4ec93f7c57fe9dee19a1711046a4038
+26,hybrid,3,berkshire-2024,54,E172,text,no exact link,program. Berkshire will not repurchase its common stock if the repurchases reduce the value of Berkshire’s con,[],bf2f5ee00e90c5717b9e499d217762d57c0d85b05d35f7ac0e6d867923e65f17
+26,hybrid,4,berkshire-2025,93,E358,row,no exact link,Total liab ilities,[],c0ed94bebc86ebf8c0f7777d09e89c0674f01844791adeb2862725bc9729283b
+26,hybrid,5,berkshire-2024,77,E255,text,no exact link,Management’s Discussion and Analysis Financial Condition Our Consolidated Balance Sheet continues to reflect s,[],a806bdbd1fa7b96f19351834e04b3ba32f5a52fa3201e9f705281b5efff6fc86
+26,dense,1,berkshire-2024,54,E172,text,no exact link,program. Berkshire will not repurchase its common stock if the repurchases reduce the value of Berkshire’s con,[],bf2f5ee00e90c5717b9e499d217762d57c0d85b05d35f7ac0e6d867923e65f17
+26,dense,2,berkshire-2025,59,E180,text,no exact link,"ted cash, cash equivalent sand U.S. Treasury Bills holdings to less than $30 billion. Stock Performance Graph ",[],a76801ac2c3d2e7a2147a23ef2ffe0060cd4ebee2e927be4b576d95f08a4e593
+26,dense,3,berkshire-2024,77,E255,text,no exact link,Management’s Discussion and Analysis Financial Condition Our Consolidated Balance Sheet continues to reflect s,[],a806bdbd1fa7b96f19351834e04b3ba32f5a52fa3201e9f705281b5efff6fc86
+26,dense,4,berkshire-2025,92,E343,row,linked,Total assets,"[('berkshire-2025', 92, 'total assets', 2025)]",f5b67769f55773684db0f84916808ae7a4ec93f7c57fe9dee19a1711046a4038
+26,dense,5,berkshire-2024,130,E554,text,no exact link,Notes to Consolidated Financial Statements (24) Pension plans A reconciliation of the pre-tax accumulated othe,[],112576459257c1c67c8cc444ff3517990783d114e87ffd9aaae2a3f032172a2b
+27,hybrid,1,tesla-2023,40,E121,text,no exact link,"Automotive leasing revenue decreased $356 million, or 14%, in the year ended December 31, 2023 as compared to ",[],8da3109de2294ad63562c9b1ca0556e9868d8e2e1d93e22bc02bf5a407693650
+27,hybrid,2,tesla-2024,51,E166,row,no exact link,Deferred revenue,[],2688c3ff4822d44476d4a44bfda2d4a752f2d10792ba88cceb1b83927b2f3363
+27,hybrid,3,tesla-2023,40,E122,text,no exact link,"2021 Change (Dollars in millions) 2023 2022 2021 $ % $ % Cost of revenues Automotive sales $ 65,121 $ 49,599 $",[],5ce1d36f7e0b519aa2cc29e2f211d3ab9fac67b1daec1fa93990a26cb3b53d7d
+27,hybrid,4,tesla-2024,55,E239,row,no exact link,Changes in operating assets and liabilities: Deferred revenue,[],eae92ef07d39848cba59f00f8f46feea95f8a9bdd0487860b3d4b284a0a96405
+27,hybrid,5,tesla-2023,60,E292,text,no exact link,"million, respectively, mainly due to contractual payment terms. Revenue recognized from the deferred revenue b",[],9e9590fb3c4a08586fa895460b7b0865745072d2eea539d07947b3a1d81144b1
+27,dense,1,tesla-2023,50,E167,row,no exact link,Deferred revenue,[],b75b3c189464778f3d1582ec230eb83a53664085210c09d7e8becb31322c8db1
+27,dense,2,tesla-2024,51,E166,row,no exact link,Deferred revenue,[],2688c3ff4822d44476d4a44bfda2d4a752f2d10792ba88cceb1b83927b2f3363
+27,dense,3,tesla-2023,40,E121,text,no exact link,"Automotive leasing revenue decreased $356 million, or 14%, in the year ended December 31, 2023 as compared to ",[],8da3109de2294ad63562c9b1ca0556e9868d8e2e1d93e22bc02bf5a407693650
+27,dense,4,tesla-2024,55,E261,row,no exact link,"Changes in operating assets and liabilities: Cash and cash equivalents and restricted cash, beginning of period",[],d22f23b749b63e4a1bd2c43a69ab2ad04f981b20c2dbe62730a4d6049c9b4f6d
+27,dense,5,tesla-2023,50,E171,row,no exact link,"Deferred revenue, net of current portion",[],6f2e6968a9172c2ae8f83d2bb2e858f5181501875841cd74be4fc27c706792ec
+28,hybrid,1,costco-2022,42,E137,row,linked,TOTAL ASSETS,"[('costco-2022', 42, 'total assets', 2022)]",ce8a966c0197fcf52f2320be0cc8fdbaba3cd5b283b5905a190957728bf2875b
+28,hybrid,2,costco-2023,43,E134,row,linked,TOTAL ASSETS,"[('costco-2023', 43, 'total assets', 2023)]",1ddf411030d9343790b374fd09249fb6d7f32b44c82a6367fe87f83762057da4
+28,hybrid,3,costco-2022,42,E133,row,no exact link,Total current assets,[],b5588bd96b6fcdb86c03d63822718f53746090deaab745c0c2b1afa1defc98b6
+28,hybrid,4,costco-2023,43,E130,row,no exact link,Total current assets,[],13e4372cb38fc113c6ce8cafecc2821b27f75206cc87b6b4b470cb29f435cb3b
+28,hybrid,5,costco-2022,26,E65,text,no exact link,Performance Graph The following graph compares the cumulative total shareholder return assuming reinvestment o,[],e1b6b46fe4a12652d602a1352f68bc1ad67b14365f0a122d2164d2c9fe0b9e63
+28,dense,1,costco-2022,42,E137,row,linked,TOTAL ASSETS,"[('costco-2022', 42, 'total assets', 2022)]",ce8a966c0197fcf52f2320be0cc8fdbaba3cd5b283b5905a190957728bf2875b
+28,dense,2,costco-2023,26,E63,text,no exact link,Performance Graph The following graph compares the cumulative total shareholder return assuming reinvestment o,[],1f43af64bbd8955737e75128b7f836450e147551b87620cd8665ffa3498bc8ba
+28,dense,3,costco-2022,42,E133,row,no exact link,Total current assets,[],b5588bd96b6fcdb86c03d63822718f53746090deaab745c0c2b1afa1defc98b6
+28,dense,4,costco-2023,43,E130,row,no exact link,Total current assets,[],13e4372cb38fc113c6ce8cafecc2821b27f75206cc87b6b4b470cb29f435cb3b
+28,dense,5,costco-2022,42,E132,row,no exact link,Other current assets,[],e113b3d20ee298234ca158a587c55cda632a227426b95272b9bdabc7c364aaef
+29,hybrid,1,costco-2024,42,E113,row,linked,Operating income,"[('costco-2024', 42, 'operating income', 2024)]",db299ee0bc626bd92d8199c109ba2c9e5a4e26c928ae5665f4dfad1fce4406d3
+29,hybrid,2,costco-2025,41,E108,row,linked,Operating income,"[('costco-2025', 41, 'operating income', 2025)]",72a5eb2a3a1374bd4c5212940a4c538c98485e7888d976e8676c996cf9490bae
+29,hybrid,3,costco-2024,43,E129,row,no exact link,TO COSTCO,[],9dc7bbb04afee98ba07a9ee88762c07da0488a9451b28a5d0ae5ca17fbf3fbcf
+29,hybrid,4,costco-2025,41,E111,row,no exact link,INCOME BEFORE INCOME TAXES,[],c731c6c274e971f53f18618dcb9423172efc97ca2a7b7805bf9e518bf98ca3b5
+29,hybrid,5,costco-2024,47,E197,text,no exact link,relate to net income attributable to Costco. Fiscal Year End The Company operates on a 52/53-week fiscal year ,[],b8f827e02c2e7e8cbde262e89181575bffbd03bf8030459abc67b02864d75b14
+29,dense,1,costco-2024,42,E113,row,linked,Operating income,"[('costco-2024', 42, 'operating income', 2024)]",db299ee0bc626bd92d8199c109ba2c9e5a4e26c928ae5665f4dfad1fce4406d3
+29,dense,2,costco-2025,43,E140,row,no exact link,Long-term operating lease liabilities,[],c7f7560db9dda6111130e6fe108702fcb4f0a043bd3e86a9b825a78697d9bbce
+29,dense,3,costco-2024,44,E149,row,no exact link,Long-term operating lease liabilities,[],3e3259d6c23f3a3f1bc1441ef63e1aa5fa7a4ac1a94e50548ba4db3553e0b165
+29,dense,4,costco-2025,41,E108,row,linked,Operating income,"[('costco-2025', 41, 'operating income', 2025)]",72a5eb2a3a1374bd4c5212940a4c538c98485e7888d976e8676c996cf9490bae
+29,dense,5,costco-2024,44,E133,row,no exact link,"Receivables, net",[],313df6e579fb639e2d9e3984b12b44ea7519814f084de6578f9126c129e2b5fb
+30,hybrid,1,walmart-2024,42,E162,text,no exact link,"$1.42 and $1.62 for fiscal 2024, 2023 and 2022, respectively. Walmart U.S. Segment Fiscal Years Ended January ",[],dda92c9309c783a1a0bd355fbd3ad0b036bc2cf34762d654247216627dd92668
+30,hybrid,2,walmart-2025,54,E247,row,no exact link,Other comprehensive income (loss) attributable to Walmart,[],028e00b9060714da77682552298f419f9e5e687c788fffe66774cd9fd82a9e33
+30,hybrid,3,walmart-2024,80,E414,text,no exact link,"25,265 23,476 25,559 Total $ 114,641 $ 100,983 $ 100,959 Of Walmart International's total net sales, approxima",[],0387f8e86bc4f5976d085fdf18212692f84a108dd479a3202c3b4b6442be3016
+30,hybrid,4,walmart-2025,54,E250,row,no exact link,Comprehensive income attributable to Walmart,[],38d5879b58bfe9d90f04cc98415eb22e0132be1ada814341dcdd3d11ea350155
+30,hybrid,5,walmart-2024,41,E155,text,no exact link,"markdowns and merchandise mix in the U.S., higher supply chain costs and inflation related LIFO charges in the",[],3fd04faba093b834a14cfb12fa7e1487849a121054f6ad1604dd16d186f5f4b4
+30,dense,1,walmart-2024,42,E162,text,no exact link,"$1.42 and $1.62 for fiscal 2024, 2023 and 2022, respectively. Walmart U.S. Segment Fiscal Years Ended January ",[],dda92c9309c783a1a0bd355fbd3ad0b036bc2cf34762d654247216627dd92668
+30,dense,2,walmart-2025,40,E160,text,no exact link,"As a result of the factors discussed above, we reported $20.2 billion and $16.3 billion of consolidated net in",[],57e2e7b79df4a25cd52b10282cc89752819ca6aff340c09dcef963e755b9e6c3
+30,dense,3,walmart-2024,80,E414,text,no exact link,"25,265 23,476 25,559 Total $ 114,641 $ 100,983 $ 100,959 Of Walmart International's total net sales, approxima",[],0387f8e86bc4f5976d085fdf18212692f84a108dd479a3202c3b4b6442be3016
+30,dense,4,walmart-2025,40,E161,text,no exact link,"for fiscal 2025 and 2024, respectively. Comparable sales in fiscal 2025 were driven by growth in transactions ",[],75e18e5dc91fd805447b2c0400df690f770216d5037dd04c849e1b2b2c996cd4
+30,dense,5,walmart-2024,58,E318,row,no exact link,Supplemental disclosure of cash flow information: Income taxes paid,[],1555c389e54697b2aecca4a67164575a55afb7e7a252ce446d09b8001b23cec2
+31,hybrid,1,apple-2025,34,E157,row,linked,Total current liabilities,"[('apple-2025', 34, 'current liabilities', 2025)]",bb1b788d7a64740e05a21a00de20f16be5dd50059e730d50547bf32cdacccf66
+31,hybrid,2,apple-2025,34,E153,row,no exact link,Current liabilities: Other current liabilities,[],ba4915b0a03e1b513558b5f2462e9963059b186bcbb57d97f2d6acb233569c79
+31,hybrid,3,apple-2025,34,E160,row,no exact link,Total non-current liabilities,[],119905e846eb5517806ba6cdcc45dfa9bd9c8a9c96117752ea20c92488539c4d
+31,hybrid,4,apple-2025,34,E159,row,no exact link,Non-current liabilities: Other non-current liabilities,[],dbe3f4b4f51fdba76daf9a44f73ee6806ace2e46225c365655bfd3334d987968
+31,hybrid,5,apple-2025,34,E145,row,no exact link,Current assets: Other current assets,[],814865f615872f99d5a03564750f434109478a289a7b3761b37a3c2ab2345e13
+31,dense,1,apple-2025,34,E157,row,linked,Total current liabilities,"[('apple-2025', 34, 'current liabilities', 2025)]",bb1b788d7a64740e05a21a00de20f16be5dd50059e730d50547bf32cdacccf66
+31,dense,2,apple-2025,34,E152,row,no exact link,Current liabilities: Accounts payable,[],f91cca71b782601e5676c56195dd50a4f0adc559a7314b838d5ef936a573b6fa
+31,dense,3,apple-2025,34,E160,row,no exact link,Total non-current liabilities,[],119905e846eb5517806ba6cdcc45dfa9bd9c8a9c96117752ea20c92488539c4d
+31,dense,4,apple-2025,34,E156,row,no exact link,Current liabilities: Term debt,[],7a9d885c0449ca67313126610ccae43f1fea96e10ec5faf611827379a752043d
+31,dense,5,apple-2025,34,E159,row,no exact link,Non-current liabilities: Other non-current liabilities,[],dbe3f4b4f51fdba76daf9a44f73ee6806ace2e46225c365655bfd3334d987968
+32,hybrid,1,nvidia-2025,144,E439,row,linked,Gross profit,"[('nvidia-2025', 144, 'gross profit', 2025)]",1b6f86696f9a58397837c9aafee9d7a69fa1f1f1e82b55d69156b9422e57291d
+32,hybrid,2,nvidia-2025,18,E41,text,no exact link,BUSINESS OVERVIEW Fiscal 2025 marked an extraordinary year for NVIDIA’s growth with revenue surging 114% year ,[],68f5e5fa8b15c00d4489940a7fad46adc240ede15235f2c80ccf51e2af8fe844
+32,hybrid,3,nvidia-2025,144,E453,row,no exact link,Net income per share: Diluted,[],7c6039761036525fdc7557c5ab4b20a77daf19f19165f06647a4749b411f420a
+32,hybrid,4,nvidia-2025,144,E452,row,no exact link,Net income per share: Basic,[],288193e9fd97acaff244d86ab1bc1ae4fd132374e0fb001bd336462ed2fd5655
+32,hybrid,5,nvidia-2025,146,E491,row,no exact link,Shareholders’ equity: Retained earnings,[],c1ad306ae8e3dcb6d81ae02e43d8b962e15702fb9923ee6a5a5a3b6e30064281
+32,dense,1,nvidia-2025,18,E41,text,no exact link,BUSINESS OVERVIEW Fiscal 2025 marked an extraordinary year for NVIDIA’s growth with revenue surging 114% year ,[],68f5e5fa8b15c00d4489940a7fad46adc240ede15235f2c80ccf51e2af8fe844
+32,dense,2,nvidia-2025,144,E453,row,no exact link,Net income per share: Diluted,[],7c6039761036525fdc7557c5ab4b20a77daf19f19165f06647a4749b411f420a
+32,dense,3,nvidia-2025,144,E439,row,linked,Gross profit,"[('nvidia-2025', 144, 'gross profit', 2025)]",1b6f86696f9a58397837c9aafee9d7a69fa1f1f1e82b55d69156b9422e57291d
+32,dense,4,nvidia-2025,144,E452,row,no exact link,Net income per share: Basic,[],288193e9fd97acaff244d86ab1bc1ae4fd132374e0fb001bd336462ed2fd5655
+32,dense,5,nvidia-2025,146,E491,row,no exact link,Shareholders’ equity: Retained earnings,[],c1ad306ae8e3dcb6d81ae02e43d8b962e15702fb9923ee6a5a5a3b6e30064281
+33,hybrid,1,meta-2024,89,E305,row,linked,Net income,"[('meta-2024', 89, 'net income', 2024)]",6e3e7971eaab1973ad10a1d8f76b490efcb0b2bf1a2bbe6770608bde3c8887b7
+33,hybrid,2,meta-2024,90,E311,row,no exact link,Net income,[],d75fc817fb14c5611bd163e36afc2a4c4e6297cd92cd65aaf4f5c5924e9fdb2f
+33,hybrid,3,meta-2024,92,E318,row,no exact link,Net income,[],b6742728acee1693ea8ecd62162dc231cf65d36190b853a28aa7717cd4db7fc8
+33,hybrid,4,meta-2024,90,E313,row,no exact link,"Other comprehensive income (loss): other, net of tax",[],0d08d3cc9752866a31c8108eec2a06fa42bfa9d20203160154c6f52ddd2b9229
+33,hybrid,5,meta-2024,89,E302,row,no exact link,"Interest and other income (expense), net",[],1a62d63529b187b37ad81a17159530f311e92927f6fffdd7eff8224f136dc636
+33,dense,1,meta-2024,89,E302,row,no exact link,"Interest and other income (expense), net",[],1a62d63529b187b37ad81a17159530f311e92927f6fffdd7eff8224f136dc636
+33,dense,2,meta-2024,89,E305,row,linked,Net income,"[('meta-2024', 89, 'net income', 2024)]",6e3e7971eaab1973ad10a1d8f76b490efcb0b2bf1a2bbe6770608bde3c8887b7
+33,dense,3,meta-2024,89,E308,row,no exact link,Weighted-average shares used to compute earnings per share: Basic,[],d0f5001969a5b25da6a8a69b9c7e37d55beaab643cac141a0a9b368bce790c9b
+33,dense,4,meta-2024,89,E309,row,no exact link,Weighted-average shares used to compute earnings per share: Diluted,[],66af761b762d514e6617c52ca6e464882ca48930137c035a182e6fb632cd0fc7
+33,dense,5,meta-2024,90,E311,row,no exact link,Net income,[],d75fc817fb14c5611bd163e36afc2a4c4e6297cd92cd65aaf4f5c5924e9fdb2f
+34,hybrid,1,costco-2024,43,E129,row,no exact link,TO COSTCO,[],9dc7bbb04afee98ba07a9ee88762c07da0488a9451b28a5d0ae5ca17fbf3fbcf
+34,hybrid,2,costco-2024,42,E113,row,linked,Operating income,"[('costco-2024', 42, 'operating income', 2024)]",db299ee0bc626bd92d8199c109ba2c9e5a4e26c928ae5665f4dfad1fce4406d3
+34,hybrid,3,costco-2024,44,E149,row,no exact link,Long-term operating lease liabilities,[],3e3259d6c23f3a3f1bc1441ef63e1aa5fa7a4ac1a94e50548ba4db3553e0b165
+34,hybrid,4,costco-2024,44,E138,row,no exact link,Operating lease right-of-use assets,[],b8799be020e2749ef84bd682f540f8480008c8753d7304cbd102b93f2632b119
+34,hybrid,5,costco-2024,46,E170,row,no exact link,Changes in operating assets and liabilities: Net cash provided by operating activities,[],1c48b5b161dfb0300a5955897162f8e84d9a06dd53d01bff6eae2fbf94cb9c83
+34,dense,1,costco-2024,44,E149,row,no exact link,Long-term operating lease liabilities,[],3e3259d6c23f3a3f1bc1441ef63e1aa5fa7a4ac1a94e50548ba4db3553e0b165
+34,dense,2,costco-2024,47,E196,text,no exact link,"COSTCO WHOLESALE CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (amounts in millions, except share, pe",[],a240d2f02f3a644b36e0eb1eeacd1cdd870fac5b68637f9e4235ac5fbaeb00ce
+34,dense,3,costco-2024,44,E151,row,no exact link,TOTAL LIABILITIES,[],567a34e0bdffea81dd3716234fdd7ee1375c58715490767999bc4fd36b690f0f
+34,dense,4,costco-2024,42,E113,row,linked,Operating income,"[('costco-2024', 42, 'operating income', 2024)]",db299ee0bc626bd92d8199c109ba2c9e5a4e26c928ae5665f4dfad1fce4406d3
+34,dense,5,costco-2024,44,E156,row,no exact link,TOTAL EQUITY,[],5a2890f98feec34c3ab0cbc80da5862eab9000bfb5eb87c96c8637e8ec29924f
+35,hybrid,1,walmart-2025,53,E224,row,no exact link,Interest: Debt,[],08f121c5993fe6166b9cd5094fd653f4a707138f14d30117872242fbcb5cb82f
+35,hybrid,2,walmart-2025,55,E280,row,linked,Total Walmart shareholders' equity,"[('walmart-2025', 55, ""shareholders' equity"", 2025)]",3a1950fb4e5b74bdd05708398401ed1b728a721180b0721cc3e5385111b1518e
+35,hybrid,3,walmart-2025,55,E282,row,no exact link,Total shareholders' equity,[],5ed6f29710b0a55b17df3c3fdfdf8914c73bf95f263279b77548c1cb42276688
+35,hybrid,4,walmart-2025,55,E271,row,no exact link,Long-term debt,[],cf81eaca7809e27836d0e3eaac9c15941aeb8e591240cadd4dedea3ba8137a70
+35,hybrid,5,walmart-2025,57,E307,row,no exact link,Cash flows from financing activities: Repayments of long-term debt,[],ed9e0961855f4a6354fc41b56e7efd628dfe51da2ba7c08379e5373399062fd3
+35,dense,1,walmart-2025,44,E195,text,no exact link,of both Massmart and Alert Innovation. The Alert Innovation entity was subsequently sold and deconsolidated in,[],52f36dfc7c71c43c92d21906ef5d61e52b60ec297f2d88c120ca6dd22bed86fa
+35,dense,2,walmart-2025,55,E277,row,no exact link,Shareholders' equity: Capital in excess of par value,[],86b253b7263ffda4b39f71d1f6da17770e21ba2e6c4b854433b572d897e3920c
+35,dense,3,walmart-2025,55,E279,row,no exact link,Shareholders' equity: Accumulated other comprehensive loss,[],06e15e131ae87708e4a13b7e9fc7442b90a13247f96d7f1d30b94cfd4b0a0812
+35,dense,4,walmart-2025,53,E224,row,no exact link,Interest: Debt,[],08f121c5993fe6166b9cd5094fd653f4a707138f14d30117872242fbcb5cb82f
+35,dense,5,walmart-2025,55,E267,row,no exact link,Current liabilities: Long-term debt due within one year,[],6425b4ec9a519878d3dc595b1a475a1f100498958a45e064ebccc27386b8b0e7
+36,hybrid,1,apple-2024,34,E153,row,no exact link,Current liabilities: Deferred revenue,[],0a5b806a900ca1625af203b87ae87e183fb0ef6c5a25e82038d24b21a4ceda60
+36,hybrid,2,amazon-2024,51,E240,row,no exact link,Current liabilities: Unearned revenue,[],fd1263cfb2c4e18904ee87c456b7262cf07368d8603d3a3bbe4a9c856785e4e3
+36,hybrid,3,apple-2024,38,E220,text,no exact link,of certain products. Total net sales include $7.7 billion of revenue recognized in 2024 that was included in d,[],8f5e08c2d5b6143ddc1e942a4bdcc0041758a1fcbbdc6e66765b573ec4d4e3f6
+36,hybrid,4,amazon-2024,48,E178,row,no exact link,Changes in operating assets and liabilities: Unearned revenue,[],aff3e3dbba30056be6556ffedc1d43ebf0b02f21ba06b52681f5203df75ad8c0
+36,hybrid,5,apple-2024,26,E92,text,no exact link,"Products and Services Performance The following table shows net sales by category for 2024, 2023 and 2022 (dol",[],b16aefba487604357d6d5bed23d11f5ca8ca967f6676556ce48124402b02c5e8
+36,dense,1,apple-2024,38,E220,text,no exact link,of certain products. Total net sales include $7.7 billion of revenue recognized in 2024 that was included in d,[],8f5e08c2d5b6143ddc1e942a4bdcc0041758a1fcbbdc6e66765b573ec4d4e3f6
+36,dense,2,amazon-2024,2,E2,text,no exact link,Dear Shareholders: 2024 was a strong year for Amazon. Our total revenue grew 11% year-over-year (“YoY”) from $,[],2e86ca6f53f627a7685cea23dd57c60b590d50e0a1d737159c15196690dd2657
+36,dense,3,apple-2024,26,E92,text,no exact link,"Products and Services Performance The following table shows net sales by category for 2024, 2023 and 2022 (dol",[],b16aefba487604357d6d5bed23d11f5ca8ca967f6676556ce48124402b02c5e8
+36,dense,4,amazon-2024,51,E240,row,no exact link,Current liabilities: Unearned revenue,[],fd1263cfb2c4e18904ee87c456b7262cf07368d8603d3a3bbe4a9c856785e4e3
+36,dense,5,apple-2024,39,E229,text,no exact link,"128,056 1,966 34,611 91,479 (2)(3) $ 160,600 $ 688 $ (4,638) $ 156,650 $ 29,943 $ 35,228 $ 91,479 Total Apple ",[],d06f05315da68203f69838d2236c3b3a99e9de4032cda61953e8eb3eacee9367
+37,hybrid,1,alphabet-2024,59,E213,row,no exact link,Cash flow hedges: net income,[],0d2803878997386e5d211b5da5680531ef19a146b0c45d4a6a666dfd15a7dd5d
+37,hybrid,2,meta-2024,90,E311,row,no exact link,Net income,[],d75fc817fb14c5611bd163e36afc2a4c4e6297cd92cd65aaf4f5c5924e9fdb2f
+37,hybrid,3,alphabet-2024,59,E208,row,no exact link,Net income,[],13c8440ccdbb38fc6e2c8212d27cdf4ba3eb14da6aa5d5f4185f3baf3c6cf753
+37,hybrid,4,meta-2024,89,E305,row,linked,Net income,"[('meta-2024', 89, 'net income', 2024)]",6e3e7971eaab1973ad10a1d8f76b490efcb0b2bf1a2bbe6770608bde3c8887b7
+37,hybrid,5,alphabet-2024,58,E204,row,linked,Net income,"[('alphabet-2024', 58, 'net income', 2024)]",b1ef4a18d275a6b5a91de0b7934a3614dbd567fe100fe1fbc2cb7e774038c87d
+37,dense,1,alphabet-2024,33,E103,text,no exact link,Part I Part II Part III Part IV Comparison of Cumulative 5-Year Total Return* ALPHABET INC. CLASS A COMMON STO,[],5c37c2979ca6826f3dc4c10b962dff0da72f31a8a9a6b98da231e755e23eb8ff
+37,dense,2,meta-2024,90,E311,row,no exact link,Net income,[],d75fc817fb14c5611bd163e36afc2a4c4e6297cd92cd65aaf4f5c5924e9fdb2f
+37,dense,3,alphabet-2024,33,E104,text,no exact link,performance. Comparison of Cumulative 5-Year Total Return* ALPHABET INC. CLASS C CAPITAL STOCK Among Alphabet ,[],25ef5c60a467b35a02808a8f8a660843f737690dff863b3d813109bd948daf66
+37,dense,4,meta-2024,89,E305,row,linked,Net income,"[('meta-2024', 89, 'net income', 2024)]",6e3e7971eaab1973ad10a1d8f76b490efcb0b2bf1a2bbe6770608bde3c8887b7
+37,dense,5,alphabet-2024,59,E213,row,no exact link,Cash flow hedges: net income,[],0d2803878997386e5d211b5da5680531ef19a146b0c45d4a6a666dfd15a7dd5d
+38,hybrid,1,tesla-2025,52,E165,row,linked,Total assets,"[('tesla-2025', 52, 'total assets', 2025)]",038b1c38b2ebf3b42c8404b9a2bcb3452b202af696b693f124a3abf42228dd30
+38,hybrid,2,nvidia-2025,146,E479,row,linked,Total assets,"[('nvidia-2025', 146, 'total assets', 2025)]",c49acb45527b2428b9f279f12a0fe8eca2c062c72667ea5cbefc4e40be8b4c18
+38,hybrid,3,tesla-2025,52,E157,row,no exact link,Total current assets,[],8307439b5ec5f5a0d1ebbfe24bdcde22ad8f31541d4df4e4d73b141cb9012493
+38,hybrid,4,nvidia-2025,148,E525,row,no exact link,Cash flows from financing activities: assets,[],355352421647fac3e7a71e4f770128c87256e2b1a3763054e06f47ac9a792ea2
+38,hybrid,5,tesla-2025,96,E418,row,no exact link,Total assets,[],a36c2f0262ac1d8bf8d86f6e2b309181f2ac2eec829657aefe59f158c2ea3eec
+38,dense,1,tesla-2025,52,E165,row,linked,Total assets,"[('tesla-2025', 52, 'total assets', 2025)]",038b1c38b2ebf3b42c8404b9a2bcb3452b202af696b693f124a3abf42228dd30
+38,dense,2,nvidia-2025,18,E41,text,no exact link,BUSINESS OVERVIEW Fiscal 2025 marked an extraordinary year for NVIDIA’s growth with revenue surging 114% year ,[],68f5e5fa8b15c00d4489940a7fad46adc240ede15235f2c80ccf51e2af8fe844
+38,dense,3,tesla-2025,52,E162,row,no exact link,Digital assets,[],26dbd4226709fe8fee7127cd02cd0e8ed87f7861bdb63751e08435cce70e6522
+38,dense,4,nvidia-2025,146,E470,row,no exact link,Current assets: Inventories,[],9e5655412f6d825602f5d73def5da0fe43417f2055d5eb6073a32bc8d6c53852
+38,dense,5,tesla-2025,52,E164,row,no exact link,Other non-current assets,[],0cd4d67c764141545033ae422da40cfd76e732167ec56fff9eca108e019d12c5
+39,hybrid,1,costco-2025,41,E108,row,linked,Operating income,"[('costco-2025', 41, 'operating income', 2025)]",72a5eb2a3a1374bd4c5212940a4c538c98485e7888d976e8676c996cf9490bae
+39,hybrid,2,walmart-2025,40,E157,row,no exact link,Operating income,[],4fdf46960d3d8c8bc65efa158910d9e8aa4287dc1336b6a353df6d8eb451280a
+39,hybrid,3,costco-2025,41,E113,row,no exact link,NET INCOME,[],b4931a20b59c0cc72cd2c6add232e7f8e8528d05f735e5d0f859b39de50754b9
+39,hybrid,4,walmart-2025,53,E223,row,linked,Costs and expenses: Operating income,"[('walmart-2025', 53, 'operating income', 2025)]",ee6dd219191ffaebbb8e233d9eca6ecb238982d760aee936b0fc368a7a763901
+39,hybrid,5,costco-2025,41,E111,row,no exact link,INCOME BEFORE INCOME TAXES,[],c731c6c274e971f53f18618dcb9423172efc97ca2a7b7805bf9e518bf98ca3b5
+39,dense,1,costco-2025,46,E185,text,no exact link,"COSTCO WHOLESALE CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (amounts in millions, except share, pe",[],65ede9347f006f831ea9e52bc71d999add223e22c97855582ecbb6d6f664a832
+39,dense,2,walmart-2025,40,E160,text,no exact link,"As a result of the factors discussed above, we reported $20.2 billion and $16.3 billion of consolidated net in",[],57e2e7b79df4a25cd52b10282cc89752819ca6aff340c09dcef963e755b9e6c3
+39,dense,3,costco-2025,27,E64,text,no exact link,Performance Graph The following graph compares the cumulative total shareholder return assuming reinvestment o,[],6c0fd103c3dabb44b8b2b5c7d1a580589a2ab7297a6db5a37732145d3bb674fc
+39,dense,4,walmart-2025,36,E130,text,no exact link,"% 23.7 % Operating expenses as a percentage of net sales 20.7 % 20.4 % Operating income $ 29,348 $ 27,012 Oper",[],3b19e176d061cc50853be719d11e40e9d0afe2a474463a95ee09e57181eff788
+39,dense,5,costco-2025,41,E108,row,linked,Operating income,"[('costco-2025', 41, 'operating income', 2025)]",72a5eb2a3a1374bd4c5212940a4c538c98485e7888d976e8676c996cf9490bae
+40,hybrid,1,coke-2024,65,E272,row,no exact link,The Coca-Cola Company,[],dfa8ffa35f8b70c974a6079bf5db92b56ba66c9c05c76402e75c90087c872af8
+40,hybrid,2,berkshire-2024,92,E403,row,linked,Changes in operating assets and liabilities: Net cash flows from operating activities,"[('berkshire-2024', 92, 'operating cash flow', 2024)]",ed8d7c1391398265209544ba15a7829b52365bb334b254e7d8adf6f201d0a346
+40,hybrid,3,coke-2024,67,E317,row,linked,Adjustments to reconcile consolidated net income to net cash provided by operating activities: Net Cash Provided by Operating Activities,"[('coke-2024', 67, 'operating cash flow', 2024)]",f89499fb21bbe956c5e5063bf370435e6b942157dc21b59c715503be33d8d9e3
+40,hybrid,4,berkshire-2024,92,E423,row,no exact link,Cash flows from financing activities: Cash and cash equivalents and restricted cash at the beginning of the year*,[],816c50fdbda81200edae3e9270898819d8a3670bd940d0f87e9e201bcc3ec2af
+40,hybrid,5,coke-2024,67,E337,row,no exact link,"Cash, Cash Equivalents, Restricted Cash and Restricted Cash Equivalents at End of Year",[],2f15adcde1a96dbd8b409b67756689c4a62902a0bf2bfe5280e7b3cddab0f10f
+40,dense,1,coke-2024,38,E132,text,no exact link,• Operations Review — an analysis of our consolidated results of operations for 2024 and 2023 and year-to-year,[],b2a8069e9446c29373febdd2c7aa2b7cce2919a3b1b26b06df2e4967971235b2
+40,dense,2,berkshire-2024,92,E428,text,no exact link,BERKSHIRE HATHAWAY INC. and Subsidiaries CONSOLIDATED STATEMENTS OF CASH FLOWS (dollars in millions) Year Ende,[],35130dcc718bf4645cda8698ca1958306d1220a682a77d331d7ecec0868a0fcc
+40,dense,3,coke-2024,67,E340,text,no exact link,THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December,[],ce36561e9fdc60a2b4d87d63bdb8e254a0852988e020a8170b4527e4bac5a992
+40,dense,4,berkshire-2024,23,E59,text,no exact link,"Part I Item 1. Business Description Berkshire Hathaway Inc. (“Berkshire,” “Company” or “Registrant”) is a hold",[],813f53cbb46848fb5f987276d66e3547b61bb797b5a9ea992a12311b7d964594
+40,dense,5,coke-2024,67,E337,row,no exact link,"Cash, Cash Equivalents, Restricted Cash and Restricted Cash Equivalents at End of Year",[],2f15adcde1a96dbd8b409b67756689c4a62902a0bf2bfe5280e7b3cddab0f10f
+41,hybrid,1,walmart-2025,54,E250,row,no exact link,Comprehensive income attributable to Walmart,[],38d5879b58bfe9d90f04cc98415eb22e0132be1ada814341dcdd3d11ea350155
+41,hybrid,2,costco-2025,41,E105,row,linked,Total revenue,"[('costco-2025', 41, 'revenue', 2025)]",55b29fd1c48ec3f505905bf96aaab011d7f838f2b1a9b74413b541e764cf133c
+41,hybrid,3,walmart-2025,54,E242,row,no exact link,Consolidated net income attributable to Walmart,[],573c18308fbf69c9eb4d5b64a3681e557c90924c9ef90a02f0fa2e6322d21431
+41,hybrid,4,costco-2025,46,E185,text,no exact link,"COSTCO WHOLESALE CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (amounts in millions, except share, pe",[],65ede9347f006f831ea9e52bc71d999add223e22c97855582ecbb6d6f664a832
+41,hybrid,5,walmart-2025,54,E247,row,no exact link,Other comprehensive income (loss) attributable to Walmart,[],028e00b9060714da77682552298f419f9e5e687c788fffe66774cd9fd82a9e33
+41,dense,1,walmart-2025,41,E166,row,no exact link,Operating expenses,[],6f8eb867196f5fd818f933cb3e8c1bdbbe325ae0582852ca99beb3d898e24a13
+41,dense,2,costco-2025,41,E105,row,linked,Total revenue,"[('costco-2025', 41, 'revenue', 2025)]",55b29fd1c48ec3f505905bf96aaab011d7f838f2b1a9b74413b541e764cf133c
+41,dense,3,walmart-2025,58,E322,text,no exact link,Walmart Inc. Notes to Consolidated Financial Statements Note 1. Summary of Significant Accounting Policies Gen,[],992e46f68ff6ad933ceed06ae13049691db398337591e9d56d6e9e69184a47e6
+41,dense,4,costco-2025,46,E185,text,no exact link,"COSTCO WHOLESALE CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (amounts in millions, except share, pe",[],65ede9347f006f831ea9e52bc71d999add223e22c97855582ecbb6d6f664a832
+41,dense,5,walmart-2025,53,E222,row,no exact link,"Costs and expenses: Operating, selling, general and administrative expenses",[],103dc7746e03e5ea528fd9d0eed0392b0998492ee3e415e8760f3d350ff1e8c5
+42,hybrid,1,meta-2024,90,E311,row,no exact link,Net income,[],d75fc817fb14c5611bd163e36afc2a4c4e6297cd92cd65aaf4f5c5924e9fdb2f
+42,hybrid,2,amazon-2024,50,E222,row,no exact link,Net income (loss),[],65d07a53a0ae8ee7adb06d6d63f46930f49e86a236a78ba0a49b86542f3fa0fc
+42,hybrid,3,meta-2024,89,E305,row,linked,Net income,"[('meta-2024', 89, 'net income', 2024)]",6e3e7971eaab1973ad10a1d8f76b490efcb0b2bf1a2bbe6770608bde3c8887b7
+42,hybrid,4,amazon-2024,49,E216,row,linked,Net income (loss),"[('amazon-2024', 49, 'net income', 2024)]",09dce912ec5edb3320d0dce85d3b890a4a49ca745b3a2711362f37d0b9e4c866
+42,hybrid,5,meta-2024,92,E318,row,no exact link,Net income,[],b6742728acee1693ea8ecd62162dc231cf65d36190b853a28aa7717cd4db7fc8
+42,dense,1,meta-2024,90,E311,row,no exact link,Net income,[],d75fc817fb14c5611bd163e36afc2a4c4e6297cd92cd65aaf4f5c5924e9fdb2f
+42,dense,2,amazon-2024,2,E2,text,no exact link,Dear Shareholders: 2024 was a strong year for Amazon. Our total revenue grew 11% year-over-year (“YoY”) from $,[],2e86ca6f53f627a7685cea23dd57c60b590d50e0a1d737159c15196690dd2657
+42,dense,3,meta-2024,89,E305,row,linked,Net income,"[('meta-2024', 89, 'net income', 2024)]",6e3e7971eaab1973ad10a1d8f76b490efcb0b2bf1a2bbe6770608bde3c8887b7
+42,dense,4,amazon-2024,42,E155,text,no exact link,"Guidance We provided guidance on February 6, 2025, in our earnings release furnished on Form 8-K as set forth ",[],7f28f853fff606e63d991b8a9d7e962e43d1b428b8f30f0acb0ccc5e1b0fc21a
+42,dense,5,meta-2024,89,E307,row,no exact link,Earnings per share: Diluted,[],76dc74f034ccaa2184071a5e4076ffb7329ce3fcd6f37ad6052cbf4b4e7dd0e1
+43,hybrid,1,apple-2023,33,E134,row,linked,Total assets,"[('apple-2023', 33, 'total assets', 2023)]",63d3f6118005dc3d85859a881acb69c8708afd95aa02b1af808415c976b19147
+43,hybrid,2,tesla-2023,50,E164,row,linked,Total assets,"[('tesla-2023', 50, 'total assets', 2023)]",cce5af58ab2e3a754e91b8a669b627ce674dabcd055f72a4934c88c2af29e1d1
+43,hybrid,3,apple-2023,33,E129,row,no exact link,Total current assets,[],93f26329da9c5e12d0c2804a4398258f619e75ea36e4ee810d6d0dd5e12d007a
+43,hybrid,4,tesla-2023,50,E154,row,no exact link,Total current assets,[],2dc340ff0319af75676d4328fa262be9ab323b0460706cca032da4fbb7b7edd2
+43,hybrid,5,apple-2023,33,E133,row,no exact link,Total non-current assets,[],743f6cb068f06e5dfccc0dcf70029b4efc087c8540ece10677c3c1e755091fe6
+43,dense,1,apple-2023,33,E134,row,linked,Total assets,"[('apple-2023', 33, 'total assets', 2023)]",63d3f6118005dc3d85859a881acb69c8708afd95aa02b1af808415c976b19147
+43,dense,2,tesla-2023,50,E164,row,linked,Total assets,"[('tesla-2023', 50, 'total assets', 2023)]",cce5af58ab2e3a754e91b8a669b627ce674dabcd055f72a4934c88c2af29e1d1
+43,dense,3,apple-2023,33,E129,row,no exact link,Total current assets,[],93f26329da9c5e12d0c2804a4398258f619e75ea36e4ee810d6d0dd5e12d007a
+43,dense,4,tesla-2023,50,E154,row,no exact link,Total current assets,[],2dc340ff0319af75676d4328fa262be9ab323b0460706cca032da4fbb7b7edd2
+43,dense,5,apple-2023,33,E123,row,no exact link,Current assets: Cash and cash equivalents,[],b54e53ec1d7bfb913f1f0cb3be010b7e365d537eefa41e144c129bee24797dd9
+44,hybrid,1,berkshire-2025,96,E439,row,linked,Changes in operating assets and liab ilities: Net cash flows from operating activities,"[('berkshire-2025', 96, 'operating cash flow', 2025)]",c974797d34060a0df78fba944c20fb21834e70f22d4bd0741769a6825af66e44
+44,hybrid,2,amazon-2025,47,E171,row,linked,Changes in operating assets and liabilities: Net cash provided by (used in) operating activities,"[('amazon-2025', 47, 'operating cash flow', 2025)]",3aa66ff67db9eab74b029e8425d25e6377f0f984cc07056f85edbdfc21f9494f
+44,hybrid,3,berkshire-2025,96,E460,row,no exact link,Cash flows from financing activities: Cash and cash equivalents and restricted cash at the end of the year*,[],1b4ca1b12a247a4325d0344ccea65382ae5d70d048f52df949c9c052b11b3b12
+44,hybrid,4,amazon-2025,47,E186,row,no exact link,"FINANCING ACTIVITIES: Net increase (decrease) in cash, cash equivalents, and restricted cash",[],38d1bd17349685c948cc9321381811ff493f83a0ded5647dc58f6b9985a7d3ec
+44,hybrid,5,berkshire-2025,96,E459,row,no exact link,Cash flows from financing activities: Cash and cash equivalents and restricted cash at the beginning of the year,[],d8740ff1bf456bfde0e49f813cc65759a6b25b7c1d328730104e49f8a06c6d1c
+44,dense,1,berkshire-2025,145,E628,row,no exact link,Cash flows from financing activities: Increase in cash and cash equivalents,[],f4ea801c44ec00077736cf28cafdfe1842a309cb264160b855db11434b51a5ec
+44,dense,2,amazon-2025,47,E188,text,no exact link,"AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (in millions) Year Ended December 31, 2023 2024 2025 CA",[],5446cfb1b22d7c6d5bb1eafe6908590eb1c34c776d291bd8cc64ede073d53555
+44,dense,3,berkshire-2025,145,E629,row,no exact link,Cash flows from financing activities: Cash and cash equivalents at the beginning of the year,[],3681d9f0be161f37be855bd1e9c3fbcf6487519c58a2f5a3ab3750872222c5f6
+44,dense,4,amazon-2025,47,E186,row,no exact link,"FINANCING ACTIVITIES: Net increase (decrease) in cash, cash equivalents, and restricted cash",[],38d1bd17349685c948cc9321381811ff493f83a0ded5647dc58f6b9985a7d3ec
+44,dense,5,berkshire-2025,60,E190,text,no exact link,Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations Results of Opera,[],89cf10aa23ee7605362ccae4dec001382847819d863e222037fa170729919993
+45,hybrid,1,coke-2024,64,E248,row,linked,Gross Profit,"[('coke-2024', 64, 'gross profit', 2024)]",3b871e0ae7566cb65cad53112ff2788baa886ffe3ff0c8644f80fc48aff13fbe
+45,hybrid,2,nvidia-2024,150,E411,row,linked,Gross profit,"[('nvidia-2024', 150, 'gross profit', 2024)]",de56e6e956a318b99934e4df74f7ecdec8ff70e553c9ae4a1c33f2f510475e52
+45,hybrid,3,coke-2024,65,E272,row,no exact link,The Coca-Cola Company,[],dfa8ffa35f8b70c974a6079bf5db92b56ba66c9c05c76402e75c90087c872af8
+45,hybrid,4,nvidia-2024,151,E429,row,no exact link,Net income,[],9bbd4a8e7d60a3fe2b676db210eb84333194508d5e021c245cab26af5c242484
+45,hybrid,5,coke-2024,64,E260,row,no exact link,Net Income Attributable to Shareowners of The Coca-Cola Company,[],34f5569ac2619a85c1ac3a52ea1b10706fcbb447da4ea9712afb5eb8bcc3d848
+45,dense,1,coke-2024,64,E248,row,linked,Gross Profit,"[('coke-2024', 64, 'gross profit', 2024)]",3b871e0ae7566cb65cad53112ff2788baa886ffe3ff0c8644f80fc48aff13fbe
+45,dense,2,nvidia-2024,150,E411,row,linked,Gross profit,"[('nvidia-2024', 150, 'gross profit', 2024)]",de56e6e956a318b99934e4df74f7ecdec8ff70e553c9ae4a1c33f2f510475e52
+45,dense,3,coke-2024,37,E131,text,no exact link,"Performance Graph Comparison of Five-Year Cumulative Total Shareowner Return Among The Coca-Cola Company, the ",[],a079e3fc9464762ee17f1111bc713df31ebbe58ac3b34a6b43f044275ae47b22
+45,dense,4,nvidia-2024,151,E429,row,no exact link,Net income,[],9bbd4a8e7d60a3fe2b676db210eb84333194508d5e021c245cab26af5c242484
+45,dense,5,coke-2024,65,E271,row,no exact link,Less: Comprehensive income (loss) attributable to noncontrolling interests,[],d6663b3b76848f7956ab95453851b88a30e4a416dda9f72ff715e228b12bfd91
+46,hybrid,1,apple-2024,38,E220,text,unscored,of certain products. Total net sales include $7.7 billion of revenue recognized in 2024 that was included in d,[],8f5e08c2d5b6143ddc1e942a4bdcc0041758a1fcbbdc6e66765b573ec4d4e3f6
+46,hybrid,2,apple-2024,39,E229,text,unscored,"128,056 1,966 34,611 91,479 (2)(3) $ 160,600 $ 688 $ (4,638) $ 156,650 $ 29,943 $ 35,228 $ 91,479 Total Apple ",[],d06f05315da68203f69838d2236c3b3a99e9de4032cda61953e8eb3eacee9367
+46,hybrid,3,apple-2024,39,E227,text,unscored,The Company’s proportion of net sales by disaggregated revenue source was generally consistent for each report,[],db3eb50fc8472aeb3d42962a0a0c256e75759ec855f4563c80be1d5c3aaf532b
+46,hybrid,4,apple-2024,36,E214,text,unscored,"Apple Inc. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Years ended September 28, September 30, Septemb",[],c7bf9faa64cac0e9277b3fd7ca58a6a1cfc7bb9bc5491d803f1c5da743bfea18
+46,hybrid,5,apple-2024,44,E242,text,unscored,"(929) Ending balances $ 22,038 $ 19,454 $ 16,758 The Company is subject to taxation and files income tax retur",[],abd8c0ed919d38d5204353a74a700062d608d2e36840bc918a17145325dd68f3
+46,dense,1,apple-2024,38,E220,text,unscored,of certain products. Total net sales include $7.7 billion of revenue recognized in 2024 that was included in d,[],8f5e08c2d5b6143ddc1e942a4bdcc0041758a1fcbbdc6e66765b573ec4d4e3f6
+46,dense,2,apple-2024,34,E153,row,unscored,Current liabilities: Deferred revenue,[],0a5b806a900ca1625af203b87ae87e183fb0ef6c5a25e82038d24b21a4ceda60
+46,dense,3,apple-2024,36,E186,row,unscored,Operating activities: Net income,[],f7083aac9b6111ac752c96ad5280811c938d8d6ec928176810eeb8e0b905f07d
+46,dense,4,apple-2024,33,E128,row,unscored,Net income,[],4f712b6ef4ba5bbf29dc75e1bb74f4e5ae4eba38c936e868778a8edf5fb464f2
+46,dense,5,apple-2024,36,E208,row,unscored,"Financing activities: Proceeds from/(Repayments of) commercial paper, net",[],502fd8d81566b9f2a3f6bf4e0136cd0803d4ab3c356d20a0924a66b75c65a5aa
+47,hybrid,1,tesla-2023,52,E215,row,unscored,Net income,[],50f6254a6dc8d723cbef9f9c18396347fd5720929e1aa34c7ef02e3287ba7f20
+47,hybrid,2,tesla-2023,54,E226,row,unscored,Net income,[],f0b4b06eaedd35e5e939d425566c2481c7052af746e932613304eea9521b78c3
+47,hybrid,3,tesla-2023,51,E207,row,unscored,Net income,[],00681361992d5c0f45b9f1a27556217418d29e7f7c469fd4b8e25fafdecf4c27
+47,hybrid,4,tesla-2023,51,E205,row,unscored,"Other income (expense), net",[],7bf39602d8ceb2302dd343803d32d692f73456439db0ca8004cb73d0f90ed4cc
+47,hybrid,5,tesla-2023,51,E209,row,unscored,Net income attributable to common stockholders,[],42222043327309b21f3a4c22a25c85de37b9547d4bf13385fa109c178bc0cd94
+47,dense,1,tesla-2023,52,E215,row,unscored,Net income,[],50f6254a6dc8d723cbef9f9c18396347fd5720929e1aa34c7ef02e3287ba7f20
+47,dense,2,tesla-2023,54,E226,row,unscored,Net income,[],f0b4b06eaedd35e5e939d425566c2481c7052af746e932613304eea9521b78c3
+47,dense,3,tesla-2023,51,E207,row,unscored,Net income,[],00681361992d5c0f45b9f1a27556217418d29e7f7c469fd4b8e25fafdecf4c27
+47,dense,4,tesla-2023,54,E227,row,unscored,"Adjustments to reconcile net income to net cash provided by operating activities: Depreciation, amortization and impairment",[],70cd313fec582f45c73608732cd299137293238efbaebba04af594ba6fe10579
+47,dense,5,tesla-2023,52,E217,row,unscored,Other comprehensive income (loss): Unrealized net gain (loss) on investments,[],27701fa53ce8bbbd0f27649c86a659c5a03bf0bea838e50f922abfc43be4583e
+48,hybrid,1,amazon-2025,50,E228,row,unscored,Total assets,[],bbbf33dda10d6e3ade860e64941b1a43af62add220d828e13f67bd62bf6343fd
+48,hybrid,2,amazon-2025,50,E223,row,unscored,Total current assets,[],095d14f3f9cf2bb4f4488df6270c92e1c1a9b329d076a9759b5620be6cdaf3ff
+48,hybrid,3,amazon-2025,66,E311,row,unscored,Total lease cost,[],628cc6d71518fb364718165aac76985176713ffbec84b59d27dd69865a4ce515
+48,hybrid,4,amazon-2025,77,E378,row,unscored,Total gross deferred tax assets,[],73d3a460e5f6a5b6646d8ef8518e64112183527bf0c6e37297c75cdf15e337af
+48,hybrid,5,amazon-2025,50,E227,row,unscored,Other assets,[],f1c75dad4fa0217bb3bdb41d05c3e80c17a6d9cbf657bdb5eebea63bf860520e
+48,dense,1,amazon-2025,81,E401,text,unscored,"Total segment assets exclude corporate assets, such as cash and cash equivalents, marketable securities, other",[],72b521400c6ebb7f547ed3d73dce1470cbd820f9fd391b27fb8d995ee904abe3
+48,dense,2,amazon-2025,81,E402,text,unscored,"video and music content. (2) AWS segment assets primarily consist of property and equipment, accounts receivab",[],155abf02f0a86ec7ced7fb6b6591fe07c0384de96b74f5a1983a1b89e5261cf5
+48,dense,3,amazon-2025,70,E344,text,unscored,There were no borrowings outstanding under the Short-Term Credit Agreement or the prior 364-day revolving cred,[],840ae5303f199e141b9134decc20cfbe608919d006fb42e5eb28b3ff17a96c3b
+48,dense,4,amazon-2025,77,E378,row,unscored,Total gross deferred tax assets,[],73d3a460e5f6a5b6646d8ef8518e64112183527bf0c6e37297c75cdf15e337af
+48,dense,5,amazon-2025,29,E93,text,unscored,"Item 2. Properties As of December 31, 2025, we operated the following facilities (in thousands): Leased Square",[],448d27e2271b3e5fcfc1f4125d28d6f147aab37192c4bfdfaadae40469965b45
+49,hybrid,1,costco-2021,40,E108,row,unscored,Operating income,[],f77820193ea1736cdcfcc95f988fcbc77120c5c3c998fcb22abaea4ae045cb9a
+49,hybrid,2,costco-2021,41,E125,row,unscored,TO COSTCO,[],fb6534c61eb669bf552486accc29e08764b7b1e60ff7ca97c0880ac87fc37e2c
+49,hybrid,3,costco-2021,40,E115,row,unscored,NET INCOME ATTRIBUTABLE TO COSTCO,[],a19b42b90fead94e1b992f872c7f14db41dd862b4470db493eb776c73702211c
+49,hybrid,4,costco-2021,40,E120,text,unscored,"COSTCO WHOLESALE CORPORATION CONSOLIDATED STATEMENTS OF INCOME (amounts in millions, except per share data) 52",[],8c86d6f5ed7fa6561481abfad86624ecdb5012c73b1a31b152a7e08572399824
+49,hybrid,5,costco-2021,29,E71,text,unscored,"Our fiscal year ends on the Sunday closest to August 31. References to 2021, 2020, and 2019 relate to the 52-w",[],fd702f93a9d0d8ed2f122054fc6e295c40f4024cd2a360dfa201b39b3b86ee31
+49,dense,1,costco-2021,40,E108,row,unscored,Operating income,[],f77820193ea1736cdcfcc95f988fcbc77120c5c3c998fcb22abaea4ae045cb9a
+49,dense,2,costco-2021,40,E104,row,unscored,Total revenue,[],e2eca48694c365831c10ed58c1daa051431bdd6367390eb9d82dab7797a64b15
+49,dense,3,costco-2021,40,E112,row,unscored,Provision for income taxes,[],eb5b494c1c9a16778e4a1164cdf962b40d3ccfabc0eee00db81978d83506b57d
+49,dense,4,costco-2021,40,E111,row,unscored,INCOME BEFORE INCOME TAXES,[],d02aab3e57d4b5d5b2e1e8cea3d626ea6a916ea335a96f523238bbaa7e95bf7c
+49,dense,5,costco-2021,40,E113,row,unscored,Net income including noncontrolling interests . .,[],b5eedee685e7e69a2f9a086353c29486bd6f02e95d1d761a183f13a898ab4d00
+50,hybrid,1,meta-2022,88,E292,row,unscored,stockholders: Diluted,[],aaa6e33868f1a2172aec60402b41be76899e9ee352973fc38294020cb24b7120
+50,hybrid,2,meta-2022,88,E294,row,unscored,attributable to Class A and Class B common stockholders: Diluted,[],2ec97db14f6f7d84dc36d5804b77e5cabf7a201d3a9d82a62df7ec6a95cd74eb
+50,hybrid,3,meta-2022,93,E354,text,unscored,"META PLATFORMS, INC. NOTES TO CONSOLIDATED FINANCIAL STATEMENTS Note 1. Summary of Significant Accounting Poli",[],bfbe88cd2f069573a94977f7552317e394693468a19211dea5510a308f8eadc0
+50,hybrid,4,meta-2022,83,E243,text,unscored,Report of Independent Registered Public Accounting Firm To the Stockholders and the Board of Directors of Meta,[],5a48d9558367d4f9470421c2e88319ac2dfaa0efe34b017edf4b509b11f31314
+50,hybrid,5,meta-2022,82,E242,text,unscored,"Item 8. Financial Statements and Supplementary Data META PLATFORMS, INC. INDEX TO CONSOLIDATED FINANCIAL STATE",[],719ea9e2aeccee322c65b93e1cec1e92c23a4ebc09727b2bd900f33bcfbfdbfa
+50,dense,1,meta-2022,88,E292,row,unscored,stockholders: Diluted,[],aaa6e33868f1a2172aec60402b41be76899e9ee352973fc38294020cb24b7120
+50,dense,2,meta-2022,88,E294,row,unscored,attributable to Class A and Class B common stockholders: Diluted,[],2ec97db14f6f7d84dc36d5804b77e5cabf7a201d3a9d82a62df7ec6a95cd74eb
+50,dense,3,meta-2022,88,E282,row,unscored,Costs and expenses: Research and development,[],d48b14901dd3880059de51bea401c54e4aafde9a743263b88c7e3f916eaddc55
+50,dense,4,meta-2022,89,E301,row,unscored,Net income,[],abf80a7d7f631d7506ad5c6386045e89ade981dd4be7b157655bc8cc5399d0ee
+50,dense,5,meta-2022,88,E287,row,unscored,"Interest and other income (expense), net",[],51c2e46c22e5266a1b61f3a889d08c4a9604a34d23478f054a83aaa6d2459da1

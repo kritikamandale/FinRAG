@@ -1,0 +1,1902 @@
+[
+  {
+    "id": 1,
+    "answer": "Apple FY2025 \u00b7 diluted EPS (Diluted) = 7.46 USD units [apple-2025 p. 32]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "apple-2025",
+        32,
+        "diluted EPS",
+        2025,
+        "7.46"
+      ],
+      [
+        "apple-2025",
+        32,
+        "diluted EPS",
+        2024,
+        "6.08"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "answer": "Amazon FY2022 \u00b7 net income (Net income (loss)) = -2,722 USD millions [amazon-2022 p. 48]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "amazon-2022",
+        48,
+        "net income",
+        2022,
+        "-2722"
+      ],
+      [
+        "amazon-2022",
+        48,
+        "net income",
+        2021,
+        "33364"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "answer": "Alphabet FY2023 \u00b7 revenue (Revenues) = 307,394 USD millions [alphabet-2023 p. 53]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "alphabet-2023",
+        53,
+        "revenue",
+        2023,
+        "307394"
+      ],
+      [
+        "alphabet-2023",
+        53,
+        "revenue",
+        2022,
+        "282836"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "answer": "Meta Platforms FY2022 \u00b7 total assets (Total assets) = 185,727 USD millions [meta-2022 p. 87]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "meta-2022",
+        87,
+        "total assets",
+        2022,
+        "185727"
+      ],
+      [
+        "meta-2022",
+        87,
+        "total assets",
+        2021,
+        "165987"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "answer": "Costco Wholesale FY2021 \u00b7 operating income (Operating income) = 6,708 USD millions [costco-2021 p. 40]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "costco-2021",
+        40,
+        "operating income",
+        2021,
+        "6708"
+      ],
+      [
+        "costco-2021",
+        40,
+        "operating income",
+        2020,
+        "5435"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "answer": "Tesla FY2025 \u00b7 operating cash flow (Net cash provided by operating activities) = 14,747 USD millions [tesla-2025 p. 56]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "tesla-2025",
+        56,
+        "operating cash flow",
+        2025,
+        "14747"
+      ],
+      [
+        "tesla-2025",
+        56,
+        "operating cash flow",
+        2024,
+        "14923"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "answer": "Walmart FY2022 \u00b7 revenue (Total revenues) = 572,754 USD millions [walmart-2022 p. 55]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "walmart-2022",
+        55,
+        "revenue",
+        2022,
+        "572754"
+      ],
+      [
+        "walmart-2022",
+        55,
+        "revenue",
+        2021,
+        "559151"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "answer": "Berkshire Hathaway FY2023 \u00b7 total liabilities (Total liabilities) = 499,208 USD millions [berkshire-2023 p. 95]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "berkshire-2023",
+        95,
+        "total liabilities",
+        2023,
+        "499208"
+      ],
+      [
+        "berkshire-2023",
+        95,
+        "total liabilities",
+        2022,
+        "466784"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "answer": "NVIDIA FY2024 \u00b7 gross profit (Gross profit) = 44,301 USD millions [nvidia-2024 p. 150]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "nvidia-2024",
+        150,
+        "gross profit",
+        2024,
+        "44301"
+      ],
+      [
+        "nvidia-2024",
+        150,
+        "gross profit",
+        2023,
+        "15356"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "answer": "Coca-Cola FY2024 \u00b7 operating income (Operating Income) = 9,992 USD millions [coke-2024 p. 64]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "coke-2024",
+        64,
+        "operating income",
+        2024,
+        "9992"
+      ],
+      [
+        "coke-2024",
+        64,
+        "operating income",
+        2023,
+        "11311"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "answer": "Apple FY2025 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 35,934 USD millions [apple-2025 p. 34]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "apple-2025",
+        34,
+        "cash and cash equivalents",
+        2025,
+        "35934"
+      ],
+      [
+        "apple-2025",
+        34,
+        "cash and cash equivalents",
+        2024,
+        "29943"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "answer": "Meta Platforms FY2024 \u00b7 financing cash flow (Net cash used in financing activities) = -40,781 USD millions [meta-2024 p. 92]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "meta-2024",
+        92,
+        "financing cash flow",
+        2024,
+        "-40781"
+      ],
+      [
+        "meta-2024",
+        92,
+        "financing cash flow",
+        2023,
+        "-19500"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "answer": "Walmart FY2025 \u00b7 investing cash flow (Net cash used in investing activities) = -21,379 USD millions [walmart-2025 p. 57]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "walmart-2025",
+        57,
+        "investing cash flow",
+        2025,
+        "-21379"
+      ],
+      [
+        "walmart-2025",
+        57,
+        "investing cash flow",
+        2024,
+        "-21287"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "answer": "Walmart FY2025 \u00b7 total debt (Total debt) = 35,999 USD millions [walmart-2025 p. 68]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "walmart-2025",
+        68,
+        "total debt",
+        2025,
+        "35999"
+      ],
+      [
+        "walmart-2025",
+        68,
+        "total debt",
+        2024,
+        "39579"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "answer": "Tesla FY2025 \u00b7 operating expenses (Total operating expenses) = 12,739 USD millions [tesla-2025 p. 53]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "tesla-2025",
+        53,
+        "operating expenses",
+        2025,
+        "12739"
+      ],
+      [
+        "tesla-2025",
+        53,
+        "operating expenses",
+        2024,
+        "10374"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "answer": "Amazon FY2025 \u00b7 capital expenditure (Purchases of property and equipment) = -131,819 USD millions [amazon-2025 p. 47]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "amazon-2025",
+        47,
+        "capital expenditure",
+        2025,
+        "-131819"
+      ],
+      [
+        "amazon-2025",
+        47,
+        "capital expenditure",
+        2024,
+        "-82999"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "answer": "Berkshire Hathaway FY2024 \u00b7 total assets (Total assets) = 1,153,881 USD millions [berkshire-2024 p. 88]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "berkshire-2024",
+        88,
+        "total assets",
+        2024,
+        "1153881"
+      ],
+      [
+        "berkshire-2024",
+        88,
+        "total assets",
+        2023,
+        "1069978"
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "answer": "Coca-Cola FY2024 \u00b7 cost of revenue (Cost of goods sold) = 18,324 USD millions [coke-2024 p. 64]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "coke-2024",
+        64,
+        "cost of revenue",
+        2024,
+        "18324"
+      ],
+      [
+        "coke-2024",
+        64,
+        "cost of revenue",
+        2023,
+        "18520"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "answer": "Alphabet FY2024 \u00b7 financing cash flow (Net cash used in financing activities) = -79,733 USD millions [alphabet-2024 p. 61]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "alphabet-2024",
+        61,
+        "financing cash flow",
+        2024,
+        "-79733"
+      ],
+      [
+        "alphabet-2024",
+        61,
+        "financing cash flow",
+        2023,
+        "-72093"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "answer": "Amazon FY2022 \u00b7 diluted EPS (Diluted earnings per share) = -0.27 USD units [amazon-2022 p. 48]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "amazon-2022",
+        48,
+        "diluted EPS",
+        2022,
+        "-0.27"
+      ],
+      [
+        "amazon-2022",
+        48,
+        "diluted EPS",
+        2021,
+        "3.24"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "answer": "Apple FY2022 \u00b7 revenue (Total net sales) = 394,328 USD millions [apple-2022 p. 32]\nApple FY2023 \u00b7 revenue (Total net sales) = 383,285 USD millions [apple-2023 p. 31]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "apple-2022",
+        32,
+        "revenue",
+        2022,
+        "394328"
+      ],
+      [
+        "apple-2023",
+        31,
+        "revenue",
+        2023,
+        "383285"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "answer": "Amazon FY2023 \u00b7 net income (Net income (loss)) = 30,425 USD millions [amazon-2023 p. 50]\nAmazon FY2024 \u00b7 net income (Net income (loss)) = 59,248 USD millions [amazon-2024 p. 49]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "amazon-2023",
+        50,
+        "net income",
+        2023,
+        "30425"
+      ],
+      [
+        "amazon-2024",
+        49,
+        "net income",
+        2024,
+        "59248"
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "answer": "NVIDIA FY2024 \u00b7 operating income (Operating income) = 32,972 USD millions [nvidia-2024 p. 150]\nNVIDIA FY2025 \u00b7 operating income (Operating income) = 81,453 USD millions [nvidia-2025 p. 144]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "nvidia-2024",
+        150,
+        "operating income",
+        2024,
+        "32972"
+      ],
+      [
+        "nvidia-2025",
+        144,
+        "operating income",
+        2025,
+        "81453"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "answer": "Alphabet FY2023 \u00b7 operating cash flow (Net cash provided by operating activities) = 101,746 USD millions [alphabet-2023 p. 56]\nAlphabet FY2024 \u00b7 operating cash flow (Net cash provided by operating activities) = 125,299 USD millions [alphabet-2024 p. 61]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "alphabet-2023",
+        56,
+        "operating cash flow",
+        2023,
+        "101746"
+      ],
+      [
+        "alphabet-2024",
+        61,
+        "operating cash flow",
+        2024,
+        "125299"
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "answer": "Meta Platforms FY2022 \u00b7 revenue (Revenue) = 116,609 USD millions [meta-2022 p. 88]\nMeta Platforms FY2023 \u00b7 revenue (Revenue) = 134,902 USD millions [meta-2023 p. 92]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "meta-2022",
+        88,
+        "revenue",
+        2022,
+        "116609"
+      ],
+      [
+        "meta-2023",
+        92,
+        "revenue",
+        2023,
+        "134902"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "answer": "Berkshire Hathaway FY2024 \u00b7 total assets (Total assets) = 1,153,881 USD millions [berkshire-2024 p. 88]\nBerkshire Hathaway FY2025 \u00b7 total assets (Total assets) = 1,222,176 USD millions [berkshire-2025 p. 92]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "berkshire-2024",
+        88,
+        "total assets",
+        2024,
+        "1153881"
+      ],
+      [
+        "berkshire-2025",
+        92,
+        "total assets",
+        2025,
+        "1222176"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "answer": "Tesla FY2023 \u00b7 revenue (Total revenues) = 96,773 USD millions [tesla-2023 p. 51]\nTesla FY2024 \u00b7 revenue (Total revenues) = 97,690 USD millions [tesla-2024 p. 52]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "tesla-2023",
+        51,
+        "revenue",
+        2023,
+        "96773"
+      ],
+      [
+        "tesla-2024",
+        52,
+        "revenue",
+        2024,
+        "97690"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "answer": "Costco Wholesale FY2022 \u00b7 total assets (TOTAL ASSETS) = 64,166 USD millions [costco-2022 p. 42]\nCostco Wholesale FY2023 \u00b7 total assets (TOTAL ASSETS) = 68,994 USD millions [costco-2023 p. 43]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "costco-2022",
+        42,
+        "total assets",
+        2022,
+        "64166"
+      ],
+      [
+        "costco-2023",
+        43,
+        "total assets",
+        2023,
+        "68994"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "answer": "Costco Wholesale FY2024 \u00b7 operating income (Operating income) = 9,285 USD millions [costco-2024 p. 42]\nCostco Wholesale FY2025 \u00b7 operating income (Operating income) = 10,383 USD millions [costco-2025 p. 41]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "costco-2024",
+        42,
+        "operating income",
+        2024,
+        "9285"
+      ],
+      [
+        "costco-2025",
+        41,
+        "operating income",
+        2025,
+        "10383"
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "answer": "Walmart FY2024 \u00b7 revenue (Total revenues) = 648,125 USD millions [walmart-2024 p. 54]\nWalmart FY2025 \u00b7 revenue (Total revenues) = 680,985 USD millions [walmart-2025 p. 53]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "walmart-2024",
+        54,
+        "revenue",
+        2024,
+        "648125"
+      ],
+      [
+        "walmart-2025",
+        53,
+        "revenue",
+        2025,
+        "680985"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "answer": "Apple FY2025 \u00b7 current ratio = 0.89 \u00d7 (current assets / current liabilities)\nApple FY2025 \u00b7 current assets (Total current assets) = 147,957 USD millions [apple-2025 p. 34]\nApple FY2025 \u00b7 current liabilities (Total current liabilities) = 165,631 USD millions [apple-2025 p. 34]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "apple-2025",
+        34,
+        "current assets",
+        2025,
+        "147957"
+      ],
+      [
+        "apple-2025",
+        34,
+        "current liabilities",
+        2025,
+        "165631"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "answer": "NVIDIA FY2025 \u00b7 gross profit margin = 74.99 % (gross profit / revenue \u00d7 100)\nNVIDIA FY2025 \u00b7 gross profit (Gross profit) = 97,858 USD millions [nvidia-2025 p. 144]\nNVIDIA FY2025 \u00b7 revenue (Revenue) = 130,497 USD millions [nvidia-2025 p. 144]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "nvidia-2025",
+        144,
+        "gross profit",
+        2025,
+        "97858"
+      ],
+      [
+        "nvidia-2025",
+        144,
+        "revenue",
+        2025,
+        "130497"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "answer": "Meta Platforms FY2024 \u00b7 net profit margin = 37.91 % (net income / revenue \u00d7 100)\nMeta Platforms FY2024 \u00b7 net income (Net income) = 62,360 USD millions [meta-2024 p. 89]\nMeta Platforms FY2024 \u00b7 revenue (Revenue) = 164,501 USD millions [meta-2024 p. 89]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "meta-2024",
+        89,
+        "net income",
+        2024,
+        "62360"
+      ],
+      [
+        "meta-2024",
+        89,
+        "revenue",
+        2024,
+        "164501"
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "answer": "Costco Wholesale FY2024 \u00b7 operating margin = 3.65 % (operating income / revenue \u00d7 100)\nCostco Wholesale FY2024 \u00b7 operating income (Operating income) = 9,285 USD millions [costco-2024 p. 42]\nCostco Wholesale FY2024 \u00b7 revenue (Total revenue) = 254,453 USD millions [costco-2024 p. 42]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "costco-2024",
+        42,
+        "operating income",
+        2024,
+        "9285"
+      ],
+      [
+        "costco-2024",
+        42,
+        "revenue",
+        2024,
+        "254453"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "answer": "Walmart FY2025 \u00b7 debt to equity = 0.40 \u00d7 (total debt / closing shareholders' equity)\nWalmart FY2025 \u00b7 total debt (Total debt) = 35,999 USD millions [walmart-2025 p. 68]\nWalmart FY2025 \u00b7 shareholders' equity (Total Walmart shareholders' equity) = 91,013 USD millions [walmart-2025 p. 55]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": null,
+      "units": true
+    },
+    "candidates": [
+      [
+        "walmart-2025",
+        68,
+        "total debt",
+        2025,
+        "35999"
+      ],
+      [
+        "walmart-2025",
+        55,
+        "shareholders' equity",
+        2025,
+        "91013"
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "answer": "Apple FY2024 \u00b7 revenue (Total net sales) = 391,035 USD millions [apple-2024 p. 32]\nAmazon FY2024 \u00b7 revenue (Total net sales) = 637,959 USD millions [amazon-2024 p. 49]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "apple-2024",
+        32,
+        "revenue",
+        2024,
+        "391035"
+      ],
+      [
+        "amazon-2024",
+        49,
+        "revenue",
+        2024,
+        "637959"
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "answer": "Alphabet FY2024 \u00b7 net income (Net income) = 100,118 USD millions [alphabet-2024 p. 58]\nMeta Platforms FY2024 \u00b7 net income (Net income) = 62,360 USD millions [meta-2024 p. 89]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "alphabet-2024",
+        58,
+        "net income",
+        2024,
+        "100118"
+      ],
+      [
+        "meta-2024",
+        89,
+        "net income",
+        2024,
+        "62360"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "answer": "Tesla FY2025 \u00b7 total assets (Total assets) = 137,806 USD millions [tesla-2025 p. 52]\nNVIDIA FY2025 \u00b7 total assets (Total assets) = 111,601 USD millions [nvidia-2025 p. 146]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "tesla-2025",
+        52,
+        "total assets",
+        2025,
+        "137806"
+      ],
+      [
+        "nvidia-2025",
+        146,
+        "total assets",
+        2025,
+        "111601"
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "answer": "Costco Wholesale FY2025 \u00b7 operating income (Operating income) = 10,383 USD millions [costco-2025 p. 41]\nWalmart FY2025 \u00b7 operating income (Operating income) = 29,348 USD millions [walmart-2025 p. 53]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "costco-2025",
+        41,
+        "operating income",
+        2025,
+        "10383"
+      ],
+      [
+        "walmart-2025",
+        53,
+        "operating income",
+        2025,
+        "29348"
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "answer": "Coca-Cola FY2024 \u00b7 operating cash flow (Net Cash Provided by Operating Activities) = 6,805 USD millions [coke-2024 p. 67]\nBerkshire Hathaway FY2024 \u00b7 operating cash flow (Net cash flows from operating activities) = 30,592 USD millions [berkshire-2024 p. 92]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": null,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "coke-2024",
+        67,
+        "operating cash flow",
+        2024,
+        "6805"
+      ],
+      [
+        "berkshire-2024",
+        92,
+        "operating cash flow",
+        2024,
+        "30592"
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "answer": "Combined sum = 956,220 USD millions\nWalmart FY2025 \u00b7 revenue (Total revenues) = 680,985 USD millions [walmart-2025 p. 53]\nCostco Wholesale FY2025 \u00b7 revenue (Total revenue) = 275,235 USD millions [costco-2025 p. 41]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "walmart-2025",
+        53,
+        "revenue",
+        2025,
+        "680985"
+      ],
+      [
+        "costco-2025",
+        41,
+        "revenue",
+        2025,
+        "275235"
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "answer": "Absolute difference (Meta Platforms FY2024 higher) = 3,112 USD millions\nMeta Platforms FY2024 \u00b7 net income (Net income) = 62,360 USD millions [meta-2024 p. 89]\nAmazon FY2024 \u00b7 net income (Net income (loss)) = 59,248 USD millions [amazon-2024 p. 49]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "meta-2024",
+        89,
+        "net income",
+        2024,
+        "62360"
+      ],
+      [
+        "amazon-2024",
+        49,
+        "net income",
+        2024,
+        "59248"
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "answer": "Combined sum = 459,201 USD millions\nApple FY2023 \u00b7 total assets (Total assets) = 352,583 USD millions [apple-2023 p. 33]\nTesla FY2023 \u00b7 total assets (Total assets) = 106,618 USD millions [tesla-2023 p. 50]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "apple-2023",
+        33,
+        "total assets",
+        2023,
+        "352583"
+      ],
+      [
+        "tesla-2023",
+        50,
+        "total assets",
+        2023,
+        "106618"
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "answer": "Absolute difference (Amazon FY2025 higher) = 93,545 USD millions\nBerkshire Hathaway FY2025 \u00b7 operating cash flow (Net cash flows from operating activities) = 45,969 USD millions [berkshire-2025 p. 96]\nAmazon FY2025 \u00b7 operating cash flow (Net cash provided by (used in) operating activities) = 139,514 USD millions [amazon-2025 p. 47]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "berkshire-2025",
+        96,
+        "operating cash flow",
+        2025,
+        "45969"
+      ],
+      [
+        "amazon-2025",
+        47,
+        "operating cash flow",
+        2025,
+        "139514"
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "answer": "Combined sum = 73,038 USD millions\nCoca-Cola FY2024 \u00b7 gross profit (Gross Profit) = 28,737 USD millions [coke-2024 p. 64]\nNVIDIA FY2024 \u00b7 gross profit (Gross profit) = 44,301 USD millions [nvidia-2024 p. 150]",
+    "claims": [],
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": true,
+      "correct": true,
+      "calculation": true,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": null,
+      "scope": true,
+      "cross": true,
+      "units": true
+    },
+    "candidates": [
+      [
+        "coke-2024",
+        64,
+        "gross profit",
+        2024,
+        "28737"
+      ],
+      [
+        "nvidia-2024",
+        150,
+        "gross profit",
+        2024,
+        "44301"
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "answer": "Insufficient evidence in the retrieved pages.",
+    "claims": [],
+    "metrics": {
+      "recall": null,
+      "precision": null,
+      "mrr": null,
+      "docs": null,
+      "model": null,
+      "numeric": null,
+      "correct": true,
+      "calculation": null,
+      "citation": null,
+      "completeness": null,
+      "unsupported": null,
+      "unavailable": true,
+      "scope": true,
+      "cross": null,
+      "units": null
+    },
+    "candidates": [
+      [
+        "apple-2024",
+        32,
+        "revenue",
+        2024,
+        "391035"
+      ],
+      [
+        "apple-2024",
+        32,
+        "revenue",
+        2023,
+        "383285"
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "answer": "Insufficient evidence in the retrieved pages.",
+    "claims": [],
+    "metrics": {
+      "recall": null,
+      "precision": null,
+      "mrr": null,
+      "docs": null,
+      "model": null,
+      "numeric": null,
+      "correct": true,
+      "calculation": null,
+      "citation": null,
+      "completeness": null,
+      "unsupported": null,
+      "unavailable": true,
+      "scope": true,
+      "cross": null,
+      "units": null
+    },
+    "candidates": [
+      [
+        "tesla-2023",
+        51,
+        "net income",
+        2023,
+        "14974"
+      ],
+      [
+        "tesla-2023",
+        51,
+        "net income",
+        2022,
+        "12587"
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "answer": "Insufficient evidence in the retrieved pages.",
+    "claims": [],
+    "metrics": {
+      "recall": null,
+      "precision": null,
+      "mrr": null,
+      "docs": null,
+      "model": null,
+      "numeric": null,
+      "correct": true,
+      "calculation": null,
+      "citation": null,
+      "completeness": null,
+      "unsupported": null,
+      "unavailable": true,
+      "scope": true,
+      "cross": null,
+      "units": null
+    },
+    "candidates": [
+      [
+        "amazon-2025",
+        50,
+        "total assets",
+        2025,
+        "818042"
+      ],
+      [
+        "amazon-2025",
+        50,
+        "total assets",
+        2024,
+        "624894"
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "answer": "Insufficient evidence in the retrieved pages.",
+    "claims": [],
+    "metrics": {
+      "recall": null,
+      "precision": null,
+      "mrr": null,
+      "docs": null,
+      "model": null,
+      "numeric": null,
+      "correct": true,
+      "calculation": null,
+      "citation": null,
+      "completeness": null,
+      "unsupported": null,
+      "unavailable": true,
+      "scope": true,
+      "cross": null,
+      "units": null
+    },
+    "candidates": [
+      [
+        "costco-2021",
+        40,
+        "operating income",
+        2021,
+        "6708"
+      ],
+      [
+        "costco-2021",
+        40,
+        "operating income",
+        2020,
+        "5435"
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "answer": "Insufficient evidence in the retrieved pages.",
+    "claims": [],
+    "metrics": {
+      "recall": null,
+      "precision": null,
+      "mrr": null,
+      "docs": null,
+      "model": null,
+      "numeric": null,
+      "correct": true,
+      "calculation": null,
+      "citation": null,
+      "completeness": null,
+      "unsupported": null,
+      "unavailable": true,
+      "scope": true,
+      "cross": null,
+      "units": null
+    },
+    "candidates": [
+      [
+        "meta-2022",
+        88,
+        "diluted EPS",
+        2022,
+        "8.59"
+      ],
+      [
+        "meta-2022",
+        88,
+        "diluted EPS",
+        2021,
+        "13.77"
+      ]
+    ]
+  }
+]

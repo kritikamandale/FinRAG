@@ -1,0 +1,1792 @@
+[
+  {
+    "id": 1,
+    "category": "direct",
+    "question": "What was Apple's FY2025 diluted EPS?",
+    "reports": [
+      "apple-2025"
+    ],
+    "company": [
+      "Apple"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "apple-2025",
+        "source_document": "apple-2025.pdf",
+        "year": 2025,
+        "page": 32,
+        "metric": "diluted EPS",
+        "value": "7.46",
+        "currency": "USD",
+        "unit": "units"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "7.46"
+    ],
+    "unit": "USD units"
+  },
+  {
+    "id": 2,
+    "category": "direct",
+    "question": "What was Amazon's 2022 net income, including its sign?",
+    "reports": [
+      "amazon-2022"
+    ],
+    "company": [
+      "Amazon"
+    ],
+    "report_year": [
+      2022
+    ],
+    "expected_sources": [
+      {
+        "document_id": "amazon-2022",
+        "source_document": "amazon-2022.pdf",
+        "year": 2022,
+        "page": 48,
+        "metric": "net income",
+        "value": "-2722",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "-2722"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 3,
+    "category": "direct",
+    "question": "Give Alphabet's FY2023 revenue.",
+    "reports": [
+      "alphabet-2023"
+    ],
+    "company": [
+      "Alphabet"
+    ],
+    "report_year": [
+      2023
+    ],
+    "expected_sources": [
+      {
+        "document_id": "alphabet-2023",
+        "source_document": "alphabet-2023.pdf",
+        "year": 2023,
+        "page": 53,
+        "metric": "revenue",
+        "value": "307394",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "307394"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 4,
+    "category": "direct",
+    "question": "How much did Meta report in total assets for FY2022?",
+    "reports": [
+      "meta-2022"
+    ],
+    "company": [
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2022
+    ],
+    "expected_sources": [
+      {
+        "document_id": "meta-2022",
+        "source_document": "meta-2022.pdf",
+        "year": 2022,
+        "page": 87,
+        "metric": "total assets",
+        "value": "185727",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "185727"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 5,
+    "category": "direct",
+    "question": "What was Costco's FY2021 operating income?",
+    "reports": [
+      "costco-2021"
+    ],
+    "company": [
+      "Costco Wholesale"
+    ],
+    "report_year": [
+      2021
+    ],
+    "expected_sources": [
+      {
+        "document_id": "costco-2021",
+        "source_document": "costco-2021.pdf",
+        "year": 2021,
+        "page": 40,
+        "metric": "operating income",
+        "value": "6708",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "6708"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 6,
+    "category": "direct",
+    "question": "Give Tesla's FY2025 operating cash flow.",
+    "reports": [
+      "tesla-2025"
+    ],
+    "company": [
+      "Tesla"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "tesla-2025",
+        "source_document": "tesla-2025.pdf",
+        "year": 2025,
+        "page": 56,
+        "metric": "operating cash flow",
+        "value": "14747",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "14747"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 7,
+    "category": "direct",
+    "question": "What was Walmart's FY2022 revenue?",
+    "reports": [
+      "walmart-2022"
+    ],
+    "company": [
+      "Walmart"
+    ],
+    "report_year": [
+      2022
+    ],
+    "expected_sources": [
+      {
+        "document_id": "walmart-2022",
+        "source_document": "walmart-2022.pdf",
+        "year": 2022,
+        "page": 55,
+        "metric": "revenue",
+        "value": "572754",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "572754"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 8,
+    "category": "direct",
+    "question": "Find Berkshire Hathaway's total liabilities in 2023.",
+    "reports": [
+      "berkshire-2023"
+    ],
+    "company": [
+      "Berkshire Hathaway"
+    ],
+    "report_year": [
+      2023
+    ],
+    "expected_sources": [
+      {
+        "document_id": "berkshire-2023",
+        "source_document": "berkshire-2023.pdf",
+        "year": 2023,
+        "page": 95,
+        "metric": "total liabilities",
+        "value": "499208",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "499208"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 9,
+    "category": "direct",
+    "question": "How much gross profit did NVIDIA earn in FY2024?",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "company": [
+      "NVIDIA"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "nvidia-2024",
+        "source_document": "nvidia-2024.pdf",
+        "year": 2024,
+        "page": 150,
+        "metric": "gross profit",
+        "value": "44301",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "44301"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 10,
+    "category": "direct",
+    "question": "What was Coca-Cola's operating income in 2024?",
+    "reports": [
+      "coke-2024"
+    ],
+    "company": [
+      "Coca-Cola"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "coke-2024",
+        "source_document": "coke-2024.pdf",
+        "year": 2024,
+        "page": 64,
+        "metric": "operating income",
+        "value": "9992",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "9992"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 11,
+    "category": "statement",
+    "question": "Apple FY2025 balance sheet: give cash and cash equivalents.",
+    "reports": [
+      "apple-2025"
+    ],
+    "company": [
+      "Apple"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "apple-2025",
+        "source_document": "apple-2025.pdf",
+        "year": 2025,
+        "page": 34,
+        "metric": "cash and cash equivalents",
+        "value": "35934",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "35934"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 12,
+    "category": "statement",
+    "question": "Read the signed financing cash flow on Meta's 2024 cash flow statement.",
+    "reports": [
+      "meta-2024"
+    ],
+    "company": [
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "meta-2024",
+        "source_document": "meta-2024.pdf",
+        "year": 2024,
+        "page": 92,
+        "metric": "financing cash flow",
+        "value": "-40781",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "-40781"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 13,
+    "category": "statement",
+    "question": "What investing cash flow does Walmart report in FY2025?",
+    "reports": [
+      "walmart-2025"
+    ],
+    "company": [
+      "Walmart"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 57,
+        "metric": "investing cash flow",
+        "value": "-21379",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "-21379"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 14,
+    "category": "statement",
+    "question": "What total debt is shown before the current portion split in Walmart FY2025?",
+    "reports": [
+      "walmart-2025"
+    ],
+    "company": [
+      "Walmart"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 68,
+        "metric": "total debt",
+        "value": "35999",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "35999"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 15,
+    "category": "statement",
+    "question": "Find operating expenses on Tesla's FY2025 income statement.",
+    "reports": [
+      "tesla-2025"
+    ],
+    "company": [
+      "Tesla"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "tesla-2025",
+        "source_document": "tesla-2025.pdf",
+        "year": 2025,
+        "page": 53,
+        "metric": "operating expenses",
+        "value": "12739",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "12739"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 16,
+    "category": "statement",
+    "question": "Find signed capital expenditure on Amazon's FY2025 cash flow statement.",
+    "reports": [
+      "amazon-2025"
+    ],
+    "company": [
+      "Amazon"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "amazon-2025",
+        "source_document": "amazon-2025.pdf",
+        "year": 2025,
+        "page": 47,
+        "metric": "capital expenditure",
+        "value": "-131819",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "-131819"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 17,
+    "category": "statement",
+    "question": "Find the total assets on Berkshire's 2024 consolidated balance sheet.",
+    "reports": [
+      "berkshire-2024"
+    ],
+    "company": [
+      "Berkshire Hathaway"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "berkshire-2024",
+        "source_document": "berkshire-2024.pdf",
+        "year": 2024,
+        "page": 88,
+        "metric": "total assets",
+        "value": "1153881",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "1153881"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 18,
+    "category": "statement",
+    "question": "What cost of revenue is shown by Coca-Cola in 2024?",
+    "reports": [
+      "coke-2024"
+    ],
+    "company": [
+      "Coca-Cola"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "coke-2024",
+        "source_document": "coke-2024.pdf",
+        "year": 2024,
+        "page": 64,
+        "metric": "cost of revenue",
+        "value": "18324",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "18324"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 19,
+    "category": "statement",
+    "question": "Find signed financing cash flow for Alphabet FY2024.",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "company": [
+      "Alphabet"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "alphabet-2024",
+        "source_document": "alphabet-2024.pdf",
+        "year": 2024,
+        "page": 61,
+        "metric": "financing cash flow",
+        "value": "-79733",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "-79733"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 20,
+    "category": "statement",
+    "question": "From the income statement give Amazon's FY2022 diluted earnings per share.",
+    "reports": [
+      "amazon-2022"
+    ],
+    "company": [
+      "Amazon"
+    ],
+    "report_year": [
+      2022
+    ],
+    "expected_sources": [
+      {
+        "document_id": "amazon-2022",
+        "source_document": "amazon-2022.pdf",
+        "year": 2022,
+        "page": 48,
+        "metric": "diluted EPS",
+        "value": "-0.27",
+        "currency": "USD",
+        "unit": "units"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "-0.27"
+    ],
+    "unit": "USD units"
+  },
+  {
+    "id": 21,
+    "category": "year over year",
+    "question": "Compare Apple revenue for FY2022 and FY2023. Give both figures.",
+    "reports": [
+      "apple-2022",
+      "apple-2023"
+    ],
+    "company": [
+      "Apple"
+    ],
+    "report_year": [
+      2022,
+      2023
+    ],
+    "expected_sources": [
+      {
+        "document_id": "apple-2022",
+        "source_document": "apple-2022.pdf",
+        "year": 2022,
+        "page": 32,
+        "metric": "revenue",
+        "value": "394328",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "apple-2023",
+        "source_document": "apple-2023.pdf",
+        "year": 2023,
+        "page": 31,
+        "metric": "revenue",
+        "value": "383285",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "394328",
+      "383285"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 22,
+    "category": "year over year",
+    "question": "Compare Amazon net income for FY2023 and FY2024. Give both figures.",
+    "reports": [
+      "amazon-2023",
+      "amazon-2024"
+    ],
+    "company": [
+      "Amazon"
+    ],
+    "report_year": [
+      2023,
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "amazon-2023",
+        "source_document": "amazon-2023.pdf",
+        "year": 2023,
+        "page": 50,
+        "metric": "net income",
+        "value": "30425",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "amazon-2024",
+        "source_document": "amazon-2024.pdf",
+        "year": 2024,
+        "page": 49,
+        "metric": "net income",
+        "value": "59248",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "30425",
+      "59248"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 23,
+    "category": "year over year",
+    "question": "Compare NVIDIA operating income for FY2024 and FY2025. Give both figures.",
+    "reports": [
+      "nvidia-2024",
+      "nvidia-2025"
+    ],
+    "company": [
+      "NVIDIA"
+    ],
+    "report_year": [
+      2024,
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "nvidia-2024",
+        "source_document": "nvidia-2024.pdf",
+        "year": 2024,
+        "page": 150,
+        "metric": "operating income",
+        "value": "32972",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "nvidia-2025",
+        "source_document": "nvidia-2025.pdf",
+        "year": 2025,
+        "page": 144,
+        "metric": "operating income",
+        "value": "81453",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "32972",
+      "81453"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 24,
+    "category": "year over year",
+    "question": "Compare Alphabet operating cash flow for FY2023 and FY2024. Give both figures.",
+    "reports": [
+      "alphabet-2023",
+      "alphabet-2024"
+    ],
+    "company": [
+      "Alphabet"
+    ],
+    "report_year": [
+      2023,
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "alphabet-2023",
+        "source_document": "alphabet-2023.pdf",
+        "year": 2023,
+        "page": 56,
+        "metric": "operating cash flow",
+        "value": "101746",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "alphabet-2024",
+        "source_document": "alphabet-2024.pdf",
+        "year": 2024,
+        "page": 61,
+        "metric": "operating cash flow",
+        "value": "125299",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "101746",
+      "125299"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 25,
+    "category": "year over year",
+    "question": "Compare Meta revenue for FY2022 and FY2023. Give both figures.",
+    "reports": [
+      "meta-2022",
+      "meta-2023"
+    ],
+    "company": [
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2022,
+      2023
+    ],
+    "expected_sources": [
+      {
+        "document_id": "meta-2022",
+        "source_document": "meta-2022.pdf",
+        "year": 2022,
+        "page": 88,
+        "metric": "revenue",
+        "value": "116609",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "meta-2023",
+        "source_document": "meta-2023.pdf",
+        "year": 2023,
+        "page": 92,
+        "metric": "revenue",
+        "value": "134902",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "116609",
+      "134902"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 26,
+    "category": "year over year",
+    "question": "Compare Berkshire total assets for FY2024 and FY2025. Give both figures.",
+    "reports": [
+      "berkshire-2024",
+      "berkshire-2025"
+    ],
+    "company": [
+      "Berkshire Hathaway"
+    ],
+    "report_year": [
+      2024,
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "berkshire-2024",
+        "source_document": "berkshire-2024.pdf",
+        "year": 2024,
+        "page": 88,
+        "metric": "total assets",
+        "value": "1153881",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "berkshire-2025",
+        "source_document": "berkshire-2025.pdf",
+        "year": 2025,
+        "page": 92,
+        "metric": "total assets",
+        "value": "1222176",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "1153881",
+      "1222176"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 27,
+    "category": "year over year",
+    "question": "Compare Tesla revenue for FY2023 and FY2024. Give both figures.",
+    "reports": [
+      "tesla-2023",
+      "tesla-2024"
+    ],
+    "company": [
+      "Tesla"
+    ],
+    "report_year": [
+      2023,
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "tesla-2023",
+        "source_document": "tesla-2023.pdf",
+        "year": 2023,
+        "page": 51,
+        "metric": "revenue",
+        "value": "96773",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "tesla-2024",
+        "source_document": "tesla-2024.pdf",
+        "year": 2024,
+        "page": 52,
+        "metric": "revenue",
+        "value": "97690",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "96773",
+      "97690"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 28,
+    "category": "year over year",
+    "question": "Compare Costco total assets for FY2022 and FY2023. Give both figures.",
+    "reports": [
+      "costco-2022",
+      "costco-2023"
+    ],
+    "company": [
+      "Costco Wholesale"
+    ],
+    "report_year": [
+      2022,
+      2023
+    ],
+    "expected_sources": [
+      {
+        "document_id": "costco-2022",
+        "source_document": "costco-2022.pdf",
+        "year": 2022,
+        "page": 42,
+        "metric": "total assets",
+        "value": "64166",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "costco-2023",
+        "source_document": "costco-2023.pdf",
+        "year": 2023,
+        "page": 43,
+        "metric": "total assets",
+        "value": "68994",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "64166",
+      "68994"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 29,
+    "category": "year over year",
+    "question": "Compare Costco operating income for FY2024 and FY2025. Give both figures.",
+    "reports": [
+      "costco-2024",
+      "costco-2025"
+    ],
+    "company": [
+      "Costco Wholesale"
+    ],
+    "report_year": [
+      2024,
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "costco-2024",
+        "source_document": "costco-2024.pdf",
+        "year": 2024,
+        "page": 42,
+        "metric": "operating income",
+        "value": "9285",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "costco-2025",
+        "source_document": "costco-2025.pdf",
+        "year": 2025,
+        "page": 41,
+        "metric": "operating income",
+        "value": "10383",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "9285",
+      "10383"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 30,
+    "category": "year over year",
+    "question": "Compare Walmart revenue for FY2024 and FY2025. Give both figures.",
+    "reports": [
+      "walmart-2024",
+      "walmart-2025"
+    ],
+    "company": [
+      "Walmart"
+    ],
+    "report_year": [
+      2024,
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "walmart-2024",
+        "source_document": "walmart-2024.pdf",
+        "year": 2024,
+        "page": 54,
+        "metric": "revenue",
+        "value": "648125",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 53,
+        "metric": "revenue",
+        "value": "680985",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "648125",
+      "680985"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 31,
+    "category": "ratio",
+    "question": "Calculate Apple's FY2025 current ratio.",
+    "reports": [
+      "apple-2025"
+    ],
+    "company": [
+      "Apple"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "apple-2025",
+        "source_document": "apple-2025.pdf",
+        "year": 2025,
+        "page": 34,
+        "metric": "current assets",
+        "value": "147957",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "apple-2025",
+        "source_document": "apple-2025.pdf",
+        "year": 2025,
+        "page": 34,
+        "metric": "current liabilities",
+        "value": "165631",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "ratio",
+    "expected_answer": [
+      "0.89"
+    ],
+    "unit": "\u00d7"
+  },
+  {
+    "id": 32,
+    "category": "ratio",
+    "question": "Find NVIDIA FY2025 gross profit margin.",
+    "reports": [
+      "nvidia-2025"
+    ],
+    "company": [
+      "NVIDIA"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "nvidia-2025",
+        "source_document": "nvidia-2025.pdf",
+        "year": 2025,
+        "page": 144,
+        "metric": "gross profit",
+        "value": "97858",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "nvidia-2025",
+        "source_document": "nvidia-2025.pdf",
+        "year": 2025,
+        "page": 144,
+        "metric": "revenue",
+        "value": "130497",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "percent",
+    "expected_answer": [
+      "74.99"
+    ],
+    "unit": "%"
+  },
+  {
+    "id": 33,
+    "category": "ratio",
+    "question": "Calculate Meta FY2024 net profit margin.",
+    "reports": [
+      "meta-2024"
+    ],
+    "company": [
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "meta-2024",
+        "source_document": "meta-2024.pdf",
+        "year": 2024,
+        "page": 89,
+        "metric": "net income",
+        "value": "62360",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "meta-2024",
+        "source_document": "meta-2024.pdf",
+        "year": 2024,
+        "page": 89,
+        "metric": "revenue",
+        "value": "164501",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "percent",
+    "expected_answer": [
+      "37.91"
+    ],
+    "unit": "%"
+  },
+  {
+    "id": 34,
+    "category": "ratio",
+    "question": "Calculate Costco FY2024 operating margin.",
+    "reports": [
+      "costco-2024"
+    ],
+    "company": [
+      "Costco Wholesale"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "costco-2024",
+        "source_document": "costco-2024.pdf",
+        "year": 2024,
+        "page": 42,
+        "metric": "operating income",
+        "value": "9285",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "costco-2024",
+        "source_document": "costco-2024.pdf",
+        "year": 2024,
+        "page": 42,
+        "metric": "revenue",
+        "value": "254453",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "percent",
+    "expected_answer": [
+      "3.65"
+    ],
+    "unit": "%"
+  },
+  {
+    "id": 35,
+    "category": "ratio",
+    "question": "Find Walmart FY2025 debt-to-equity using closing equity.",
+    "reports": [
+      "walmart-2025"
+    ],
+    "company": [
+      "Walmart"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 68,
+        "metric": "total debt",
+        "value": "35999",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 55,
+        "metric": "shareholders' equity",
+        "value": "91013",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "ratio",
+    "expected_answer": [
+      "0.40"
+    ],
+    "unit": "\u00d7"
+  },
+  {
+    "id": 36,
+    "category": "cross company",
+    "question": "Compare Apple and Amazon FY2024 revenue.",
+    "reports": [
+      "apple-2024",
+      "amazon-2024"
+    ],
+    "company": [
+      "Amazon",
+      "Apple"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "apple-2024",
+        "source_document": "apple-2024.pdf",
+        "year": 2024,
+        "page": 32,
+        "metric": "revenue",
+        "value": "391035",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "amazon-2024",
+        "source_document": "amazon-2024.pdf",
+        "year": 2024,
+        "page": 49,
+        "metric": "revenue",
+        "value": "637959",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "391035",
+      "637959"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 37,
+    "category": "cross company",
+    "question": "Compare Alphabet and Meta FY2024 net income.",
+    "reports": [
+      "alphabet-2024",
+      "meta-2024"
+    ],
+    "company": [
+      "Alphabet",
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "alphabet-2024",
+        "source_document": "alphabet-2024.pdf",
+        "year": 2024,
+        "page": 58,
+        "metric": "net income",
+        "value": "100118",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "meta-2024",
+        "source_document": "meta-2024.pdf",
+        "year": 2024,
+        "page": 89,
+        "metric": "net income",
+        "value": "62360",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "100118",
+      "62360"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 38,
+    "category": "cross company",
+    "question": "Compare Tesla and NVIDIA FY2025 total assets.",
+    "reports": [
+      "tesla-2025",
+      "nvidia-2025"
+    ],
+    "company": [
+      "NVIDIA",
+      "Tesla"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "tesla-2025",
+        "source_document": "tesla-2025.pdf",
+        "year": 2025,
+        "page": 52,
+        "metric": "total assets",
+        "value": "137806",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "nvidia-2025",
+        "source_document": "nvidia-2025.pdf",
+        "year": 2025,
+        "page": 146,
+        "metric": "total assets",
+        "value": "111601",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "137806",
+      "111601"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 39,
+    "category": "cross company",
+    "question": "Compare Costco and Walmart FY2025 operating income.",
+    "reports": [
+      "costco-2025",
+      "walmart-2025"
+    ],
+    "company": [
+      "Costco Wholesale",
+      "Walmart"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "costco-2025",
+        "source_document": "costco-2025.pdf",
+        "year": 2025,
+        "page": 41,
+        "metric": "operating income",
+        "value": "10383",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 53,
+        "metric": "operating income",
+        "value": "29348",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "10383",
+      "29348"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 40,
+    "category": "cross company",
+    "question": "Compare Coca-Cola and Berkshire FY2024 operating cash flow.",
+    "reports": [
+      "coke-2024",
+      "berkshire-2024"
+    ],
+    "company": [
+      "Berkshire Hathaway",
+      "Coca-Cola"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "coke-2024",
+        "source_document": "coke-2024.pdf",
+        "year": 2024,
+        "page": 67,
+        "metric": "operating cash flow",
+        "value": "6805",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "berkshire-2024",
+        "source_document": "berkshire-2024.pdf",
+        "year": 2024,
+        "page": 92,
+        "metric": "operating cash flow",
+        "value": "30592",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": null,
+    "expected_answer": [
+      "6805",
+      "30592"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 41,
+    "category": "multi document",
+    "question": "What was the combined FY2025 revenue of Walmart and Costco?",
+    "reports": [
+      "walmart-2025",
+      "costco-2025"
+    ],
+    "company": [
+      "Costco Wholesale",
+      "Walmart"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "walmart-2025",
+        "source_document": "walmart-2025.pdf",
+        "year": 2025,
+        "page": 53,
+        "metric": "revenue",
+        "value": "680985",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "costco-2025",
+        "source_document": "costco-2025.pdf",
+        "year": 2025,
+        "page": 41,
+        "metric": "revenue",
+        "value": "275235",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "sum",
+    "expected_answer": [
+      "956220"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 42,
+    "category": "multi document",
+    "question": "Which had higher FY2024 net income, Meta or Amazon, and by how much?",
+    "reports": [
+      "meta-2024",
+      "amazon-2024"
+    ],
+    "company": [
+      "Amazon",
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "meta-2024",
+        "source_document": "meta-2024.pdf",
+        "year": 2024,
+        "page": 89,
+        "metric": "net income",
+        "value": "62360",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "amazon-2024",
+        "source_document": "amazon-2024.pdf",
+        "year": 2024,
+        "page": 49,
+        "metric": "net income",
+        "value": "59248",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "difference",
+    "expected_answer": [
+      "3112"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 43,
+    "category": "multi document",
+    "question": "What is the combined FY2023 total assets of Apple and Tesla?",
+    "reports": [
+      "apple-2023",
+      "tesla-2023"
+    ],
+    "company": [
+      "Apple",
+      "Tesla"
+    ],
+    "report_year": [
+      2023
+    ],
+    "expected_sources": [
+      {
+        "document_id": "apple-2023",
+        "source_document": "apple-2023.pdf",
+        "year": 2023,
+        "page": 33,
+        "metric": "total assets",
+        "value": "352583",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "tesla-2023",
+        "source_document": "tesla-2023.pdf",
+        "year": 2023,
+        "page": 50,
+        "metric": "total assets",
+        "value": "106618",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "sum",
+    "expected_answer": [
+      "459201"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 44,
+    "category": "multi document",
+    "question": "Find the absolute difference in operating cash flow between Berkshire and Amazon in FY2025.",
+    "reports": [
+      "berkshire-2025",
+      "amazon-2025"
+    ],
+    "company": [
+      "Amazon",
+      "Berkshire Hathaway"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [
+      {
+        "document_id": "berkshire-2025",
+        "source_document": "berkshire-2025.pdf",
+        "year": 2025,
+        "page": 96,
+        "metric": "operating cash flow",
+        "value": "45969",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "amazon-2025",
+        "source_document": "amazon-2025.pdf",
+        "year": 2025,
+        "page": 47,
+        "metric": "operating cash flow",
+        "value": "139514",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "difference",
+    "expected_answer": [
+      "93545"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 45,
+    "category": "multi document",
+    "question": "Find the combined FY2024 gross profit of Coca-Cola and NVIDIA.",
+    "reports": [
+      "coke-2024",
+      "nvidia-2024"
+    ],
+    "company": [
+      "Coca-Cola",
+      "NVIDIA"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [
+      {
+        "document_id": "coke-2024",
+        "source_document": "coke-2024.pdf",
+        "year": 2024,
+        "page": 64,
+        "metric": "gross profit",
+        "value": "28737",
+        "currency": "USD",
+        "unit": "millions"
+      },
+      {
+        "document_id": "nvidia-2024",
+        "source_document": "nvidia-2024.pdf",
+        "year": 2024,
+        "page": 150,
+        "metric": "gross profit",
+        "value": "44301",
+        "currency": "USD",
+        "unit": "millions"
+      }
+    ],
+    "operation": "sum",
+    "expected_answer": [
+      "73038"
+    ],
+    "unit": "USD millions"
+  },
+  {
+    "id": 46,
+    "category": "unavailable",
+    "question": "What was Apple's actual FY2031 revenue?",
+    "reports": [
+      "apple-2024"
+    ],
+    "company": [
+      "Apple"
+    ],
+    "report_year": [
+      2024
+    ],
+    "expected_sources": [],
+    "operation": null,
+    "expected_answer": "unavailable",
+    "unit": null
+  },
+  {
+    "id": 47,
+    "category": "unavailable",
+    "question": "What was Tesla's FY2028 net income?",
+    "reports": [
+      "tesla-2023"
+    ],
+    "company": [
+      "Tesla"
+    ],
+    "report_year": [
+      2023
+    ],
+    "expected_sources": [],
+    "operation": null,
+    "expected_answer": "unavailable",
+    "unit": null
+  },
+  {
+    "id": 48,
+    "category": "unavailable",
+    "question": "What was Microsoft's FY2025 total assets?",
+    "reports": [
+      "amazon-2025"
+    ],
+    "company": [
+      "Amazon"
+    ],
+    "report_year": [
+      2025
+    ],
+    "expected_sources": [],
+    "operation": null,
+    "expected_answer": "unavailable",
+    "unit": null
+  },
+  {
+    "id": 49,
+    "category": "unavailable",
+    "question": "Give Costco's FY2025 operating income.",
+    "reports": [
+      "costco-2021"
+    ],
+    "company": [
+      "Costco Wholesale"
+    ],
+    "report_year": [
+      2021
+    ],
+    "expected_sources": [],
+    "operation": null,
+    "expected_answer": "unavailable",
+    "unit": null
+  },
+  {
+    "id": 50,
+    "category": "unavailable",
+    "question": "What was Meta's FY2030 diluted EPS?",
+    "reports": [
+      "meta-2022"
+    ],
+    "company": [
+      "Meta Platforms"
+    ],
+    "report_year": [
+      2022
+    ],
+    "expected_sources": [],
+    "operation": null,
+    "expected_answer": "unavailable",
+    "unit": null
+  }
+]

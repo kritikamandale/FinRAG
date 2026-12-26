@@ -1,0 +1,13 @@
+{
+  "embed": 69.97341310000002,
+  "extract": 101.54659470000001,
+  "total": 108.10346270000014,
+  "sha256": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+  "record_digest": "7477596e7e181a49d3cd00eeb95d54ac153be257d6a1fb167075e47cc060ad91",
+  "pages": 180,
+  "chunks": 693,
+  "tables": 14,
+  "tableRows": 168,
+  "min_similarity": 0.9999997615814209,
+  "mean_similarity": 1.0
+}

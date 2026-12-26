@@ -1,0 +1,1043 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "cores": 12,
+  "versions": {
+    "langchain-core": "1.9.6",
+    "langchain-google-genai": "4.6.1",
+    "onnxruntime": "1.32.0",
+    "faiss-cpu": "1.16.1",
+    "fastapi": "0.168.4",
+    "pymupdf": "2.3",
+    "psutil": "7.2.2"
+  },
+  "cold": {
+    "wall": 0.332,
+    "workers": 1,
+    "median": 331.341,
+    "p95": 331.341,
+    "peakMiB": 213.8,
+    "cpu_percent": 28.24,
+    "rows": [
+      {
+        "case": 42,
+        "ms": 331.341,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      }
+    ]
+  },
+  "embedding": {
+    "wall": 0.093,
+    "workers": 1,
+    "median": 4.2524999999999995,
+    "p95": 6.033,
+    "peakMiB": 214.0,
+    "cpu_percent": 32.34,
+    "rows": [
+      {
+        "case": 41,
+        "ms": 7.161,
+        "result": 384
+      },
+      {
+        "case": 42,
+        "ms": 4.93,
+        "result": 384
+      },
+      {
+        "case": 43,
+        "ms": 5.522,
+        "result": 384
+      },
+      {
+        "case": 44,
+        "ms": 4.322,
+        "result": 384
+      },
+      {
+        "case": 45,
+        "ms": 3.74,
+        "result": 384
+      },
+      {
+        "case": 46,
+        "ms": 3.918,
+        "result": 384
+      },
+      {
+        "case": 47,
+        "ms": 3.914,
+        "result": 384
+      },
+      {
+        "case": 48,
+        "ms": 5.394,
+        "result": 384
+      },
+      {
+        "case": 49,
+        "ms": 3.545,
+        "result": 384
+      },
+      {
+        "case": 50,
+        "ms": 3.836,
+        "result": 384
+      },
+      {
+        "case": 51,
+        "ms": 3.926,
+        "result": 384
+      },
+      {
+        "case": 52,
+        "ms": 4.853,
+        "result": 384
+      },
+      {
+        "case": 53,
+        "ms": 5.404,
+        "result": 384
+      },
+      {
+        "case": 54,
+        "ms": 4.782,
+        "result": 384
+      },
+      {
+        "case": 55,
+        "ms": 4.183,
+        "result": 384
+      },
+      {
+        "case": 56,
+        "ms": 4.552,
+        "result": 384
+      },
+      {
+        "case": 57,
+        "ms": 3.913,
+        "result": 384
+      },
+      {
+        "case": 58,
+        "ms": 3.635,
+        "result": 384
+      },
+      {
+        "case": 59,
+        "ms": 6.033,
+        "result": 384
+      },
+      {
+        "case": 60,
+        "ms": 4.094,
+        "result": 384
+      }
+    ]
+  },
+  "repeat": {
+    "wall": 0.298,
+    "workers": 1,
+    "median": 14.0765,
+    "p95": 15.728,
+    "peakMiB": 214.1,
+    "cpu_percent": 32.73,
+    "rows": [
+      {
+        "case": 42,
+        "ms": 13.379,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 13.569,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 12.712,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 15.076,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.865,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 15.324,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 15.728,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.561,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.722,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.071,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 13.785,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 13.934,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 13.266,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.173,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 29.386,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 13.811,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 13.764,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.082,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 12.646,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 14.73,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      }
+    ]
+  },
+  "comparison": {
+    "wall": 0.603,
+    "workers": 1,
+    "median": 53.9605,
+    "p95": 62.208,
+    "peakMiB": 251.1,
+    "cpu_percent": 27.88,
+    "rows": [
+      {
+        "case": 32,
+        "ms": 41.118,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 34,
+        "ms": 55.919,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 54.962,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 38,
+        "ms": 62.208,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 34.532,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 34,
+        "ms": 56.543,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 52.959,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 38,
+        "ms": 58.217,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 30.967,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 34,
+        "ms": 50.314,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 46.737,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 38,
+        "ms": 57.456,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      }
+    ]
+  },
+  "period": {
+    "wall": 0.918,
+    "workers": 1,
+    "median": 65.482,
+    "p95": 166.797,
+    "peakMiB": 289.6,
+    "cpu_percent": 8.23,
+    "rows": [
+      {
+        "case": 19,
+        "ms": 8.258,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 25.72,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 93.912,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 26,
+        "ms": 59.531,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 38.907,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 24.846,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 166.797,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 26,
+        "ms": 165.86,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 71.433,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 43.152,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 137.73,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 26,
+        "ms": 80.628,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      }
+    ]
+  },
+  "single": {
+    "wall": 0.959,
+    "workers": 1,
+    "median": 28.1085,
+    "p95": 108.047,
+    "peakMiB": 335.9,
+    "cpu_percent": 35.04,
+    "rows": [
+      {
+        "case": 1,
+        "ms": 8.98,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 105.602,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 9.53,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 43.713,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 55.828,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 41.798,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 48,
+        "ms": 31.418,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 108.047,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 1,
+        "ms": 9.309,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 17.521,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 7.984,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 14.309,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 58.389,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 44.944,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 48,
+        "ms": 24.799,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 109.033,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 1,
+        "ms": 8.096,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 16.725,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 9.27,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 12.806,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 53.261,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 41.014,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 48,
+        "ms": 22.202,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 102.549,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      }
+    ]
+  },
+  "concurrent": {
+    "wall": 0.442,
+    "workers": 4,
+    "median": 47.1275,
+    "p95": 168.272,
+    "peakMiB": 348.6,
+    "cpu_percent": 44.45,
+    "rows": [
+      {
+        "case": 1,
+        "ms": 26.032,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 36.03,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 26.227,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 64.002,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 130.077,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 49.718,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 48,
+        "ms": 31.618,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 252.995,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 1,
+        "ms": 22.696,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 40.6,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 28.293,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 53.504,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 91.818,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 53.154,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 48,
+        "ms": 37.488,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 140.371,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 1,
+        "ms": 39.334,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 42,
+        "ms": 47.721,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 24,
+        "ms": 24.793,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 32,
+        "ms": 76.217,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 36,
+        "ms": 168.272,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 19,
+        "ms": 46.534,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 48,
+        "ms": 31.681,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      },
+      {
+        "case": 25,
+        "ms": 74.334,
+        "result": {
+          "answer": true,
+          "correct": true
+        }
+      }
+    ]
+  },
+  "large": {
+    "wall": 84.659,
+    "workers": 1,
+    "median": 84658.86,
+    "p95": 84658.86,
+    "peakMiB": 856.7,
+    "cpu_percent": 20.91,
+    "rows": [
+      {
+        "case": "walmart-2024",
+        "ms": 84658.86,
+        "result": {
+          "status": 201,
+          "id": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+          "name": "walmart-2024",
+          "year": null,
+          "source": null,
+          "pages": 180,
+          "tables": 14,
+          "chunks": 693,
+          "tableRows": 168
+        }
+      }
+    ]
+  },
+  "duplicate": {
+    "wall": 0.054,
+    "workers": 2,
+    "median": 49.97,
+    "p95": 53.426,
+    "peakMiB": 853.1,
+    "cpu_percent": 43.46,
+    "rows": [
+      {
+        "case": "walmart-2024",
+        "ms": 53.426,
+        "result": {
+          "status": 201,
+          "id": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+          "name": "walmart-2024",
+          "year": null,
+          "source": null,
+          "pages": 180,
+          "tables": 14,
+          "chunks": 693,
+          "tableRows": 168
+        }
+      },
+      {
+        "case": "walmart-2024",
+        "ms": 46.514,
+        "result": {
+          "status": 201,
+          "id": "1da7d04d2a7367713990810aa4b33dd6bf5e6093e28b6e1f564d145985a43bcd",
+          "name": "walmart-2024",
+          "year": null,
+          "source": null,
+          "pages": 180,
+          "tables": 14,
+          "chunks": 693,
+          "tableRows": 168
+        }
+      }
+    ]
+  },
+  "builds": 1,
+  "recovery": {
+    "timeout": {
+      "failure": "Gemini could not complete the request. Retry or use Local.",
+      "calls": 1
+    },
+    "unavailable": {
+      "failure": "Gemini could not complete the request. Retry or use Local.",
+      "calls": 1
+    },
+    "quota": {
+      "failure": "Gemini rate limit reached. Retry later or switch to Local.",
+      "calls": 1
+    },
+    "invalid_pdf": {
+      "status": 422,
+      "detail": "Could not index PDF. Use an unlocked, searchable PDF up to 250 pages."
+    },
+    "unreadable": {
+      "failure": "Check the question length and your model configuration."
+    },
+    "missing": {
+      "status": 200,
+      "missing": true
+    },
+    "incomplete": {
+      "values": [],
+      "reason": "Cannot verify every required input, period and unit in the selected reports.",
+      "conflict": false
+    },
+    "conflict": {
+      "values": [],
+      "reason": "Cannot verify every required input, period and unit in the selected reports.",
+      "conflict": true
+    },
+    "currency": {
+      "values": [],
+      "reason": "",
+      "currencies": [
+        "EUR",
+        "USD"
+      ]
+    },
+    "zero_denominator": null,
+    "equivalent_scale": [
+      "1.03",
+      "\u00d7",
+      "current assets / current liabilities"
+    ]
+  }
+}

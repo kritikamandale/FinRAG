@@ -1,0 +1,190 @@
+{
+  "baseline": {
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.3111111111111111,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": 1,
+      "correct": 1,
+      "calculation": 1,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": 1,
+      "scope": 1,
+      "cross": 1,
+      "units": 1
+    },
+    "counts": {
+      "relevant": 70,
+      "outside": 0,
+      "extra same page": 123,
+      "other fiscal column": 94,
+      "other metric": 51,
+      "other filing repeats target": 10,
+      "unscored: unavailable": 25
+    },
+    "payload_bytes": 55446,
+    "total": 250,
+    "median_ms": 0.41785,
+    "p95_ms": 0.76192,
+    "mean_ms": 0.4487636
+  },
+  "dedup": {
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.3111111111111111,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": 1,
+      "correct": 1,
+      "calculation": 1,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": 1,
+      "scope": 1,
+      "cross": 1,
+      "units": 1
+    },
+    "counts": {
+      "relevant": 70,
+      "outside": 0,
+      "extra same page": 113,
+      "other fiscal column": 94,
+      "other metric": 51,
+      "unscored: unavailable": 25
+    },
+    "payload_bytes": 53430,
+    "total": 240,
+    "median_ms": 0.4617,
+    "p95_ms": 0.93758,
+    "mean_ms": 0.4984968
+  },
+  "rerank": {
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.3111111111111111,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": 1,
+      "correct": 1,
+      "calculation": 1,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": 1,
+      "scope": 1,
+      "cross": 1,
+      "units": 1
+    },
+    "counts": {
+      "relevant": 70,
+      "outside": 0,
+      "extra same page": 123,
+      "other fiscal column": 94,
+      "other metric": 51,
+      "other filing repeats target": 10,
+      "unscored: unavailable": 25
+    },
+    "payload_bytes": 55446,
+    "total": 250,
+    "median_ms": 0.4989,
+    "p95_ms": 0.921845,
+    "mean_ms": 0.5250929
+  },
+  "top2": {
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.3111111111111111,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": 1,
+      "correct": 1,
+      "calculation": 1,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": 1,
+      "scope": 1,
+      "cross": 1,
+      "units": 1
+    },
+    "counts": {
+      "relevant": 70,
+      "outside": 0,
+      "extra same page": 20,
+      "other fiscal column": 20,
+      "unscored: unavailable": 10
+    },
+    "payload_bytes": 24465,
+    "total": 100,
+    "median_ms": 0.4595,
+    "p95_ms": 0.897585,
+    "mean_ms": 0.4802293
+  },
+  "exact": {
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.3111111111111111,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": 1,
+      "correct": 1,
+      "calculation": 1,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": 1,
+      "scope": 1,
+      "cross": 1,
+      "units": 1
+    },
+    "counts": {
+      "relevant": 70,
+      "outside": 0,
+      "extra same page": 0,
+      "unscored: unavailable": 1
+    },
+    "payload_bytes": 18306,
+    "total": 71,
+    "median_ms": 0.459,
+    "p95_ms": 0.8769899999999999,
+    "mean_ms": 0.4849773
+  },
+  "scoped": {
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.3111111111111111,
+      "mrr": 1.0,
+      "docs": 1.0,
+      "model": null,
+      "numeric": 1,
+      "correct": 1,
+      "calculation": 1,
+      "citation": 1.0,
+      "completeness": 1.0,
+      "unsupported": 0.0,
+      "unavailable": 1,
+      "scope": 1,
+      "cross": 1,
+      "units": 1
+    },
+    "counts": {
+      "relevant": 70,
+      "outside": 0,
+      "extra same page": 0
+    },
+    "payload_bytes": 18044,
+    "total": 70,
+    "median_ms": 0.5024,
+    "p95_ms": 0.8686799999999999,
+    "mean_ms": 0.5226242
+  }
+}

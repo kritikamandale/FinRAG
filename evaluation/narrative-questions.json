@@ -1,0 +1,603 @@
+[
+  {
+    "id": 1,
+    "category": "management discussion",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "Why did Greater China net sales decrease?",
+    "expected_answer": "Lower iPhone sales were partly offset by Mac gains.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 25,
+        "excerpt": "lower net sales of iPhone, partially offset by higher net sales of Mac",
+        "ids": [
+          "E90"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "category": "management discussion",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "What explains the decline in Products gross margin percentage?",
+    "expected_answer": "Product mix and tariffs hurt margin, despite other cost improvements.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 27,
+        "excerpt": "different mix of products and tariff costs, partially offset by other favorable costs",
+        "ids": [
+          "E96"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "category": "revenue drivers",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "What drove growth in Services net sales?",
+    "expected_answer": "Advertising, App Store and cloud services.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 26,
+        "excerpt": "advertising, the App Store and cloud services",
+        "ids": [
+          "E92"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "category": "revenue drivers",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "Why did Mac net sales increase?",
+    "expected_answer": "Laptop and desktop sales rose.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 26,
+        "excerpt": "higher net sales of laptops and desktops",
+        "ids": [
+          "E92"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "category": "revenue drivers",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "Why did Wearables, Home and Accessories net sales fall?",
+    "expected_answer": "Accessories and wearables sales declined.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 26,
+        "excerpt": "lower net sales of Accessories and Wearables",
+        "ids": [
+          "E92"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "category": "operating expenses",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "What drove the increase in research and development expense?",
+    "expected_answer": "Higher staffing and infrastructure costs.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 27,
+        "excerpt": "headcount-related expenses and infrastructure-related costs",
+        "ids": [
+          "E97"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "category": "operating expenses",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "Why did selling, general and administrative expense grow?",
+    "expected_answer": "Headcount costs and variable selling expenses rose.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 27,
+        "excerpt": "headcount-related expenses and variable selling expenses",
+        "ids": [
+          "E97"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "category": "risk factors",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "What risks arise from obtaining components from single or limited sources?",
+    "expected_answer": "Concentration creates supply and pricing risks.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 11,
+        "excerpt": "significant supply and pricing risks",
+        "ids": [
+          "E44"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "category": "risk factors",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "Why is a business interruption affecting critical component suppliers particularly damaging?",
+    "expected_answer": "Many components depend on single or limited sources.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 10,
+        "excerpt": "single or limited sources for the supply and manufacture of many critical components",
+        "ids": [
+          "E39"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "category": "multi-section",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "What drove higher Services net sales and what drove R&D expense growth?",
+    "expected_answer": "Advertising, App Store and cloud sales grew. Staffing and infrastructure costs rose.",
+    "evidence": [
+      {
+        "document": "apple-2025.pdf",
+        "page": 26,
+        "excerpt": "advertising, the App Store and cloud services",
+        "ids": [
+          "E92"
+        ]
+      },
+      {
+        "document": "apple-2025.pdf",
+        "page": 27,
+        "excerpt": "headcount-related expenses and infrastructure-related costs",
+        "ids": [
+          "E97"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "category": "business strategy",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "How did Amazon improve delivery speed through fulfillment network redesign?",
+    "expected_answer": "Regionalization, placement algorithms and same-day centers improved speed.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 8,
+        "excerpt": "new placement algorithms, and the introduction of our innovative same-day fulfillment centers",
+        "ids": [
+          "E22"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "category": "competitive positioning",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "What principal competitive factors does Amazon identify in retail?",
+    "expected_answer": "Selection, price and convenience including dependable fast fulfillment.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 16,
+        "excerpt": "selection, price, and convenience, including fast and reliable fulfillment",
+        "ids": [
+          "E43"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "category": "competitive positioning",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "Which additional competitive factors apply to seller and enterprise services?",
+    "expected_answer": "Service and tool quality, speed, reliability and customers' readiness to change.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 16,
+        "excerpt": "quality, speed, and reliability of our services and tools",
+        "ids": [
+          "E43"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "category": "risk factors",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "How can sudden demand affect Amazon websites and order fulfillment?",
+    "expected_answer": "Site interruptions can block access and prevent efficient fulfillment.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 20,
+        "excerpt": "make our websites unavailable or prevent us from efficiently fulfilling orders",
+        "ids": [
+          "E55"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "category": "future outlook",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "Why did Amazon expect cash capital expenditures to increase in 2025?",
+    "expected_answer": "Technology infrastructure investments.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 35,
+        "excerpt": "increase in 2025, primarily driven by investments in technology infrastructure",
+        "ids": [
+          "E104"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "category": "future outlook",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "Why does Amazon expect technology and infrastructure spending to rise over time?",
+    "expected_answer": "It expects to add technical, design and merchandising personnel.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 33,
+        "excerpt": "add computer scientists, designers, software and hardware engineers",
+        "ids": [
+          "E96"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "category": "operating expenses",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "What explains the increase in fulfillment costs?",
+    "expected_answer": "More sales and network investments outweighed efficiency gains.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 38,
+        "excerpt": "increased sales and investments in our fulfillment network",
+        "ids": [
+          "E129"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "category": "management discussion",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "What drove higher North America operating income?",
+    "expected_answer": "More unit and advertising sales, offset partly by fulfillment and shipping expenses.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 39,
+        "excerpt": "increased unit sales and increased advertising sales, partially offset by increased fulfillment and shipping costs",
+        "ids": [
+          "E136"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "category": "multi-section",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "Which factors drive retail competition and why did fulfillment costs increase?",
+    "expected_answer": "Retail depends on selection, price and convenience. Sales and network investment raised costs.",
+    "evidence": [
+      {
+        "document": "amazon-2024.pdf",
+        "page": 16,
+        "excerpt": "selection, price, and convenience, including fast and reliable fulfillment",
+        "ids": [
+          "E43"
+        ]
+      },
+      {
+        "document": "amazon-2024.pdf",
+        "page": 38,
+        "excerpt": "increased sales and investments in our fulfillment network",
+        "ids": [
+          "E129"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "category": "significant events",
+    "report": "tesla-2025",
+    "document": "tesla-2025.pdf",
+    "company": "Tesla",
+    "year": 2025,
+    "question": "When did Tesla launch its Robotaxi service and what type of platform was it?",
+    "expected_answer": "June 2025, an autonomous ride-hailing platform.",
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "page": 5,
+        "excerpt": "In June 2025, we launched our Robotaxi service, an autonomous ride-hailing platform",
+        "ids": [
+          "E10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "category": "business strategy",
+    "report": "tesla-2025",
+    "document": "tesla-2025.pdf",
+    "company": "Tesla",
+    "year": 2025,
+    "question": "Which vehicles currently operate Robotaxi and what purpose-built vehicle is planned?",
+    "expected_answer": "Model Y now and Cybercab planned.",
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "page": 5,
+        "excerpt": "Model Y vehicles but, in time, will include Cybercab",
+        "ids": [
+          "E10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "category": "business strategy",
+    "report": "tesla-2025",
+    "document": "tesla-2025.pdf",
+    "company": "Tesla",
+    "year": 2025,
+    "question": "Where does Tesla typically place Supercharger stations?",
+    "expected_answer": "Along busy routes and near dense urban centers.",
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "page": 8,
+        "excerpt": "along well-traveled routes and in and around dense city centers",
+        "ids": [
+          "E18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "category": "significant events",
+    "report": "tesla-2025",
+    "document": "tesla-2025.pdf",
+    "company": "Tesla",
+    "year": 2025,
+    "question": "What new financing option launched for Tesla residential customers in the fourth quarter?",
+    "expected_answer": "A new lease product.",
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "page": 9,
+        "excerpt": "new lease product that was launched in the fourth quarter of 2025",
+        "ids": [
+          "E21"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "category": "multi-section",
+    "report": "tesla-2025",
+    "document": "tesla-2025.pdf",
+    "company": "Tesla",
+    "year": 2025,
+    "question": "Where is Powerwall designed to store energy and where are Supercharger stations typically placed?",
+    "expected_answer": "Homes or small commercial facilities for storage. Busy routes and urban centers for charging.",
+    "evidence": [
+      {
+        "document": "tesla-2025.pdf",
+        "page": 6,
+        "excerpt": "store energy at homes or small commercial facilities",
+        "ids": [
+          "E11"
+        ]
+      },
+      {
+        "document": "tesla-2025.pdf",
+        "page": 8,
+        "excerpt": "along well-traveled routes and in and around dense city centers",
+        "ids": [
+          "E18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "category": "competitive positioning",
+    "report": "nvidia-2025",
+    "document": "nvidia-2025.pdf",
+    "company": "NVIDIA",
+    "year": 2025,
+    "question": "Which software and manufacturing capabilities does NVIDIA list among competitive factors?",
+    "expected_answer": "Software support, industry API conformity and manufacturing capabilities.",
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "page": 101,
+        "excerpt": "software support, conformity to industry standard APIs, manufacturing capabilities",
+        "ids": [
+          "E294"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "category": "future outlook",
+    "report": "nvidia-2025",
+    "document": "nvidia-2025.pdf",
+    "company": "NVIDIA",
+    "year": 2025,
+    "question": "What is NVIDIA's capital expenditure outlook for fiscal 2026 and why?",
+    "expected_answer": "Higher spending to support future growth.",
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "page": 137,
+        "excerpt": "increase capital expenditures in fiscal year 2026 relative to fiscal year 2025 to support the future growth",
+        "ids": [
+          "E420"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "category": "significant events",
+    "report": "nvidia-2025",
+    "document": "nvidia-2025.pdf",
+    "company": "NVIDIA",
+    "year": 2025,
+    "question": "What happened to Graphics segment operating income and what caused it?",
+    "expected_answer": "Expenses grew 44%, outweighing revenue gains and lowering segment operating income.",
+    "evidence": [
+      {
+        "document": "nvidia-2025.pdf",
+        "page": 133,
+        "excerpt": "decrease in Graphics segment operating income was driven by an increase of 44% in segment operating expenses",
+        "ids": [
+          "E409",
+          "E410"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "category": "unavailable",
+    "report": "apple-2025",
+    "document": "apple-2025.pdf",
+    "company": "Apple",
+    "year": 2025,
+    "question": "What acquisition strategy did Apple announce for Project Saffron Lantern?",
+    "expected_answer": "unavailable",
+    "evidence": [],
+    "absent_phrase": "saffron lantern"
+  },
+  {
+    "id": 29,
+    "category": "unavailable",
+    "report": "amazon-2024",
+    "document": "amazon-2024.pdf",
+    "company": "Amazon",
+    "year": 2024,
+    "question": "How did the Zephyr Orchard program affect Amazon fulfillment costs?",
+    "expected_answer": "unavailable",
+    "evidence": [],
+    "absent_phrase": "zephyr orchard"
+  },
+  {
+    "id": 30,
+    "category": "unavailable",
+    "report": "tesla-2025",
+    "document": "tesla-2025.pdf",
+    "company": "Tesla",
+    "year": 2025,
+    "question": "Which launch risks did Tesla identify for the Violet Glacier vehicle?",
+    "expected_answer": "unavailable",
+    "evidence": [],
+    "absent_phrase": "violet glacier"
+  }
+]

@@ -1,0 +1,3349 @@
+[
+  {
+    "id": 1,
+    "group": "financial",
+    "category": "direct",
+    "question": "How much cash and cash equivalents did Alphabet hold at the 2024 close?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "23466"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 57,
+        "metric": "cash and cash equivalents",
+        "year": 2024,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 24,048 $ 23,466",
+        "years": [
+          2023,
+          2024
+        ],
+        "raw": "23,466",
+        "amount": "23466",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Alphabet FY2024 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 23,466 USD millions [alphabet-2024 p. 57]",
+    "cited": [
+      {
+        "report": "alphabet-2024",
+        "page": 57,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "alphabet-2024:p57auto:0:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_downloads/annualreport2024-web.pdf",
+        "label": "Current assets: Cash and cash equivalents",
+        "raw": "23,466",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2024.pdf",
+        "text": "Part I Part II Part III Part IV Alphabet Inc. Consolidated Balance Sheets As of December 31, (in millions, except par value per share amounts) / Current assets: Cash and cash equivalents / FY2024 = 23,466 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 2,
+    "group": "financial",
+    "category": "direct",
+    "question": "What did META disclose as diluted EPS in FY23?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "14.87"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "diluted EPS",
+        "year": 2023,
+        "label": "Diluted",
+        "evidence": "Diluted $ 14.87 $ 8.59 $ 13.77",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "14.87",
+        "amount": "14.87",
+        "unit": "units",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD units",
+    "substitution": "reported",
+    "actual": "Meta Platforms FY2023 \u00b7 diluted EPS (Diluted) = 14.87 USD units [meta-2023 p. 92]",
+    "cited": [
+      {
+        "report": "meta-2023",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "income",
+        "record_id": "meta-2023:p92auto:12:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "stockholders: Diluted",
+        "raw": "14.87",
+        "currency": "USD",
+        "unit": "units",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / stockholders: Diluted / FY2023 = 14.87 USD units"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 3,
+    "group": "financial",
+    "category": "direct",
+    "question": "Costco FY25: where did total liabilities finish?",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "47935"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2025.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "total liabilities",
+        "year": 2025,
+        "label": "TOTAL LIABILITIES",
+        "evidence": "TOTAL LIABILITIES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47,935 46,209",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "47,935",
+        "amount": "47935",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Costco Wholesale FY2025 \u00b7 total liabilities (TOTAL LIABILITIES) = 47,935 USD millions [costco-2025 p. 43]",
+    "cited": [
+      {
+        "report": "costco-2025",
+        "page": 43,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "costco-2025:p43auto:19:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf",
+        "label": "TOTAL LIABILITIES",
+        "raw": "47,935",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2025.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 31, September 1, / TOTAL LIABILITIES / FY2025 = 47,935 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 4,
+    "group": "financial",
+    "category": "direct",
+    "question": "How large was TSLA's gross profit for fiscal 2024?",
+    "reports": [
+      "tesla-2024"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "17450"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "gross profit",
+        "year": 2024,
+        "label": "Gross profit",
+        "evidence": "Gross profit 17,450 17,660 20,853",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "17,450",
+        "amount": "17450",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Tesla FY2024 \u00b7 gross profit (Gross profit) = 17,450 USD millions [tesla-2024 p. 52]",
+    "cited": [
+      {
+        "report": "tesla-2024",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "income",
+        "record_id": "tesla-2024:p52auto:13:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Gross profit",
+        "raw": "17,450",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Statements of Operations (in millions, except per share data) Year Ended December 31, / Gross profit / FY2024 = 17,450 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 5,
+    "group": "financial",
+    "category": "direct",
+    "question": "Give the closing current assets of WMT for January 2024.",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "76877"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 56,
+        "metric": "current assets",
+        "year": 2024,
+        "label": "Total current assets",
+        "evidence": "Total current assets 76,877 75,655",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "76,877",
+        "amount": "76877",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Walmart FY2024 \u00b7 current assets (Total current assets) = 76,877 USD millions [walmart-2024 p. 56]",
+    "cited": [
+      {
+        "report": "walmart-2024",
+        "page": 56,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "walmart-2024:p56auto:4:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-24-000056/0000104169-24-000056.pdf",
+        "label": "Total current assets",
+        "raw": "76,877",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2024.pdf",
+        "text": "Walmart Inc. Consolidated Balance Sheets As of January 31, (Amounts in millions) / Total current assets / FY2024 = 76,877 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 6,
+    "group": "financial",
+    "category": "direct",
+    "question": "What did NVDA spend on operating expenses in fiscal 2024?",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "11329"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 150,
+        "metric": "operating expenses",
+        "year": 2024,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 11,329 11,132 7,434",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "11,329",
+        "amount": "11329",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2024 \u00b7 operating expenses (Total operating expenses) = 11,329 USD millions [nvidia-2024 p. 150]",
+    "cited": [
+      {
+        "report": "nvidia-2024",
+        "page": 150,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2024,
+        "section": "income",
+        "record_id": "nvidia-2024:p150auto:6:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf",
+        "label": "Total operating expenses",
+        "raw": "11,329",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2024.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data) Year Ended / Total operating expenses / FY2024 = 11,329 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 7,
+    "group": "financial",
+    "category": "direct",
+    "question": "Find AMZN's cost of sales for 2023.",
+    "reports": [
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "304739"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "cost of revenue",
+        "year": 2023,
+        "label": "Cost of sales",
+        "evidence": "Cost of sales 272,344 288,831 304,739",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "304,739",
+        "amount": "304739",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2023 \u00b7 cost of revenue (Cost of sales) = 304,739 USD millions [amazon-2023 p. 50]",
+    "cited": [
+      {
+        "report": "amazon-2023",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2023,
+        "section": "income",
+        "record_id": "amazon-2023:p50auto:3:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+        "label": "Operating expenses: Cost of sales",
+        "raw": "304,739",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2023.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Operating expenses: Cost of sales / FY2023 = 304,739 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 8,
+    "group": "financial",
+    "category": "direct",
+    "question": "How much did AAPL book as operating income in 2023?",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "114301"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 31,
+        "metric": "operating income",
+        "year": 2023,
+        "label": "Operating income",
+        "evidence": "Operating income 114,301 119,437 108,949",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "114,301",
+        "amount": "114301",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Apple FY2023 \u00b7 operating income (Operating income) = 114,301 USD millions [apple-2023 p. 31]",
+    "cited": [
+      {
+        "report": "apple-2023",
+        "page": 31,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "income",
+        "record_id": "apple-2023:p31auto:10:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Operating income",
+        "raw": "114,301",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 30, September 24, September 25, / Operating income / FY2023 = 114,301 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 9,
+    "group": "financial",
+    "category": "direct",
+    "question": "What was the amount of KO's current liabilities at the end of 2024?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "25249"
+    ],
+    "evidence": [
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 66,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total Current Liabilities",
+        "evidence": "Total Current Liabilities 25,249 23,571",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "25,249",
+        "amount": "25249",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 10,
+    "group": "financial",
+    "category": "direct",
+    "question": "State Alphabet's 2024 total liabilities in billions of US dollars.",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "125.172"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 57,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 119,013 125,172",
+        "years": [
+          2023,
+          2024
+        ],
+        "raw": "125,172",
+        "amount": "125172",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "billions",
+    "unit": "USD billions",
+    "substitution": "125172 / 1000",
+    "actual": "Calculated \u00b7 total liabilities (125172 / 1000) = 125.172 USD billions\nAlphabet FY2024 \u00b7 total liabilities (Total liabilities) = 125,172 USD millions [alphabet-2024 p. 57]",
+    "cited": [
+      {
+        "report": "alphabet-2024",
+        "page": 57,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "alphabet-2024:p57auto:23:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_downloads/annualreport2024-web.pdf",
+        "label": "Total liabilities",
+        "raw": "125,172",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2024.pdf",
+        "text": "Part I Part II Part III Part IV Alphabet Inc. Consolidated Balance Sheets As of December 31, (in millions, except par value per share amounts) / Total liabilities / FY2024 = 125,172 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 11,
+    "group": "financial",
+    "category": "statement",
+    "question": "Read the 2025 investing cash flow from Berkshire's consolidated statement of cash flows, keeping the sign.",
+    "reports": [
+      "berkshire-2025"
+    ],
+    "companies": [
+      "Berkshire Hathaway"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "-44487"
+    ],
+    "evidence": [
+      {
+        "document": "berkshire-2025.pdf",
+        "company": "Berkshire Hathaway",
+        "page": 96,
+        "metric": "investing cash flow",
+        "year": 2025,
+        "label": "Net cash flows from investing activities",
+        "evidence": "Net cash flows from investing activities (44,487) (10,287) (32,663)",
+        "years": [
+          2025,
+          2024,
+          2023
+        ],
+        "raw": "(44,487)",
+        "amount": "-44487",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Berkshire Hathaway FY2025 \u00b7 investing cash flow (Net cash flows from investing activities) = -44,487 USD millions [berkshire-2025 p. 96]",
+    "cited": [
+      {
+        "report": "berkshire-2025",
+        "page": 96,
+        "kind": "row",
+        "cited": true,
+        "company": "Berkshire Hathaway",
+        "year": 2025,
+        "section": "cash flow",
+        "record_id": "berkshire-2025:p96auto:22:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://www.berkshirehathaway.com/2025ar/2025ar.pdf",
+        "label": "Cash flows from investing activities: Net cash flows from investing activities",
+        "raw": "(44,487)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "berkshire-2025.pdf",
+        "text": "BERKSHIRE HATHAWAY INC. and Subsidiaries CONSOLIDATED STATEMENTS OF CASH FLOWS (dollars in millions) Year Ended December 31, / Cash flows from investing activities: Net cash flows from investing activities / FY2025 = (44,487) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 12,
+    "group": "financial",
+    "category": "statement",
+    "question": "On the cash flow statement, what was Apple's signed investing cash flow for 2023?",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "3705"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 35,
+        "metric": "investing cash flow",
+        "year": 2023,
+        "label": "Cash generated by/(used in) investing activities",
+        "evidence": "Cash generated by/(used in) investing activities 3,705 (22,354) (14,545)",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "3,705",
+        "amount": "3705",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Apple FY2023 \u00b7 investing cash flow (Cash generated by/(used in) investing activities) = 3,705 USD millions [apple-2023 p. 35]",
+    "cited": [
+      {
+        "report": "apple-2023",
+        "page": 35,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "apple-2023:p35auto:17:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Investing activities: Cash generated by/(used in) investing activities",
+        "raw": "3,705",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Years ended September 30, September 24, September 25, / Investing activities: Cash generated by/(used in) investing activities / FY2023 = 3,705 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 13,
+    "group": "financial",
+    "category": "statement",
+    "question": "In Meta's cash flow statement, how much was used for financing activities during 2023? Return a signed amount.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "-19500"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 95,
+        "metric": "financing cash flow",
+        "year": 2023,
+        "label": "Net cash used in financing activities",
+        "evidence": "Net cash used in financing activities (19,500) (22,136) (50,728)",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "(19,500)",
+        "amount": "-19500",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Meta Platforms FY2023 \u00b7 financing cash flow (Net cash used in financing activities) = -19,500 USD millions [meta-2023 p. 95]",
+    "cited": [
+      {
+        "report": "meta-2023",
+        "page": 95,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "meta-2023:p95auto:27:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Changes in assets and liabilities: Net cash used in financing activities",
+        "raw": "(19,500)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Changes in assets and liabilities: Net cash used in financing activities / FY2023 = (19,500) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 14,
+    "group": "financial",
+    "category": "statement",
+    "question": "On Tesla's balance sheet find stockholders' equity at December 2024.",
+    "reports": [
+      "tesla-2024"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "72913"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "shareholders' equity",
+        "year": 2024,
+        "label": "Total stockholders\u2019 equity",
+        "evidence": "Total stockholders\u2019 equity 72,913 62,634",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "72,913",
+        "amount": "72913",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Tesla FY2024 \u00b7 shareholders' equity (Total stockholders\u2019 equity) = 72,913 USD millions [tesla-2024 p. 51]",
+    "cited": [
+      {
+        "report": "tesla-2024",
+        "page": 51,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "tesla-2024:p51auto:31:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Total stockholders\u2019 equity",
+        "raw": "72,913",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Total stockholders\u2019 equity / FY2024 = 72,913 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 15,
+    "group": "financial",
+    "category": "statement",
+    "question": "From NVIDIA's balance sheet give shareholders' equity for fiscal 2024.",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "42978"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "shareholders' equity",
+        "year": 2024,
+        "label": "Total shareholders' equity",
+        "evidence": "Total shareholders' equity 42,978 22,101",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "42,978",
+        "amount": "42978",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2024 \u00b7 shareholders' equity (Total shareholders' equity) = 42,978 USD millions [nvidia-2024 p. 152]",
+    "cited": [
+      {
+        "report": "nvidia-2024",
+        "page": 152,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "nvidia-2024:p152auto:25:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf",
+        "label": "Total shareholders' equity",
+        "raw": "42,978",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2024.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total shareholders' equity / FY2024 = 42,978 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 16,
+    "group": "financial",
+    "category": "statement",
+    "question": "In Amazon's statement of operations what was the 2023 total for operating expenses?",
+    "reports": [
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "537933"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "operating expenses",
+        "year": 2023,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 444,943 501,735 537,933",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "537,933",
+        "amount": "537933",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2023 \u00b7 operating expenses (Total operating expenses) = 537,933 USD millions [amazon-2023 p. 50]",
+    "cited": [
+      {
+        "report": "amazon-2023",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2023,
+        "section": "income",
+        "record_id": "amazon-2023:p50auto:9:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+        "label": "Total operating expenses",
+        "raw": "537,933",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2023.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Total operating expenses / FY2023 = 537,933 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 17,
+    "group": "financial",
+    "category": "statement",
+    "question": "On Alphabet's income statement what cost of revenue corresponds to 2024?",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "146306"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 58,
+        "metric": "cost of revenue",
+        "year": 2024,
+        "label": "Cost of revenues",
+        "evidence": "Cost of revenues 126,203 133,332 146,306",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "raw": "146,306",
+        "amount": "146306",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Alphabet FY2024 \u00b7 cost of revenue (Cost of revenues) = 146,306 USD millions [alphabet-2024 p. 58]",
+    "cited": [
+      {
+        "report": "alphabet-2024",
+        "page": 58,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2024,
+        "section": "income",
+        "record_id": "alphabet-2024:p58auto:1:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_downloads/annualreport2024-web.pdf",
+        "label": "Costs and expenses: Cost of revenues",
+        "raw": "146,306",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2024.pdf",
+        "text": "Part I Part II Part III Part IV Alphabet Inc. Consolidated Statements of Income Year Ended December 31, (in millions, except per share amounts) / Costs and expenses: Cost of revenues / FY2024 = 146,306 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 18,
+    "group": "financial",
+    "category": "statement",
+    "question": "What was the signed capex entry in Walmart's FY2024 cash flow statement?",
+    "reports": [
+      "walmart-2024"
+    ],
+    "companies": [
+      "Walmart"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-20606"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 58,
+        "metric": "capital expenditure",
+        "year": 2024,
+        "label": "Payments for property and equipment",
+        "evidence": "Payments for property and equipment (20,606) (16,857) (13,106)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(20,606)",
+        "amount": "-20606",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Walmart FY2024 \u00b7 capital expenditure (Payments for property and equipment) = -20,606 USD millions [walmart-2024 p. 58]",
+    "cited": [
+      {
+        "report": "walmart-2024",
+        "page": 58,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "walmart-2024:p58auto:13:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-24-000056/0000104169-24-000056.pdf",
+        "label": "Cash flows from investing activities: Payments for property and equipment",
+        "raw": "(20,606)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2024.pdf",
+        "text": "Walmart Inc. Consolidated Statements of Cash Flows Fiscal Years Ended January 31, (Amounts in millions) / Cash flows from investing activities: Payments for property and equipment / FY2024 = (20,606) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 19,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Give NVIDIA's current liabilities for fiscal 2023 and 2024 side by side.",
+    "reports": [
+      "nvidia-2024"
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "6563",
+      "10631"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "current liabilities",
+        "year": 2023,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 10,631 6,563",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "6,563",
+        "amount": "6563",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 10,631 6,563",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "10,631",
+        "amount": "10631",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "NVIDIA FY2023 \u00b7 current liabilities (Total current liabilities) = 6,563 USD millions [nvidia-2024 p. 152]\nNVIDIA FY2024 \u00b7 current liabilities (Total current liabilities) = 10,631 USD millions [nvidia-2024 p. 152]",
+    "cited": [
+      {
+        "report": "nvidia-2024",
+        "page": 152,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "nvidia-2024:p152auto:16:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf",
+        "label": "Total current liabilities",
+        "raw": "6,563",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2024.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total current liabilities / FY2023 = 6,563 USD millions"
+      },
+      {
+        "report": "nvidia-2024",
+        "page": 152,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "nvidia-2024:p152auto:16:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf",
+        "label": "Total current liabilities",
+        "raw": "10,631",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2024.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total current liabilities / FY2024 = 10,631 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 20,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "List Tesla's operating expenses for 2023 then 2024.",
+    "reports": [
+      "tesla-2024"
+    ],
+    "companies": [
+      "Tesla"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "8769",
+      "10374"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "operating expenses",
+        "year": 2023,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 10,374 8,769 7,197",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "8,769",
+        "amount": "8769",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 52,
+        "metric": "operating expenses",
+        "year": 2024,
+        "label": "Total operating expenses",
+        "evidence": "Total operating expenses 10,374 8,769 7,197",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "10,374",
+        "amount": "10374",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Tesla FY2023 \u00b7 operating expenses (Total operating expenses) = 8,769 USD millions [tesla-2024 p. 52]\nTesla FY2024 \u00b7 operating expenses (Total operating expenses) = 10,374 USD millions [tesla-2024 p. 52]",
+    "cited": [
+      {
+        "report": "tesla-2024",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "income",
+        "record_id": "tesla-2024:p52auto:17:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Total operating expenses",
+        "raw": "8,769",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Statements of Operations (in millions, except per share data) Year Ended December 31, / Total operating expenses / FY2023 = 8,769 USD millions"
+      },
+      {
+        "report": "tesla-2024",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "income",
+        "record_id": "tesla-2024:p52auto:17:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Total operating expenses",
+        "raw": "10,374",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Statements of Operations (in millions, except per share data) Year Ended December 31, / Total operating expenses / FY2024 = 10,374 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 21,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "For 2022 and 2023 respectively, what were Apple's total liabilities?",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "302083",
+      "290437"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 33,
+        "metric": "total liabilities",
+        "year": 2022,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 290,437 302,083",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "302,083",
+        "amount": "302083",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 33,
+        "metric": "total liabilities",
+        "year": 2023,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 290,437 302,083",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "290,437",
+        "amount": "290437",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Apple FY2022 \u00b7 total liabilities (Total liabilities) = 302,083 USD millions [apple-2023 p. 33]\nApple FY2023 \u00b7 total liabilities (Total liabilities) = 290,437 USD millions [apple-2023 p. 33]",
+    "cited": [
+      {
+        "report": "apple-2023",
+        "page": 33,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "apple-2023:p33auto:21:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Total liabilities",
+        "raw": "302,083",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) September 30, September 24, / Total liabilities / FY2022 = 302,083 USD millions"
+      },
+      {
+        "report": "apple-2023",
+        "page": 33,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "apple-2023:p33auto:21:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Total liabilities",
+        "raw": "290,437",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) September 30, September 24, / Total liabilities / FY2023 = 290,437 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 22,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "What did Coca-Cola report for investing cash flow in 2023 and in 2024, preserving the signs?",
+    "reports": [
+      "coke-2024"
+    ],
+    "companies": [
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-3349",
+      "2524"
+    ],
+    "evidence": [
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 67,
+        "metric": "investing cash flow",
+        "year": 2023,
+        "label": "Net Cash Provided by (Used in) Investing Activities",
+        "evidence": "Net Cash Provided by (Used in) Investing Activities 2,524 (3,349) (763)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(3,349)",
+        "amount": "-3349",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 67,
+        "metric": "investing cash flow",
+        "year": 2024,
+        "label": "Net Cash Provided by (Used in) Investing Activities",
+        "evidence": "Net Cash Provided by (Used in) Investing Activities 2,524 (3,349) (763)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "2,524",
+        "amount": "2524",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Coca-Cola FY2023 \u00b7 investing cash flow (Net Cash Provided by (Used in) Investing Activities) = -3,349 USD millions [coke-2024 p. 67]\nCoca-Cola FY2024 \u00b7 investing cash flow (Net Cash Provided by (Used in) Investing Activities) = 2,524 USD millions [coke-2024 p. 67]",
+    "cited": [
+      {
+        "report": "coke-2024",
+        "page": 67,
+        "kind": "row",
+        "cited": true,
+        "company": "Coca-Cola",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "coke-2024:p67auto:19:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://investors.coca-colacompany.com/_assets/_369434caa9135fbcd72462850be52ef0/cocacolacompany/db/1007/11020/document/2024_10-K_%28Bookmarked%29.pdf",
+        "label": "Net Cash Provided by (Used in) Investing Activities",
+        "raw": "(3,349)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "coke-2024.pdf",
+        "text": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Net Cash Provided by (Used in) Investing Activities / FY2023 = (3,349) USD millions"
+      },
+      {
+        "report": "coke-2024",
+        "page": 67,
+        "kind": "row",
+        "cited": true,
+        "company": "Coca-Cola",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "coke-2024:p67auto:19:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://investors.coca-colacompany.com/_assets/_369434caa9135fbcd72462850be52ef0/cocacolacompany/db/1007/11020/document/2024_10-K_%28Bookmarked%29.pdf",
+        "label": "Net Cash Provided by (Used in) Investing Activities",
+        "raw": "2,524",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "coke-2024.pdf",
+        "text": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Net Cash Provided by (Used in) Investing Activities / FY2024 = 2,524 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 23,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Show the pair of Meta operating income figures for 2022 and 2023 in chronological order.",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "28944",
+      "46751"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "operating income",
+        "year": 2022,
+        "label": "Income from operations",
+        "evidence": "Income from operations 46,751 28,944 46,753",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "28,944",
+        "amount": "28944",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "operating income",
+        "year": 2023,
+        "label": "Income from operations",
+        "evidence": "Income from operations 46,751 28,944 46,753",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "46,751",
+        "amount": "46751",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Meta Platforms FY2022 \u00b7 operating income (Income from operations) = 28,944 USD millions [meta-2023 p. 92]\nMeta Platforms FY2023 \u00b7 operating income (Income from operations) = 46,751 USD millions [meta-2023 p. 92]",
+    "cited": [
+      {
+        "report": "meta-2023",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "income",
+        "record_id": "meta-2023:p92auto:6:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Income from operations",
+        "raw": "28,944",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Income from operations / FY2022 = 28,944 USD millions"
+      },
+      {
+        "report": "meta-2023",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "income",
+        "record_id": "meta-2023:p92auto:6:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Income from operations",
+        "raw": "46,751",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Income from operations / FY2023 = 46,751 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 24,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Show Alphabet's FY2023 and FY2024 capital expenditures as signed cash movements.",
+    "reports": [
+      "alphabet-2024"
+    ],
+    "companies": [
+      "Alphabet"
+    ],
+    "filing_years": [
+      2024
+    ],
+    "expected": [
+      "-32251",
+      "-52535"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 61,
+        "metric": "capital expenditure",
+        "year": 2023,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (31,485) (32,251) (52,535)",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "raw": "(32,251)",
+        "amount": "-32251",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 61,
+        "metric": "capital expenditure",
+        "year": 2024,
+        "label": "Purchases of property and equipment",
+        "evidence": "Purchases of property and equipment (31,485) (32,251) (52,535)",
+        "years": [
+          2022,
+          2023,
+          2024
+        ],
+        "raw": "(52,535)",
+        "amount": "-52535",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Alphabet FY2023 \u00b7 capital expenditure (Purchases of property and equipment) = -32,251 USD millions [alphabet-2024 p. 61]\nAlphabet FY2024 \u00b7 capital expenditure (Purchases of property and equipment) = -52,535 USD millions [alphabet-2024 p. 61]",
+    "cited": [
+      {
+        "report": "alphabet-2024",
+        "page": 61,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "alphabet-2024:p61auto:14:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_downloads/annualreport2024-web.pdf",
+        "label": "Purchases of property and equipment",
+        "raw": "(32,251)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2024.pdf",
+        "text": "Part I Part II Part III Part IV Alphabet Inc. Consolidated Statements of Cash Flows Year Ended December 31, (in millions) / Purchases of property and equipment / FY2023 = (32,251) USD millions"
+      },
+      {
+        "report": "alphabet-2024",
+        "page": 61,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "alphabet-2024:p61auto:14:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_downloads/annualreport2024-web.pdf",
+        "label": "Purchases of property and equipment",
+        "raw": "(52,535)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2024.pdf",
+        "text": "Part I Part II Part III Part IV Alphabet Inc. Consolidated Statements of Cash Flows Year Ended December 31, (in millions) / Purchases of property and equipment / FY2024 = (52,535) USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 25,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "What cash and cash equivalents did Walmart carry at the 2024 and 2025 year ends?",
+    "reports": [
+      "walmart-2024",
+      "walmart-2025"
+    ],
+    "companies": [
+      "Walmart",
+      "Walmart"
+    ],
+    "filing_years": [
+      2024,
+      2025
+    ],
+    "expected": [
+      "9867",
+      "9037"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 56,
+        "metric": "cash and cash equivalents",
+        "year": 2024,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 9,867 $ 8,625",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "9,867",
+        "amount": "9867",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "walmart-2025.pdf",
+        "company": "Walmart",
+        "page": 55,
+        "metric": "cash and cash equivalents",
+        "year": 2025,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 9,037 $ 9,867",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "9,037",
+        "amount": "9037",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 26,
+    "group": "financial",
+    "category": "year comparison",
+    "question": "Give AMZN's current assets as of 2022 and 2023, both figures.",
+    "reports": [
+      "amazon-2022",
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon",
+      "Amazon"
+    ],
+    "filing_years": [
+      2022,
+      2023
+    ],
+    "expected": [
+      "146791",
+      "172351"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2022.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "current assets",
+        "year": 2022,
+        "label": "Total current assets",
+        "evidence": "Total current assets 161,580 146,791",
+        "years": [
+          2021,
+          2022
+        ],
+        "raw": "146,791",
+        "amount": "146791",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 52,
+        "metric": "current assets",
+        "year": 2023,
+        "label": "Total current assets",
+        "evidence": "Total current assets 146,791 172,351",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "172,351",
+        "amount": "172351",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Amazon FY2022 \u00b7 current assets (Total current assets) = 146,791 USD millions [amazon-2022 p. 50]\nAmazon FY2023 \u00b7 current assets (Total current assets) = 172,351 USD millions [amazon-2023 p. 52]",
+    "cited": [
+      {
+        "report": "amazon-2022",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2022,
+        "section": "balance",
+        "record_id": "amazon-2022:p50auto:4:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2023/ar/Amazon-2022-Annual-Report.pdf",
+        "label": "Total current assets",
+        "raw": "146,791",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2022.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED BALANCE SHEETS (in millions, except per share data) December 31, / Total current assets / FY2022 = 146,791 USD millions"
+      },
+      {
+        "report": "amazon-2023",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "amazon-2023:p52auto:4:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+        "label": "Total current assets",
+        "raw": "172,351",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2023.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED BALANCE SHEETS (in millions, except per share data) December 31, / Total current assets / FY2023 = 172,351 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 27,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Compute Costco's current ratio for FY2025 to two decimals.",
+    "reports": [
+      "costco-2025"
+    ],
+    "companies": [
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2025
+    ],
+    "expected": [
+      "1.03"
+    ],
+    "evidence": [
+      {
+        "document": "costco-2025.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "current assets",
+        "year": 2025,
+        "label": "Total current assets",
+        "evidence": "Total current assets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38,380 34,246",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "38,380",
+        "amount": "38380",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2025.pdf",
+        "company": "Costco Wholesale",
+        "page": 43,
+        "metric": "current liabilities",
+        "year": 2025,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37,108 35,464",
+        "years": [
+          2025,
+          2024
+        ],
+        "raw": "37,108",
+        "amount": "37108",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "ratio",
+    "unit": "\u00d7",
+    "substitution": "38380 / 37108",
+    "actual": "Calculated \u00b7 Costco Wholesale FY2025 \u00b7 current ratio = 1.03 \u00d7 (current assets / current liabilities)\nCostco Wholesale FY2025 \u00b7 current assets (Total current assets) = 38,380 USD millions [costco-2025 p. 43]\nCostco Wholesale FY2025 \u00b7 current liabilities (Total current liabilities) = 37,108 USD millions [costco-2025 p. 43]\nInputs in USD millions \u00b7 38380 / 37108",
+    "cited": [
+      {
+        "report": "costco-2025",
+        "page": 43,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "costco-2025:p43auto:5:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf",
+        "label": "Total current assets",
+        "raw": "38,380",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2025.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 31, September 1, / Total current assets / FY2025 = 38,380 USD millions"
+      },
+      {
+        "report": "costco-2025",
+        "page": 43,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2025,
+        "section": "balance",
+        "record_id": "costco-2025:p43auto:15:2025",
+        "fiscal_period": 2025,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2025/ar/COST-Annual-Report-2025.pdf",
+        "label": "Total current liabilities",
+        "raw": "37,108",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2025.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) August 31, September 1, / Total current liabilities / FY2025 = 37,108 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 28,
+    "group": "financial",
+    "category": "ratio",
+    "question": "What net profit margin did Meta earn in 2021 as presented in this filing?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "33.38"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "net income",
+        "year": 2021,
+        "label": "Net income",
+        "evidence": "Net income $ 39,098 $ 23,200 $ 39,370",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "39,370",
+        "amount": "39370",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "revenue",
+        "year": 2021,
+        "label": "Revenue",
+        "evidence": "Revenue $ 134,902 $ 116,609 $ 117,929",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "117,929",
+        "amount": "117929",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%",
+    "substitution": "100 * 39370 / 117929",
+    "actual": "Calculated \u00b7 Meta Platforms FY2021 \u00b7 net profit margin = 33.38 % (net income / revenue \u00d7 100)\nMeta Platforms FY2021 \u00b7 net income (Net income) = 39,370 USD millions [meta-2023 p. 92]\nMeta Platforms FY2021 \u00b7 revenue (Revenue) = 117,929 USD millions [meta-2023 p. 92]\nInputs in USD millions \u00b7 39370 / 117929 \u00d7 100",
+    "cited": [
+      {
+        "report": "meta-2023",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "income",
+        "record_id": "meta-2023:p92auto:10:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Net income",
+        "raw": "39,370",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Net income / FY2021 = 39,370 USD millions"
+      },
+      {
+        "report": "meta-2023",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "income",
+        "record_id": "meta-2023:p92auto:0:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Revenue",
+        "raw": "117,929",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Revenue / FY2021 = 117,929 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 29,
+    "group": "financial",
+    "category": "ratio",
+    "question": "Calculate AMZN's 2021 operating margin from its comparative figures.",
+    "reports": [
+      "amazon-2023"
+    ],
+    "companies": [
+      "Amazon"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "5.30"
+    ],
+    "evidence": [
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "operating income",
+        "year": 2021,
+        "label": "Operating income",
+        "evidence": "Operating income 24,879 12,248 36,852",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "24,879",
+        "amount": "24879",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 50,
+        "metric": "revenue",
+        "year": 2021,
+        "label": "Total net sales",
+        "evidence": "Total net sales 469,822 513,983 574,785",
+        "years": [
+          2021,
+          2022,
+          2023
+        ],
+        "raw": "469,822",
+        "amount": "469822",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%",
+    "substitution": "100 * 24879 / 469822",
+    "actual": "Calculated \u00b7 Amazon FY2021 \u00b7 operating margin = 5.30 % (operating income / revenue \u00d7 100)\nAmazon FY2021 \u00b7 operating income (Operating income) = 24,879 USD millions [amazon-2023 p. 50]\nAmazon FY2021 \u00b7 revenue (Total net sales) = 469,822 USD millions [amazon-2023 p. 50]\nInputs in USD millions \u00b7 24879 / 469822 \u00d7 100",
+    "cited": [
+      {
+        "report": "amazon-2023",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2023,
+        "section": "income",
+        "record_id": "amazon-2023:p50auto:10:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+        "label": "Operating income",
+        "raw": "24,879",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2023.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Operating income / FY2021 = 24,879 USD millions"
+      },
+      {
+        "report": "amazon-2023",
+        "page": 50,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2023,
+        "section": "income",
+        "record_id": "amazon-2023:p50auto:2:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+        "label": "Total net sales",
+        "raw": "469,822",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2023.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share data) Year Ended December 31, / Total net sales / FY2021 = 469,822 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 30,
+    "group": "financial",
+    "category": "ratio",
+    "question": "For fiscal 2021 compute Apple's gross profit margin.",
+    "reports": [
+      "apple-2023"
+    ],
+    "companies": [
+      "Apple"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "41.78"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 31,
+        "metric": "gross profit",
+        "year": 2021,
+        "label": "Gross margin",
+        "evidence": "Gross margin 169,148 170,782 152,836",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "152,836",
+        "amount": "152836",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 31,
+        "metric": "revenue",
+        "year": 2021,
+        "label": "Total net sales",
+        "evidence": "Total net sales 383,285 394,328 365,817",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "365,817",
+        "amount": "365817",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "margin",
+    "unit": "%",
+    "substitution": "100 * 152836 / 365817",
+    "actual": "Calculated \u00b7 Apple FY2021 \u00b7 gross profit margin = 41.78 % (gross profit / revenue \u00d7 100)\nApple FY2021 \u00b7 gross profit (Gross margin) = 152,836 USD millions [apple-2023 p. 31]\nApple FY2021 \u00b7 revenue (Total net sales) = 365,817 USD millions [apple-2023 p. 31]\nInputs in USD millions \u00b7 152836 / 365817 \u00d7 100",
+    "cited": [
+      {
+        "report": "apple-2023",
+        "page": 31,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "income",
+        "record_id": "apple-2023:p31auto:6:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Gross margin",
+        "raw": "152,836",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 30, September 24, September 25, / Gross margin / FY2021 = 152,836 USD millions"
+      },
+      {
+        "report": "apple-2023",
+        "page": 31,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "income",
+        "record_id": "apple-2023:p31auto:2:2021",
+        "fiscal_period": 2021,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Total net sales",
+        "raw": "365,817",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF OPERATIONS (In millions, except number of shares, which are reflected in thousands, and per-share amounts) Years ended September 30, September 24, September 25, / Total net sales / FY2021 = 365,817 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 31,
+    "group": "financial",
+    "category": "ratio",
+    "question": "What is Meta's 2023 ROE using average book equity?",
+    "reports": [
+      "meta-2023"
+    ],
+    "companies": [
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023
+    ],
+    "expected": [
+      "28.04"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 92,
+        "metric": "net income",
+        "year": 2023,
+        "label": "Net income",
+        "evidence": "Net income $ 39,098 $ 23,200 $ 39,370",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "39,098",
+        "amount": "39098",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total stockholders' equity",
+        "evidence": "Total stockholders' equity 153,168 125,713",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "153,168",
+        "amount": "153168",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "shareholders' equity",
+        "year": 2022,
+        "label": "Total stockholders' equity",
+        "evidence": "Total stockholders' equity 153,168 125,713",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "125,713",
+        "amount": "125713",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "roe",
+    "unit": "%",
+    "substitution": "100 * 39098 / ((153168 + 125713) / 2)",
+    "actual": "Calculated \u00b7 Meta Platforms FY2023 \u00b7 return on equity = 28.04 % (net income / average opening and closing shareholders' equity \u00d7 100)\nMeta Platforms FY2023 \u00b7 net income (Net income) = 39,098 USD millions [meta-2023 p. 92]\nMeta Platforms FY2023 \u00b7 shareholders' equity (Total stockholders' equity) = 153,168 USD millions [meta-2023 p. 91]\nMeta Platforms FY2022 \u00b7 shareholders' equity (Total stockholders' equity) = 125,713 USD millions [meta-2023 p. 91]\nInputs in USD millions \u00b7 39098 / ((153168 + 125713) / 2) \u00d7 100",
+    "cited": [
+      {
+        "report": "meta-2023",
+        "page": 92,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "income",
+        "record_id": "meta-2023:p92auto:10:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Net income",
+        "raw": "39,098",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF INCOME (In millions, except per share amounts) Year Ended December 31, / Net income / FY2023 = 39,098 USD millions"
+      },
+      {
+        "report": "meta-2023",
+        "page": 91,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "meta-2023:p91auto:25:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Total stockholders' equity",
+        "raw": "153,168",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED BALANCE SHEETS (In millions, except for number of shares and par value) December 31, / Total stockholders' equity / FY2023 = 153,168 USD millions"
+      },
+      {
+        "report": "meta-2023",
+        "page": 91,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "meta-2023:p91auto:25:2022",
+        "fiscal_period": 2022,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Total stockholders' equity",
+        "raw": "125,713",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED BALANCE SHEETS (In millions, except for number of shares and par value) December 31, / Total stockholders' equity / FY2022 = 125,713 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 32,
+    "group": "financial",
+    "category": "cross company",
+    "question": "List 2024 current liabilities separately for Alphabet and Tesla.",
+    "reports": [
+      "alphabet-2024",
+      "tesla-2024"
+    ],
+    "companies": [
+      "Alphabet",
+      "Tesla"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "89122",
+      "28821"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2024.pdf",
+        "company": "Alphabet",
+        "page": 57,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 81,814 89,122",
+        "years": [
+          2023,
+          2024
+        ],
+        "raw": "89,122",
+        "amount": "89122",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "current liabilities",
+        "year": 2024,
+        "label": "Total current liabilities",
+        "evidence": "Total current liabilities 28,821 28,748",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "28,821",
+        "amount": "28821",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Alphabet FY2024 \u00b7 current liabilities (Total current liabilities) = 89,122 USD millions [alphabet-2024 p. 57]\nTesla FY2024 \u00b7 current liabilities (Total current liabilities) = 28,821 USD millions [tesla-2024 p. 51]",
+    "cited": [
+      {
+        "report": "alphabet-2024",
+        "page": 57,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "alphabet-2024:p57auto:18:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_downloads/annualreport2024-web.pdf",
+        "label": "Total current liabilities",
+        "raw": "89,122",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2024.pdf",
+        "text": "Part I Part II Part III Part IV Alphabet Inc. Consolidated Balance Sheets As of December 31, (in millions, except par value per share amounts) / Total current liabilities / FY2024 = 89,122 USD millions"
+      },
+      {
+        "report": "tesla-2024",
+        "page": 51,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "tesla-2024:p51auto:20:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Total current liabilities",
+        "raw": "28,821",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Total current liabilities / FY2024 = 28,821 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 33,
+    "group": "financial",
+    "category": "cross company",
+    "question": "How much did Walmart and NVIDIA each report as cost of revenue in fiscal 2024?",
+    "reports": [
+      "walmart-2024",
+      "nvidia-2024"
+    ],
+    "companies": [
+      "Walmart",
+      "NVIDIA"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "490142",
+      "16621"
+    ],
+    "evidence": [
+      {
+        "document": "walmart-2024.pdf",
+        "company": "Walmart",
+        "page": 54,
+        "metric": "cost of revenue",
+        "year": 2024,
+        "label": "Cost of sales",
+        "evidence": "Cost of sales 490,142 463,721 429,000",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "490,142",
+        "amount": "490142",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 150,
+        "metric": "cost of revenue",
+        "year": 2024,
+        "label": "Cost of revenue",
+        "evidence": "Cost of revenue 16,621 11,618 9,439",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "16,621",
+        "amount": "16621",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Walmart FY2024 \u00b7 cost of revenue (Cost of sales) = 490,142 USD millions [walmart-2024 p. 54]\nNVIDIA FY2024 \u00b7 cost of revenue (Cost of revenue) = 16,621 USD millions [nvidia-2024 p. 150]",
+    "cited": [
+      {
+        "report": "walmart-2024",
+        "page": 54,
+        "kind": "row",
+        "cited": true,
+        "company": "Walmart",
+        "year": 2024,
+        "section": "income",
+        "record_id": "walmart-2024:p54auto:3:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-24-000056/0000104169-24-000056.pdf",
+        "label": "Costs and expenses: Cost of sales",
+        "raw": "490,142",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "walmart-2024.pdf",
+        "text": "Walmart Inc. Consolidated Statements of Income Fiscal Years Ended January 31, (Amounts in millions, except per share data) / Costs and expenses: Cost of sales / FY2024 = 490,142 USD millions"
+      },
+      {
+        "report": "nvidia-2024",
+        "page": 150,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2024,
+        "section": "income",
+        "record_id": "nvidia-2024:p150auto:1:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf",
+        "label": "Cost of revenue",
+        "raw": "16,621",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2024.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data) Year Ended / Cost of revenue / FY2024 = 16,621 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 34,
+    "group": "financial",
+    "category": "cross company",
+    "question": "For 2023 show cash and cash equivalents separately for Apple and Amazon.",
+    "reports": [
+      "apple-2023",
+      "amazon-2023"
+    ],
+    "companies": [
+      "Apple",
+      "Amazon"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "29965",
+      "73387"
+    ],
+    "evidence": [
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 33,
+        "metric": "cash and cash equivalents",
+        "year": 2023,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 29,965 $ 23,646",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "29,965",
+        "amount": "29965",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "amazon-2023.pdf",
+        "company": "Amazon",
+        "page": 52,
+        "metric": "cash and cash equivalents",
+        "year": 2023,
+        "label": "Cash and cash equivalents",
+        "evidence": "Cash and cash equivalents $ 53,888 $ 73,387",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "73,387",
+        "amount": "73387",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Apple FY2023 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 29,965 USD millions [apple-2023 p. 33]\nAmazon FY2023 \u00b7 cash and cash equivalents (Cash and cash equivalents) = 73,387 USD millions [amazon-2023 p. 52]",
+    "cited": [
+      {
+        "report": "apple-2023",
+        "page": 33,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "apple-2023:p33auto:0:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Current assets: Cash and cash equivalents",
+        "raw": "29,965",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED BALANCE SHEETS (In millions, except number of shares, which are reflected in thousands, and par value) September 30, September 24, / Current assets: Cash and cash equivalents / FY2023 = 29,965 USD millions"
+      },
+      {
+        "report": "amazon-2023",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Amazon",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "amazon-2023:p52auto:0:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+        "label": "Current assets: Cash and cash equivalents",
+        "raw": "73,387",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "amazon-2023.pdf",
+        "text": "AMAZON.COM, INC. CONSOLIDATED BALANCE SHEETS (in millions, except per share data) December 31, / Current assets: Cash and cash equivalents / FY2023 = 73,387 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 35,
+    "group": "financial",
+    "category": "cross company",
+    "question": "List the FY2023 closing total liabilities for Alphabet and Meta.",
+    "reports": [
+      "alphabet-2023",
+      "meta-2023"
+    ],
+    "companies": [
+      "Alphabet",
+      "Meta Platforms"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "119013",
+      "76455"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2023.pdf",
+        "company": "Alphabet",
+        "page": 52,
+        "metric": "total liabilities",
+        "year": 2023,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 109,120 119,013",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "119,013",
+        "amount": "119013",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 91,
+        "metric": "total liabilities",
+        "year": 2023,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 76,455 60,014",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "76,455",
+        "amount": "76455",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "report",
+    "unit": "USD millions",
+    "substitution": "reported",
+    "actual": "Alphabet FY2023 \u00b7 total liabilities (Total liabilities) = 119,013 USD millions [alphabet-2023 p. 52]\nMeta Platforms FY2023 \u00b7 total liabilities (Total liabilities) = 76,455 USD millions [meta-2023 p. 91]",
+    "cited": [
+      {
+        "report": "alphabet-2023",
+        "page": 52,
+        "kind": "row",
+        "cited": true,
+        "company": "Alphabet",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "alphabet-2023:p52auto:25:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s206.q4cdn.com/479360582/files/doc_financials/2023/q4/goog-10-k-2023-final.pdf",
+        "label": "Total liabilities",
+        "raw": "119,013",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "alphabet-2023.pdf",
+        "text": "Table of Contents Alphabet Inc. Alphabet Inc. CONSOLIDATED BALANCE SHEETS (in millions, except par value per share amounts) As of December 31, / Total liabilities / FY2023 = 119,013 USD millions"
+      },
+      {
+        "report": "meta-2023",
+        "page": 91,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "balance",
+        "record_id": "meta-2023:p91auto:20:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Total liabilities",
+        "raw": "76,455",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED BALANCE SHEETS (In millions, except for number of shares and par value) December 31, / Total liabilities / FY2023 = 76,455 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 36,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Find the combined 2024 current assets of Coca-Cola and Tesla.",
+    "reports": [
+      "coke-2024",
+      "tesla-2024"
+    ],
+    "companies": [
+      "Coca-Cola",
+      "Tesla"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "84357"
+    ],
+    "evidence": [
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 66,
+        "metric": "current assets",
+        "year": 2024,
+        "label": "Total Current Assets",
+        "evidence": "Total Current Assets 25,997 26,732",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "25,997",
+        "amount": "25997",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "current assets",
+        "year": 2024,
+        "label": "Total current assets",
+        "evidence": "Total current assets 58,360 49,616",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "58,360",
+        "amount": "58360",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions",
+    "substitution": "(25997) + (58360)",
+    "actual": "Calculated \u00b7 Combined sum = 84,357 USD millions\nCoca-Cola FY2024 \u00b7 current assets (Total Current Assets) = 25,997 USD millions [coke-2024 p. 66]\nTesla FY2024 \u00b7 current assets (Total current assets) = 58,360 USD millions [tesla-2024 p. 51]\nInputs in USD millions \u00b7 (25997) + (58360)",
+    "cited": [
+      {
+        "report": "coke-2024",
+        "page": 66,
+        "kind": "row",
+        "cited": true,
+        "company": "Coca-Cola",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "coke-2024:p66auto:7:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://investors.coca-colacompany.com/_assets/_369434caa9135fbcd72462850be52ef0/cocacolacompany/db/1007/11020/document/2024_10-K_%28Bookmarked%29.pdf",
+        "label": "Total Current Assets",
+        "raw": "25,997",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "coke-2024.pdf",
+        "text": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED BALANCE SHEETS (In millions except par value) December 31, / Total Current Assets / FY2024 = 25,997 USD millions"
+      },
+      {
+        "report": "tesla-2024",
+        "page": 51,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "tesla-2024:p51auto:5:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Total current assets",
+        "raw": "58,360",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Total current assets / FY2024 = 58,360 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 37,
+    "group": "financial",
+    "category": "multi document",
+    "question": "What is the absolute gap between Meta and Apple in FY2023 operating cash flow?",
+    "reports": [
+      "meta-2023",
+      "apple-2023"
+    ],
+    "companies": [
+      "Meta Platforms",
+      "Apple"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "39430"
+    ],
+    "evidence": [
+      {
+        "document": "meta-2023.pdf",
+        "company": "Meta Platforms",
+        "page": 95,
+        "metric": "operating cash flow",
+        "year": 2023,
+        "label": "Net cash provided by operating activities",
+        "evidence": "Net cash provided by operating activities 71,113 50,475 57,683",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "71,113",
+        "amount": "71113",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "apple-2023.pdf",
+        "company": "Apple",
+        "page": 35,
+        "metric": "operating cash flow",
+        "year": 2023,
+        "label": "Cash generated by operating activities",
+        "evidence": "Cash generated by operating activities 110,543 122,151 104,038",
+        "years": [
+          2023,
+          2022,
+          2021
+        ],
+        "raw": "110,543",
+        "amount": "110543",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "gap",
+    "unit": "USD millions",
+    "substitution": "|71113 - 110543|",
+    "actual": "Calculated \u00b7 Absolute difference (Apple FY2023 higher) = 39,430 USD millions\nMeta Platforms FY2023 \u00b7 operating cash flow (Net cash provided by operating activities) = 71,113 USD millions [meta-2023 p. 95]\nApple FY2023 \u00b7 operating cash flow (Cash generated by operating activities) = 110,543 USD millions [apple-2023 p. 35]\nInputs in USD millions \u00b7 |71113 \u2212 (110543)|",
+    "cited": [
+      {
+        "report": "meta-2023",
+        "page": 95,
+        "kind": "row",
+        "cited": true,
+        "company": "Meta Platforms",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "meta-2023:p95auto:14:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+        "label": "Changes in assets and liabilities: Net cash provided by operating activities",
+        "raw": "71,113",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "meta-2023.pdf",
+        "text": "META PLATFORMS, INC. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Changes in assets and liabilities: Net cash provided by operating activities / FY2023 = 71,113 USD millions"
+      },
+      {
+        "report": "apple-2023",
+        "page": 35,
+        "kind": "row",
+        "cited": true,
+        "company": "Apple",
+        "year": 2023,
+        "section": "cash flow",
+        "record_id": "apple-2023:p35auto:11:2023",
+        "fiscal_period": 2023,
+        "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/faab4555-c69b-438a-aaf7-e09305f87ca3.pdf",
+        "label": "Changes in operating assets and liabilities: Cash generated by operating activities",
+        "raw": "110,543",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "apple-2023.pdf",
+        "text": "Apple Inc. CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Years ended September 30, September 24, September 25, / Changes in operating assets and liabilities: Cash generated by operating activities / FY2023 = 110,543 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 38,
+    "group": "financial",
+    "category": "multi document",
+    "question": "Sum the combined total liabilities for NVIDIA, Tesla and Costco for FY2024.",
+    "reports": [
+      "nvidia-2024",
+      "tesla-2024",
+      "costco-2024"
+    ],
+    "companies": [
+      "NVIDIA",
+      "Tesla",
+      "Costco Wholesale"
+    ],
+    "filing_years": [
+      2024,
+      2024,
+      2024
+    ],
+    "expected": [
+      "117349"
+    ],
+    "evidence": [
+      {
+        "document": "nvidia-2024.pdf",
+        "company": "NVIDIA",
+        "page": 152,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 22,750 19,081",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "22,750",
+        "amount": "22750",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 51,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "Total liabilities",
+        "evidence": "Total liabilities 48,390 43,009",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "48,390",
+        "amount": "48390",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "costco-2024.pdf",
+        "company": "Costco Wholesale",
+        "page": 44,
+        "metric": "total liabilities",
+        "year": 2024,
+        "label": "TOTAL LIABILITIES",
+        "evidence": "TOTAL LIABILITIES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46,209 43,936",
+        "years": [
+          2024,
+          2023
+        ],
+        "raw": "46,209",
+        "amount": "46209",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions",
+    "substitution": "(22750) + (48390) + (46209)",
+    "actual": "Calculated \u00b7 Combined sum = 117,349 USD millions\nNVIDIA FY2024 \u00b7 total liabilities (Total liabilities) = 22,750 USD millions [nvidia-2024 p. 152]\nTesla FY2024 \u00b7 total liabilities (Total liabilities) = 48,390 USD millions [tesla-2024 p. 51]\nCostco Wholesale FY2024 \u00b7 total liabilities (TOTAL LIABILITIES) = 46,209 USD millions [costco-2024 p. 44]\nInputs in USD millions \u00b7 (22750) + (48390) + (46209)",
+    "cited": [
+      {
+        "report": "nvidia-2024",
+        "page": 152,
+        "kind": "row",
+        "cited": true,
+        "company": "NVIDIA",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "nvidia-2024:p152auto:20:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/141608511/files/doc_financials/2024/ar/NVIDIA-2024-Annual-Report.pdf",
+        "label": "Total liabilities",
+        "raw": "22,750",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "nvidia-2024.pdf",
+        "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value) / Total liabilities / FY2024 = 22,750 USD millions"
+      },
+      {
+        "report": "tesla-2024",
+        "page": 51,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "tesla-2024:p51auto:24:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Total liabilities",
+        "raw": "48,390",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Balance Sheets (in millions, except per share data) December 31, December 31, / Total liabilities / FY2024 = 48,390 USD millions"
+      },
+      {
+        "report": "costco-2024",
+        "page": 44,
+        "kind": "row",
+        "cited": true,
+        "company": "Costco Wholesale",
+        "year": 2024,
+        "section": "balance",
+        "record_id": "costco-2024:p44auto:20:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://s201.q4cdn.com/287523651/files/doc_financials/2024/ar/COST-2024-Annual-Report.pdf",
+        "label": "TOTAL LIABILITIES",
+        "raw": "46,209",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "costco-2024.pdf",
+        "text": "COSTCO WHOLESALE CORPORATION CONSOLIDATED BALANCE SHEETS (amounts in millions, except par value and share data) September 1, September 3, / TOTAL LIABILITIES / FY2024 = 46,209 USD millions"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": 39,
+    "group": "financial",
+    "category": "multi document",
+    "question": "What is the absolute difference in shareholders' equity between Alphabet and Tesla in FY2023?",
+    "reports": [
+      "alphabet-2023",
+      "tesla-2023"
+    ],
+    "companies": [
+      "Alphabet",
+      "Tesla"
+    ],
+    "filing_years": [
+      2023,
+      2023
+    ],
+    "expected": [
+      "220745"
+    ],
+    "evidence": [
+      {
+        "document": "alphabet-2023.pdf",
+        "company": "Alphabet",
+        "page": 52,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total stockholders\u2019 equity",
+        "evidence": "Total stockholders\u2019 equity 256,144 283,379",
+        "years": [
+          2022,
+          2023
+        ],
+        "raw": "283,379",
+        "amount": "283379",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "tesla-2023.pdf",
+        "company": "Tesla",
+        "page": 50,
+        "metric": "shareholders' equity",
+        "year": 2023,
+        "label": "Total stockholders\u2019 equity",
+        "evidence": "Total stockholders\u2019 equity 62,634 44,704",
+        "years": [
+          2023,
+          2022
+        ],
+        "raw": "62,634",
+        "amount": "62634",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "gap",
+    "unit": "USD millions",
+    "substitution": "|283379 - 62634|",
+    "actual": "",
+    "cited": [],
+    "verified": false
+  },
+  {
+    "id": 40,
+    "group": "financial",
+    "category": "multi document",
+    "question": "What is the combined signed financing cash flow of Tesla and Coca-Cola for 2024?",
+    "reports": [
+      "tesla-2024",
+      "coke-2024"
+    ],
+    "companies": [
+      "Tesla",
+      "Coca-Cola"
+    ],
+    "filing_years": [
+      2024,
+      2024
+    ],
+    "expected": [
+      "-3057"
+    ],
+    "evidence": [
+      {
+        "document": "tesla-2024.pdf",
+        "company": "Tesla",
+        "page": 55,
+        "metric": "financing cash flow",
+        "year": 2024,
+        "label": "Net cash provided by (used in) financing activities",
+        "evidence": "Net cash provided by (used in) financing activities 3,853 2,589 (3,527)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "3,853",
+        "amount": "3853",
+        "unit": "millions",
+        "currency": "USD"
+      },
+      {
+        "document": "coke-2024.pdf",
+        "company": "Coca-Cola",
+        "page": 67,
+        "metric": "financing cash flow",
+        "year": 2024,
+        "label": "Net Cash Provided by (Used in) Financing Activities",
+        "evidence": "Net Cash Provided by (Used in) Financing Activities (6,910) (8,310) (10,250)",
+        "years": [
+          2024,
+          2023,
+          2022
+        ],
+        "raw": "(6,910)",
+        "amount": "-6910",
+        "unit": "millions",
+        "currency": "USD"
+      }
+    ],
+    "supported": true,
+    "operation": "sum",
+    "unit": "USD millions",
+    "substitution": "(3853) + (-6910)",
+    "actual": "Calculated \u00b7 Combined sum = -3,057 USD millions\nTesla FY2024 \u00b7 financing cash flow (Net cash provided by (used in) financing activities) = 3,853 USD millions [tesla-2024 p. 55]\nCoca-Cola FY2024 \u00b7 financing cash flow (Net Cash Provided by (Used in) Financing Activities) = -6,910 USD millions [coke-2024 p. 67]\nInputs in USD millions \u00b7 (3853) + (-6910)",
+    "cited": [
+      {
+        "report": "tesla-2024",
+        "page": 55,
+        "kind": "row",
+        "cited": true,
+        "company": "Tesla",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "tesla-2024:p55auto:32:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+        "label": "Changes in operating assets and liabilities: Net cash provided by (used in) financing activities",
+        "raw": "3,853",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "tesla-2024.pdf",
+        "text": "Tesla, Inc. Consolidated Statements of Cash Flows (in millions) Year Ended December 31, / Changes in operating assets and liabilities: Net cash provided by (used in) financing activities / FY2024 = 3,853 USD millions"
+      },
+      {
+        "report": "coke-2024",
+        "page": 67,
+        "kind": "row",
+        "cited": true,
+        "company": "Coca-Cola",
+        "year": 2024,
+        "section": "cash flow",
+        "record_id": "coke-2024:p67auto:26:2024",
+        "fiscal_period": 2024,
+        "source_url": "https://investors.coca-colacompany.com/_assets/_369434caa9135fbcd72462850be52ef0/cocacolacompany/db/1007/11020/document/2024_10-K_%28Bookmarked%29.pdf",
+        "label": "Net Cash Provided by (Used in) Financing Activities",
+        "raw": "(6,910)",
+        "currency": "USD",
+        "unit": "millions",
+        "document": "coke-2024.pdf",
+        "text": "THE COCA-COLA COMPANY AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) Year Ended December 31, / Net Cash Provided by (Used in) Financing Activities / FY2024 = (6,910) USD millions"
+      }
+    ],
+    "verified": true
+  }
+]
