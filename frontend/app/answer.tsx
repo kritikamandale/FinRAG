@@ -5,7 +5,7 @@ type Hit = {
   year?:number, section?:string, document:string, record_id?:string, fiscal_period?:number,
   currency?:string, unit?:string,basis?:string,raw?:string,metric?:string,period?:number
 }
-export type Turn = {comparison?:string,results?:{report:string,basis:string,metric:string,value:string,unit:string,formula?:string,inputs:Hit[]}[],missing?:string[],q:string, answer:string, sources:Hit[], mode:string}
+export type Turn = {context?:{reports:string[],metrics:string[],basis:string},commentary?:string,comparison?:string,results?:{report:string,basis:string,metric:string,value:string,unit:string,formula?:string,inputs:Hit[]}[],missing?:string[],q:string, answer:string, sources:Hit[], mode:string}
 import {pdf} from "./report-link"
 import {Mark} from "./company"
 import {FinancialChart,amount} from "./chart"
@@ -64,6 +64,7 @@ function AnswerBody({turn,primary}:{turn:Turn,primary:string}) {
     </table>}</div>
     {answer.split("\n").filter(l=>/^(Highest|Change|EBIT|Comparability)/.test(l)).map(l=><p key={l}>{render(l)}</p>)}
     {!!turn.missing?.length&&<p className="warning">Unavailable for this basis or definition · {turn.missing.join(", ")}</p>}
+    {turn.commentary&&<p>{render(turn.commentary)}</p>}
     <details><summary>Full response<ChevronDown size={16}/></summary><p>{render(answer)}</p></details>
     <details><summary>Methodology and reported inputs</summary>
       <p>Amounts use INR. Reported turnover rates and gross margin definitions vary by issuer. Compare only matching definitions. One crore equals 100 lakhs or 10 million. Comparatives come from the same filing and may differ from prior reports. EBIT and EBITDA calculations include exceptional items.</p>

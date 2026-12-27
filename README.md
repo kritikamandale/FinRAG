@@ -26,6 +26,10 @@ Choose reports or name issuers and fiscal years explicitly. The default is conso
 
 The app supports historical research. Check the underlying figures and definitions before relying on comparisons. It does not recommend trades or predict returns.
 
+Try “Compare profitability of Asian Paints and Berger over the last three years and explain why”. A follow-up such as “What about their revenue growth?” reuses the previous scope and retrieves new evidence. New chat clears that scope.
+
+[Six engineering phases, benchmarks and operating instructions](docs/RAG_ENGINEERING.md) cover query understanding, optional BM25 and cross-encoder reranking, combined questions, RAGAS page metrics, conversation scope and local operations.
+
 ## Architecture
 
 Next.js and React use an authenticated FastAPI SSE endpoint. LangChain loaders, retrievers and LCEL route numeric questions to a per-report JSON ledger and narrative questions to lexical search and BGE-small-en-v1.5 FAISS indexes. Python Decimal computes ratios. Gemini can select exact narrative quotations when configured. Only pinned official PDFs are accepted. Arbitrary uploads are disabled.
@@ -66,7 +70,7 @@ python -m evaluation.narrative
 python -m evaluation.replay
 ```
 
-The test command preloads FAISS before pytest captures Windows file handles. Browser tests use Chrome, the production build and free ports 3108 and 8108. The latest local checks passed 60 backend and four browser tests.
+The test command preloads FAISS before pytest captures Windows file handles. Browser tests use Chrome, the production build and free ports 3108 and 8108. The latest local checks passed 73 backend and six browser tests.
 
 All 35 reports have a documented exchange disclosure date. Across 20 measures and 68 statement sets, 1,111 of 1,360 results are available. The [calculation guide](docs/FINANCIAL_CALCULATION_ENGINE.md) distinguishes calculated and issuer-reported values.
 

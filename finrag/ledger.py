@@ -246,10 +246,16 @@ def records(key, pages, meta):
         yield from supplements(key, pages, meta, basis)
 
 
-def build():
-    catalog = {}
+def build(only=None):
+    catalog = (
+        read(BASE / "catalog.json")
+        if only is not None and (BASE / "catalog.json").exists()
+        else {}
+    )
     seen = set()
     for key in sorted(URLS):
+        if only is not None and key not in only:
+            continue
         loader = AnnualReport(key)
         data = read(BASE / "text" / f"{key}.json")
         assert data["sha256"] == loader.meta["sha256"] and data["sha256"] not in seen

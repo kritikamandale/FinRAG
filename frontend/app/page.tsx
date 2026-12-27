@@ -176,7 +176,7 @@ export default function Home(){
    if(query.trim()&&query.trim()!==q)remember()
    notify("");setRetryable(false);busy("Sending your question…");wait(q);edit("");fail("")
    try{
-    const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json","X-Finrag":"1"},signal:controller.signal,body:JSON.stringify({question,report:id,cloud,compare})})
+    const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json","X-Finrag":"1"},signal:controller.signal,body:JSON.stringify({question,report:id,cloud,compare,context:messages.at(-1)?.context})})
     if(r.status===401){window.location.reload();return}
     if(!r.ok||!r.body){
       const message=await r.json().catch(()=>null)
@@ -193,7 +193,7 @@ export default function Home(){
        const [kind,line]=frame.split("\n");const data=JSON.parse(line.slice(6))
        if(kind==="event: status")busy(data==="Searching the report"?"Searching selected reports…":data)
        if(kind==="event: failure")throw Error(data)
-       if(kind==="event: answer"){received=true;update(old=>[...old,{q,...data,comparison:generic?question:undefined,mode:cloud&&data.kind==="passage"?"Gemini":"Local"}])}
+       if(kind==="event: answer"){received=true;update(old=>[...old,{q,...data,comparison:generic?question:undefined,mode:cloud&&["passage","mixed"].includes(data.kind)?"Gemini":"Local"}])}
       }
     }
     if(!received)throw Error("Connection interrupted. Retry your question.")
@@ -266,7 +266,7 @@ export default function Home(){
  {panel&&<Modal title={panel} close={()=>show("")}>
    {panel==="Help"?<>
     <h3>Indian paints and coatings</h3><p>FY is the March year-end. Choose reports or name companies and years in your question to override the selection. JSW Dulux was formerly Akzo Nobel India. Consolidated figures are the default. Request standalone explicitly for Indigo FY22–23.</p>
-    <h3>Ask a complete question</h3><p>Each question stands alone. Press Enter to send or Shift + Enter for a new line. Choose an example to edit it first.</p>
+    <h3>Ask a complete question</h3><p>Follow-ups such as “What about their profitability?” use the last answer’s report scope. New chat resets it. Press Enter to send or Shift + Enter for a new line. Choose an example to edit it first.</p>
     {doc?.year&&["Calculate free cash flow.","Calculate the current ratio.","Compare revenue."].map(q=><button className="example" key={q} disabled={!!status} onClick={()=>revise(q)}>{q}<ArrowUpRight size={16}/></button>)}
     <h3>Read the evidence</h3><p>Reported figures come from statements. FinRAG calculates results from those inputs. Current ratio divides current assets by current liabilities. Expand Evidence to see excerpts, then open the PDF to confirm the page and units.</p>
     <h3>Local and Gemini</h3><p>Local searches your reports on this device. When configured, Gemini can use excerpts from public reports. Gemini selects narrative quotations. Calculations run locally.</p>
@@ -317,7 +317,7 @@ export default function Home(){
 
  </>}
  {started&&doc&&<><h1 className="sr-only">Report analysis</h1><div className="context">{[id,...compare].map(key=><a key={key} href={pdf(key)} target="_blank" rel="noreferrer"><Mark id={key.split("-")[0]} name={title(key)}/>{title(key)} <ExternalLink size={14}/></a>)}</div></>}
- {messages.map((m,i)=><Answer inspect={()=>inspect(m)} key={i} turn={m} primary={id} scope={scope([id,...compare])} onEdit={()=>revise(m.q)} disabled={!!status}/>)}
+ {messages.map((m,i)=><Answer inspect={()=>inspect(m)} key={i} turn={m} primary={id} scope={scope(m.context?.reports.every(key=>docs.some(d=>d.id===key))?m.context.reports:[id,...compare])} onEdit={()=>revise(m.q)} disabled={!!status}/>)}
  {pending&&<h2>{pending}</h2>}
  <div role="status" className={status?"loading":"sr-only"}>{status?<><LoaderCircle className="animate-spin" size={19}/>{status}</>:messages.length?"Response ready. "+messages.length+" questions answered.":""}
  {pending&&<Button size="sm" variant="outline" onClick={()=>active.current?.abort()}>Cancel</Button>}</div>

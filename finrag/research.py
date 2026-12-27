@@ -12,9 +12,10 @@ from langchain_core.retrievers import BaseRetriever
 from langchain_core.runnables import RunnableLambda
 from langsmith import tracing_context
 
-from . import provider
+from . import provider, ranking, telemetry
 from .glossary import TERMS
 from .index import Encoder
+from .intent import Intent, clarify, normalize
 from .ledger import amount
 from .paints import BASE, NAMES, ROOT, URLS, digest, read
 from .ratios import FORMULAS, SCALE, calculate
@@ -67,12 +68,16 @@ for name in FORMULAS:
 
 
 def understand(s):
-    q = s["question"].lower().replace("–", "-")
+    q, corrections = normalize(s["question"])
+    if len(s["keys"]) > 1 and re.fullmatch(
+        r"compare (?:the )?(?:selected )?(?:financial |annual )?reports?[?.!]?", q
+    ):
+        q = "compare revenue, revenue growth, net profit margin and current ratio"
     blocked = re.search(
         r"\b(?:stock price|share price|buy|sell|recommend|predict\w*|forecast\w*|target price|tomorrow|quarter\w*|usd|dollars?|eur|per (?:share|employee|branch|ticket|unit)|divided by|ytd|p/e|eps|cagr|billions?|diluted|bitcoin|dividend|price target)\b",
         q,
     )
-    return dict(**s, q=q, blocked=bool(blocked))
+    return dict(**s, q=q, corrections=corrections, blocked=bool(blocked))
 
 
 def companies(s):
@@ -107,7 +112,7 @@ def metrics(s):
     for pattern in ALIASES.values():
         residual = re.sub(r"\b(?:" + pattern + r")\b", " ", residual)
     vocabulary = set(
-        "s a an and all seven across by as at basis between calculate calculated change changes changed compare comparison companies company consolidated current did during each ending end expenses financial fiscal for from fy growth had has have highest how i in india industry inr is it its last latest limited ltd many margin me metric million millions movement movements net of on operations or over paints past period periods please provide raw relate reported reporting reports selected show standalone strongest tell the their these this three time to total trend trends two versus vs was were what which with year years yoy five lakh lakhs crore crores thousand thousands largest smallest lowest give list find get determine results did perform performance achieved amount value respective both through among are per cent percentage points".split()
+        "s a an and all seven across by as at basis between calculate calculated change changes changed compare comparison companies company consolidated current did during each ending end expenses financial fiscal for from fy growth had has have highest how i in india industry inr is it its last latest limited ltd many margin me metric million millions movement movements net of on operations or over paints past period periods previous four please provide raw relate reported reporting reports selected show standalone strongest tell the their these this three time to total trend trends two versus vs was were what which with year years yoy five lakh lakhs crore crores thousand thousands largest smallest lowest give list find get determine results did perform performance achieved amount value respective both through among are per cent percentage points".split()
     )
     unknown = set(re.findall("[a-z]+", residual)) - vocabulary
     return dict(**s, metrics=found, unresolved=sorted(unknown))
@@ -123,6 +128,18 @@ def periods(s):
     ):
         years = list(range(min(years), max(years) + 1))
     keys = s["keys"]
+    window = re.search(
+        r"\b(?:last|previous|past) (two|three|four|five|\d{1,2}) (?:fiscal )?years?\b",
+        q,
+    )
+    if window and not years:
+        size = int(
+            {"two": "2", "three": "3", "four": "4", "five": "5"}.get(
+                window[1], window[1]
+            )
+        )
+        end = max(int(k[-4:]) for k in keys)
+        years = list(range(end - size + 1, end + 1)) if 1 <= size <= 5 else [0]
     if (
         not years
         and (len(keys) == 1 or re.search("(five|5) years?", q))
@@ -214,6 +231,21 @@ def classify(s):
     )
 
 
+def plan(s):
+    for stage in (understand, companies, metrics, periods, classify):
+        s = stage(s)
+    intent = Intent(
+        query=s["q"],
+        reports=tuple(s["keys"]),
+        basis=s["basis"],
+        metrics=tuple(s["metrics"]),
+        route=s["kind"],
+        corrections=s["corrections"],
+        clarification=clarify(s),
+    )
+    return dict(**s, intent=intent)
+
+
 def strategy(s):
     return dict(**s, depth=3 if len(s["keys"]) == 1 else 1)
 
@@ -258,10 +290,21 @@ def store(key, stamp):
     return data["rows"], idx
 
 
+@lru_cache(maxsize=12)
+def sparse(key, stamp):
+    return ranking.BM25(store(key, stamp)[0])
+
+
 def terms(q):
     return set(re.findall("[a-z]{4,}", q.lower())) - set(
         "what which that does about from were their report company annual provide mentioned have with management disclose disclosed paints india discussion financial explain asian berger sirca shalimar akzo nobel nerolac indigo kansai".split()
     )
+
+
+@lru_cache(maxsize=64)
+def facts(key, ledger_hash):
+    # Document metadata is copied by the retriever. No answers or user input cached.
+    return read(BASE / "facts" / f"{key}.json")
 
 
 class Evidence(BaseRetriever):
@@ -279,10 +322,11 @@ class Evidence(BaseRetriever):
             verify_file(BASE / "facts" / f"{key}.json", meta["ledger_hash"])
             return [
                 Document(page_content=r["text"], metadata=r)
-                for r in read(BASE / "facts" / f"{key}.json")
+                for r in facts(key, meta["ledger_hash"])
                 if r["basis"] == self.basis
             ]
-        rows, index = store(key, (BASE / "chunks" / f"{key}.json").stat().st_mtime_ns)
+        stamp = (BASE / "chunks" / f"{key}.json").stat().st_mtime_ns
+        rows, index = store(key, stamp)
         tokens = terms(query)
         for name, item in TERMS.items():
             if any(
@@ -387,7 +431,9 @@ class Evidence(BaseRetriever):
             )
         return [
             Document(page_content=rows[j]["text"], metadata=dict(rows[j], report=key))
-            for _, j in sorted(ranked, reverse=True)[: self.depth]
+            for j in ranking.rerank(
+                query, rows, tokens, ranked, lambda: sparse(key, stamp), self.depth
+            )
         ]
 
 
@@ -531,6 +577,8 @@ def generate(s):
             lines.append(
                 f"Report excerpt · {r['section']} · {r['basis']} {cite(r)}\n{r['text']}"
             )
+    if not lines and s["intent"].clarification:
+        lines.append("Insufficient evidence. " + s["intent"].clarification)
     if not lines:
         lines.append(
             "Insufficient evidence for this question or reporting basis. Choose a covered annual period and metric."
@@ -611,12 +659,8 @@ def format_response(s):
     return {k: s[k] for k in ("answer", "results", "sources", "missing", "kind")}
 
 
-chain = RunnableLambda(understand)
+chain = RunnableLambda(telemetry.stage(plan))
 for stage in (
-    companies,
-    metrics,
-    periods,
-    classify,
     strategy,
     retrieve,
     validate,
@@ -625,11 +669,73 @@ for stage in (
     verify,
     format_response,
 ):
-    chain = chain | RunnableLambda(stage)
+    chain = chain | RunnableLambda(telemetry.stage(stage))
+
+
+def analyze(question, keys, cloud):
+    """Decompose explicit numeric + explanatory requests without inventing a causal link."""
+    state = plan(dict(question=question, keys=keys, cloud=cloud))
+    parts = re.split(
+        r"(?:\s+(?:and|then|also)\s+|[?;,]\s*(?:and\s+)?)(?=(?:explain|why|what drove|what did management|describe|discuss|summarize)\b)",
+        state["q"],
+        maxsplit=1,
+    )
+    if len(parts) == 2 and not state["blocked"] and not state["invalid"]:
+        left, right = parts
+        numeric = plan(dict(question=left, keys=keys, cloud=False))
+        if numeric["kind"] == "row" and not numeric["invalid"]:
+            # A separate issuer or reporting period in the second clause is ambiguous.
+            if re.search(
+                r"\b(?:fy\s*\d+|20\d\d|standalone|consolidated|all companies|which company)\b",
+                right,
+            ) or any(
+                re.search(r"\b(?:" + rx + r")\b", right) for rx in ALIASES.values()
+            ):
+                return dict(
+                    kind="none",
+                    answer="Insufficient evidence. Ask one company group, reporting basis and period range at a time.",
+                    sources=[],
+                    results=[],
+                    missing=[],
+                )
+            numbers = chain.invoke(dict(question=left, keys=keys, cloud=False))
+            if not numbers["results"]:
+                return numbers
+            topics = {
+                "net profit margin": "profit margins",
+                "PAT": "profit",
+                "revenue growth": "revenue growth",
+                "raw materials": "raw material costs",
+            }
+            topic = " and ".join(topics.get(m, m.lower()) for m in numeric["metrics"])
+            basis = numeric["basis"]
+            prompt = f"What did management disclose about {topic}? {right} ({basis})"
+            context = chain.invoke(
+                dict(question=prompt, keys=numeric["keys"], cloud=cloud)
+            )
+            note = "Related disclosures · These excerpts do not establish causation."
+            if not context["sources"]:
+                note = "No supporting explanation was retrieved."
+            commentary = note + "\n" + context["answer"]
+            return dict(
+                kind="mixed",
+                results=numbers["results"],
+                answer=numbers["answer"] + "\n" + commentary,
+                commentary=commentary,
+                sources=numbers["sources"] + context["sources"],
+                missing=numbers["missing"] + context["missing"],
+            )
+    return chain.invoke(dict(question=question, keys=keys, cloud=cloud))
 
 
 def ask(question, keys, cloud=False):
     if not keys or any(k not in URLS for k in keys):
         raise ValueError("Unknown report")
-    with tracing_context(enabled=False):
-        return chain.invoke(dict(question=question, keys=keys, cloud=cloud))
+    with tracing_context(enabled=False), telemetry.measure(cloud) as trace:
+        result = analyze(question, keys, cloud)
+        trace.update(
+            outcome="answered" if result["sources"] else "abstained",
+            kind=result["kind"],
+            sources=len(result["sources"]),
+        )
+        return result

@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "non_llm_context_precision_with_reference": 0.875,
+    "non_llm_context_recall": 0.928571
+  },
+  "fusion": {
+    "non_llm_context_precision_with_reference": 0.857143,
+    "non_llm_context_recall": 0.928571
+  },
+  "neural": {
+    "non_llm_context_precision_with_reference": 0.845238,
+    "non_llm_context_recall": 0.928571
+  }
+}

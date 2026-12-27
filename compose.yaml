@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    volumes:
+      - ./data/paints:/app/data/paints:ro
+      - ./data/accounts:/app/data/accounts:ro
+      - ./models:/app/models:ro
+    environment:
+      - GEMINI_MODEL
+      - GEMINI_API_KEY
+      - FINRAG_RANKING
+    healthcheck:
+      test: ["CMD","python","-c","import socket; socket.create_connection(('127.0.0.1',8000),2).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+  ui:
+    build:
+      context: .
+      target: ui
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"

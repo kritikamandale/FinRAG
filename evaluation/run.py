@@ -1,6 +1,7 @@
 """Run against the real FastAPI SSE path with a temporary isolated test account."""
 
 import json
+import math
 import statistics
 import tempfile
 import time
@@ -55,6 +56,9 @@ def grade(case, response, elapsed, failed):
     if relevant:
         top = returned[:3]
         hits = len(set(top) & relevant)
+        checks["ndcg_at_3"] = sum(
+            1 / math.log2(i + 2) for i, v in enumerate(top) if v in relevant
+        ) / sum(1 / math.log2(i + 2) for i in range(min(3, len(relevant))))
         checks.update(
             precision_at_3=hits / 3,
             recall_at_3=hits / len(relevant),
@@ -121,6 +125,9 @@ def run():
             summary[split] = {
                 m: round(statistics.mean(v), 5) for m, v in metrics.items()
             }
+            summary[split]["p95_ms"] = sorted(metrics["latency_ms"])[
+                math.ceil(0.95 * len(metrics["latency_ms"])) - 1
+            ]
             summary[split]["n"] = len(metrics["answer"])
     save(Path("evaluation/results.json"), out)
     save(Path("evaluation/summary.json"), summary)

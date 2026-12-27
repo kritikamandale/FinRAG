@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import access
+from . import access, conversation
 from .index import ROOT
 from .provider import ProviderError
 from .research import BASE, URLS, read, source
@@ -20,7 +20,9 @@ load_dotenv(ROOT / ".env")
 app = FastAPI(title="FinRAG", version="3.0")
 app.add_middleware(access.Guard)
 app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    TrustedHostMiddleware,
+    allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    + (["api"] if os.getenv("FINRAG_CONTAINER") == "1" else []),
 )
 
 
@@ -114,6 +116,7 @@ class Question(BaseModel):
     compare: list[str] = Field(default_factory=list, max_length=34)
     question: str = Field(min_length=1, max_length=900)
     cloud: bool = False
+    context: conversation.Scope | None = None
 
 
 def record(kind):
@@ -138,6 +141,12 @@ def ask(body: Question, x_finrag: str = Header()):
     if not body.question.strip():
         raise HTTPException(422, "Enter a question.")
 
+    try:
+        question, keys = conversation.resolve(body.question, keys, body.context)
+    except ValueError:
+        raise HTTPException(
+            422, "Invalid research context. Start a new chat."
+        ) from None
     if body.cloud:
         access.consume(access.owner.get(), "Cloud minute", 10)
         access.consume(access.owner.get(), "Cloud daily", 100, 86400)
@@ -145,7 +154,8 @@ def ask(body: Question, x_finrag: str = Header()):
     def stream():
         try:
             yield event("status", "Searching the report")
-            result = research(body.question, keys, body.cloud)
+            result = research(question, keys, body.cloud)
+            result["context"] = conversation.scope_for(question, keys, result)
             record(
                 "answered"
                 if any(s["cited"] for s in result["sources"])
