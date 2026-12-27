@@ -8,7 +8,7 @@ COPY finrag finrag
 COPY scripts scripts
 COPY evaluation/results.json evaluation/results.json
 USER finrag
-CMD ["python","-m","uvicorn","finrag.api:app","--host","0.0.0.0","--port","8000","--no-access-log","--no-proxy-headers"]
+CMD ["sh","-c","exec python -m uvicorn finrag.api:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log --no-proxy-headers"]
 
 FROM node:22-bookworm-slim AS ui
 WORKDIR /app

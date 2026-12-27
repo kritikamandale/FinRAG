@@ -20,11 +20,22 @@ from .research import ask as research
 load_dotenv(ROOT / ".env")
 app = FastAPI(title="FinRAG", version="3.0")
 app.add_middleware(access.Guard)
+_extra_hosts = [
+    h.strip()
+    for h in os.getenv("FINRAG_ALLOWED_HOSTS", "").split(",")
+    if h.strip() and h.strip() != "*"
+]
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-    + (["api"] if os.getenv("FINRAG_CONTAINER") == "1" else []),
+    + (["api"] if os.getenv("FINRAG_CONTAINER") == "1" else [])
+    + _extra_hosts,
 )
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 def lookup(key):
@@ -187,7 +198,7 @@ def ask(body: Question, x_finrag: str = Header()):
     return StreamingResponse(
         stream(),
         media_type="text/event-stream",
-        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+        headers={"Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no"},
     )
 
 

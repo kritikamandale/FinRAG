@@ -111,6 +111,9 @@ class Guard:
                                            (b"x-content-type-options", b"nosniff")])
             await send(message)
         try:
+            if path == "/health" and req.method == "GET":
+                await self.app(scope, receive, respond)
+                return
             if req.method == "POST":
                 if req.headers.get("x-finrag") != "1":
                     raise HTTPException(403, "Missing request marker.")
