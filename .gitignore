@@ -8,10 +8,13 @@ data/*
 !data/.gitkeep
 *.docx
 *.pdf
-!examples/northstar.pdf
 *.log
 node_modules/
 .next/
 .next-test/
 *.tsbuildinfo
 .env.local
+
+/backup/
+
+.ruff_cache/

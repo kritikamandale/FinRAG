@@ -1,0 +1,295 @@
+{
+  "asian-2026": {
+    "publication_date": "2026-06-12",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-06-12",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_29385_ASIANPAINT_2025_2026_A_26278926_12062026160918.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT"
+  },
+  "asian-2025": {
+    "publication_date": "2025-06-03",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-06-03",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_26496_ASIANPAINT_2024_2025_A_03062025224818.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT"
+  },
+  "asian-2024": {
+    "publication_date": "2024-05-31",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2024-05-31",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT",
+    "date_source_hash": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf"
+  },
+  "asian-2023": {
+    "publication_date": "2023-06-02",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-06-03",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_21962_ASIANPAINT_2022_2023_03062023000036_06032023070000.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT",
+    "date_source_hash": "c27dc4c1d99624523876b51dd261ef36fd11f3d3ec691ed715c15905c06e8f80",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_21962_ASIANPAINT_2022_2023_03062023000036_06032023070000.zip"
+  },
+  "asian-2022": {
+    "publication_date": "2022-06-03",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-06-03",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_19999_ASIANPAINT_2021_2022_03062022233908_06042022070003.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=ASIANPAINT",
+    "date_source_hash": "3b0ed9d6f8fb8d5d3bda34540971b9548b0b957965896bd1234cd4fc8ed8ee1e",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_19999_ASIANPAINT_2021_2022_03062022233908_06042022070003.zip"
+  },
+  "berger-2026": {
+    "publication_date": "2026-07-21",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-07-21",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_29940_BERGEPAINT_2025_2026_A_11187068_21072026184258.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT"
+  },
+  "berger-2025": {
+    "publication_date": "2025-09-26",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-09-26",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_29146_BERGEPAINT_2024_2025_A_23672571_26092025182605.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT"
+  },
+  "berger-2024": {
+    "publication_date": "2024-07-20",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2024-07-20",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_24606_BERGEPAINT_2023_2024_20072024175535.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT"
+  },
+  "berger-2023": {
+    "publication_date": "2023-07-20",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-07-20",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_22460_BERGEPAINT_2022_2023_20072023160555_07202023170001.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT",
+    "date_source_hash": "05650c769ed54d46949c51e950244885f32242d13ff0f69bd9686df8c55c6f89",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_22460_BERGEPAINT_2022_2023_20072023160555_07202023170001.zip"
+  },
+  "berger-2022": {
+    "publication_date": "2022-08-02",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-09-03",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_21185_BERGEPAINT_2021_2022_03092022120106_09032022130008.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=BERGEPAINT",
+    "date_source_hash": "bc5f9bdf212624771dff87ad006a0a6a0d09db5200e903e60a8e9d5e6c15eb68",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_21185_BERGEPAINT_2021_2022_03092022120106_09032022130008.zip"
+  },
+  "nerolac-2026": {
+    "publication_date": "2026-06-11",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-06-11",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_29384_KANSAINER_2025_2026_A_16838966_11062026200548.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER"
+  },
+  "nerolac-2025": {
+    "publication_date": "2025-06-06",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-06-06",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_26518_KANSAINER_2024_2025_A_06062025144811.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER"
+  },
+  "nerolac-2024": {
+    "publication_date": "2024-06-06",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2024-06-06",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_24100_KANSAINER_2023_2024_06062024151347.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER"
+  },
+  "nerolac-2023": {
+    "publication_date": "2023-06-03",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-06-03",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_21963_KANSAINER_2022_2023_03062023112948_06032023120000.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER",
+    "date_source_hash": "aa78e3cc6d89c433de06f7eb093067ad4d3e03e7d158e0a298568871e19added",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_21963_KANSAINER_2022_2023_03062023112948_06032023120000.zip"
+  },
+  "nerolac-2022": {
+    "publication_date": "2022-05-31",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-05-31",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_19965_KANSAINER_2021_2022_31052022200152_05312022210003.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=KANSAINER",
+    "date_source_hash": "1cef993ccf1bfbad884502f1db4a1852eb9692e37c1c1a53595023af76ab9996",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_19965_KANSAINER_2021_2022_31052022200152_05312022210003.zip"
+  },
+  "indigo-2026": {
+    "publication_date": "2026-08-21",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-08-21",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_30503_INDIGOPNTS_2025_2026_A_12254592_21082026181908.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS"
+  },
+  "indigo-2025": {
+    "publication_date": "2025-08-08",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-08-08",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_27361_INDIGOPNTS_2024_2025_A_08082025183036.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS"
+  },
+  "indigo-2024": {
+    "publication_date": "2024-07-18",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2024-07-18",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_24575_INDIGOPNTS_2023_2024_18072024181842.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS"
+  },
+  "indigo-2023": {
+    "publication_date": "2023-07-14",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-07-14",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_22343_INDIGOPNTS_2022_2023_14072023151834_07142023160005.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS",
+    "date_source_hash": "00fe923f13bea8d5653baa9a9d30dc801b7f91667d0ebb6c422f10dfafc84187",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_22343_INDIGOPNTS_2022_2023_14072023151834_07142023160005.zip"
+  },
+  "indigo-2022": {
+    "publication_date": "2022-08-08",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-08-08",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_20659_INDIGOPNTS_2021_2022_08082022115911_08082022120002.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=INDIGOPNTS",
+    "date_source_hash": "eee0637f744a0a44d4ee4c69e20dff14a586fdcfced8a820df0af64724840271",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_20659_INDIGOPNTS_2021_2022_08082022115911_08082022120002.zip"
+  },
+  "akzo-2026": {
+    "publication_date": "2026-06-16",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-06-16",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_29397_JSWDULUX_2025_2026_A_11807934_16062026155518.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX"
+  },
+  "akzo-2025": {
+    "publication_date": "2025-07-02",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-07-02",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_26687_AKZOINDIA_2024_2025_A_02072025173149.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX"
+  },
+  "akzo-2024": {
+    "publication_date": "2024-07-04",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2024-07-04",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_24301_AKZOINDIA_2023_2024_04072024175416.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX"
+  },
+  "akzo-2023": {
+    "publication_date": "2023-07-07",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-07-07",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_22243_AKZOINDIA_2022_2023_07072023234356_07082023070001.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX",
+    "date_source": "https://nsearchives.nseindia.in/corporate/AKZOINDIA_10072023151956_AkzoAnnualReport2023.pdf"
+  },
+  "akzo-2022": {
+    "publication_date": "2022-07-07",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-07-07",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_20274_AKZOINDIA_2021_2022_07072022194158_07072022200008.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=JSWDULUX",
+    "date_source_hash": "c4356fe6cb391c30374ed8b7d14cf1a183850f77c7b6ced7c6b0129d08803d02",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_20274_AKZOINDIA_2021_2022_07072022194158_07072022200008.zip"
+  },
+  "shalimar-2026": {
+    "publication_date": "2026-08-18",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-08-18",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_30405_SHALPAINTS_2025_2026_A_4430135_18082026161639.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS"
+  },
+  "shalimar-2025": {
+    "publication_date": "2025-09-01",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-09-01",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_28040_SHALPAINTS_2024_2025_A_13875648_01092025160757.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS"
+  },
+  "shalimar-2024": {
+    "publication_date": "2024-09-05",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2024-09-12",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_26234_SHALPAINTS_2023_2024_1209202415342.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS",
+    "date_source_hash": "cd6ba1d18ab20f4b81de633b8fdba4cbb22121644a0f00f9efb809d2aecfc7cb",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_26234_SHALPAINTS_2023_2024_1209202415342.pdf"
+  },
+  "shalimar-2023": {
+    "publication_date": "2023-09-05",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-09-05",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_23514_SHALPAINTS_2022_2023_05092023170148_09052023180012.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS",
+    "date_source_hash": "c2e54f8720ad23dcd03c16e99b2bd24124b96e3c52b243dc8d9f860abf8b8201",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_23514_SHALPAINTS_2022_2023_05092023170148_09052023180012.zip"
+  },
+  "shalimar-2022": {
+    "publication_date": "2022-09-07",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-09-07",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_21648_SHALPAINTS_2021_2022_07092022192031_09072022200004.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SHALPAINTS",
+    "date_source_hash": "b4a5fdbaba72b33848e0da418205e9a30509d9016d331ab7eee625848fa0b741",
+    "date_source": "https://nsearchives.nseindia.in/annual_reports/AR_21648_SHALPAINTS_2021_2022_07092022192031_09072022200004.zip"
+  },
+  "sirca-2026": {
+    "publication_date": "2026-07-20",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2026-07-20",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_29917_SIRCA_2025_2026_A_17067018_20072026210055.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA"
+  },
+  "sirca-2025": {
+    "publication_date": "2025-08-30",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2025-08-30",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_27938_SIRCA_2024_2025_A_54154018_30082025131812.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA"
+  },
+  "sirca-2024": {
+    "publication_date": "2024-07-31",
+    "date_basis": "NSE broadcast",
+    "archive_date": "2024-07-31",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_24740_SIRCA_2023_2024_31072024143429.pdf",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA",
+    "date_source": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA"
+  },
+  "sirca-2023": {
+    "publication_date": "2023-07-26",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2023-07-26",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_22519_SIRCA_2022_2023_26072023183936_07262023190002.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA",
+    "date_source": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/7edd38b9-df37-4d2f-83ab-114fbf981d18.pdf"
+  },
+  "sirca-2022": {
+    "publication_date": "2022-06-30",
+    "date_basis": "Issuer annual report submission letter, page 1",
+    "archive_date": "2022-07-02",
+    "archive": "https://nsearchives.nseindia.in/annual_reports/AR_20174_SIRCA_2021_2022_02072022134920_07022022140002.zip",
+    "register": "https://www.nseindia.com/api/annual-reports?index=equities&symbol=SIRCA",
+    "date_source": "https://nsearchives.nseindia.in/corporate/SIRCA_30062022170048_INTIMATION.pdf"
+  }
+}

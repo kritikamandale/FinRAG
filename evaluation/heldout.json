@@ -1,0 +1,426 @@
+[
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2025?",
+    "keys": [
+      "berger-2025"
+    ],
+    "expected": [
+      {
+        "key": "berger-2025",
+        "page": 204,
+        "metric": "revenue",
+        "value": "11544.71",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 5,
+    "split": "heldout"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2024?",
+    "keys": [
+      "sirca-2024"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2024",
+        "page": 177,
+        "metric": "PAT",
+        "value": "51.4336",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 10,
+    "split": "heldout"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2026?",
+    "keys": [
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "revenue",
+        "value": "575.63",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 15,
+    "split": "heldout"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2026?",
+    "keys": [
+      "indigo-2026"
+    ],
+    "expected": [
+      {
+        "key": "indigo-2026",
+        "page": 189,
+        "metric": "PAT",
+        "value": "147.6077",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 20,
+    "split": "heldout"
+  },
+  {
+    "category": "fact",
+    "question": "What was raw materials in FY2026?",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [
+      {
+        "key": "asian-2026",
+        "page": 233,
+        "metric": "raw materials",
+        "value": "15384.05",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 25,
+    "split": "heldout"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2023.",
+    "keys": [
+      "berger-2023"
+    ],
+    "expected": [
+      {
+        "key": "berger-2023",
+        "page": 159,
+        "metric": "net profit margin",
+        "value": "8.141682690123998849339127012",
+        "unit": "%"
+      }
+    ],
+    "id": 30,
+    "split": "heldout"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2024.",
+    "keys": [
+      "nerolac-2024"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2024",
+        "page": 321,
+        "metric": "revenue growth",
+        "value": "3.429925239270131636688572970",
+        "unit": "%"
+      }
+    ],
+    "id": 35,
+    "split": "heldout"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2025.",
+    "keys": [
+      "sirca-2025"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2025",
+        "page": 179,
+        "metric": "net profit margin",
+        "value": "13.11693305154718563232897107",
+        "unit": "%"
+      }
+    ],
+    "id": 40,
+    "split": "heldout"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2026.",
+    "keys": [
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "revenue growth",
+        "value": "-4.031276570914122805555092446",
+        "unit": "%"
+      }
+    ],
+    "id": 45,
+    "split": "heldout"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare PAT from FY2023 to FY2025.",
+    "keys": [
+      "akzo-2023",
+      "akzo-2024",
+      "akzo-2025"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2023",
+        "page": 173,
+        "metric": "PAT",
+        "value": "335.1",
+        "unit": "INR crore"
+      },
+      {
+        "key": "akzo-2024",
+        "page": 173,
+        "metric": "PAT",
+        "value": "426.6",
+        "unit": "INR crore"
+      },
+      {
+        "key": "akzo-2025",
+        "page": 189,
+        "metric": "PAT",
+        "value": "429.5",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 50,
+    "split": "heldout"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare revenue from FY2022 to FY2024.",
+    "keys": [
+      "nerolac-2022",
+      "nerolac-2023",
+      "nerolac-2024"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2022",
+        "page": 311,
+        "metric": "revenue",
+        "value": "6369.35",
+        "unit": "INR crore"
+      },
+      {
+        "key": "nerolac-2023",
+        "page": 321,
+        "metric": "revenue",
+        "value": "7542.73",
+        "unit": "INR crore"
+      },
+      {
+        "key": "nerolac-2024",
+        "page": 321,
+        "metric": "revenue",
+        "value": "7801.44",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 55,
+    "split": "heldout"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare net profit margin from FY2024 to FY2026.",
+    "keys": [
+      "shalimar-2024",
+      "shalimar-2025",
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2024",
+        "page": 193,
+        "metric": "net profit margin",
+        "value": "-13.80606083266343870931558580",
+        "unit": "%"
+      },
+      {
+        "key": "shalimar-2025",
+        "page": 188,
+        "metric": "net profit margin",
+        "value": "-13.38096350949821386839381698",
+        "unit": "%"
+      },
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "net profit margin",
+        "value": "-11.28328961311953859249865365",
+        "unit": "%"
+      }
+    ],
+    "id": 60,
+    "split": "heldout"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare PAT in FY2026.",
+    "keys": [
+      "akzo-2026",
+      "indigo-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "PAT",
+        "value": "1973.8",
+        "unit": "INR crore"
+      },
+      {
+        "key": "indigo-2026",
+        "page": 189,
+        "metric": "PAT",
+        "value": "147.6077",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 65,
+    "split": "heldout"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare revenue in FY2026.",
+    "keys": [
+      "nerolac-2026",
+      "sirca-2026"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "revenue",
+        "value": "8051.91",
+        "unit": "INR crore"
+      },
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "revenue",
+        "value": "492.4841",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 70,
+    "split": "heldout"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare net profit margin in FY2026.",
+    "keys": [
+      "shalimar-2026",
+      "indigo-2026"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "net profit margin",
+        "value": "-11.28328961311953859249865365",
+        "unit": "%"
+      },
+      {
+        "key": "indigo-2026",
+        "page": 189,
+        "metric": "net profit margin",
+        "value": "10.50576050051501163544806012",
+        "unit": "%"
+      }
+    ],
+    "id": 75,
+    "split": "heldout"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about powder coatings?",
+    "keys": [
+      "asian-2026"
+    ],
+    "phrase": "powder coatings",
+    "pages": [
+      10,
+      31,
+      110,
+      111
+    ],
+    "id": 80,
+    "split": "heldout"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about wood coatings?",
+    "keys": [
+      "indigo-2026"
+    ],
+    "phrase": "wood coatings",
+    "pages": [
+      10,
+      12,
+      34,
+      35
+    ],
+    "id": 85,
+    "split": "heldout"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about wood coatings?",
+    "keys": [
+      "sirca-2026"
+    ],
+    "phrase": "wood coatings",
+    "pages": [
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      32,
+      68,
+      69,
+      99
+    ],
+    "id": 90,
+    "split": "heldout"
+  },
+  {
+    "category": "unsupported",
+    "question": "Revenue in USD",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 95,
+    "split": "heldout"
+  },
+  {
+    "category": "unsupported",
+    "question": "What is the best colour for a kitchen?",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 100,
+    "split": "heldout"
+  }
+]

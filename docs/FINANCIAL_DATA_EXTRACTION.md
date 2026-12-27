@@ -1,0 +1,9 @@
+# Statement and note extraction
+
+The ledger keeps the PDF ID, entity, basis, fiscal year, column period, statement or note, original line, label, original numeric token, INR scale, Decimal value, normalised crore value, page, side, comparative status and URL. A restatement flag detects explicit wording on the page. A changed comparative is not automatically called a restatement. Numerical confidence has not been calibrated.
+
+The reviewed positions refer to zero-based logical page sides in the extracted text. Each statement has its own boundary. Balance sheets can span adjacent pages and cash flow rows are searched on following pages. Headers and incomplete numeric pairs are excluded. Repeated text layers, Indian grouping, parentheses, dashes, multiple note formats and issuer-specific subtotals require separate handling. Dashes are unavailable. One lakh is 0.01 crore, one million is 0.1 crore and one thousand is 0.0001 crore.
+
+The Asian Paints revenue figure comes from the operations note total. Advertising and sales promotion is matched separately from publicity and selling costs. Promotional expense definitions and split rows can differ. Parsed rows are a selected subset of the statements. Notes and other disclosures remain searchable as text. The 3,432 rows include comparatives, standalone and consolidated columns. They are not 3,432 independently audited facts.
+
+The issuer-specific rules in finrag/disclosures.py also read selected analytical ratio notes and historical highlights. These preserve reported percentages and multiples separately from monetary rows. Cash flow rules handle multiline purchases and issuer-specific asset labels. Run `python -m evaluation.audit_rows` after rebuilding. PDFium found each of 3,432 numeric tokens on the cited physical page. A token match alone cannot establish the column, sign or accounting interpretation.

@@ -1,40 +1,21 @@
-"""Check stored evidence against the current route without spending provider quota."""
+import numpy as np
 
-import json
-import pytest
-from finrag import finance
-from finrag.index import ROOT
-from scripts.evaluate import score
+from finrag.paints import BASE, URLS, AnnualReport, read
+from finrag.research import source, store
 
 
-def test_annual_regression(monkeypatch):
-    base = ROOT / "evaluation"
-    cases = json.loads((base / "questions.json").read_text())
-    live = {r["id"]: r for r in json.loads((base / "gemini.json").read_text())}
-    docs = {}
-    for case in cases:
-        for key in case["reports"]:
-            path = ROOT / f"data/metadata/{key}.json"
-            if not path.exists():
-                pytest.skip("Public financial library not indexed")
-            if key not in docs:
-                docs[key] = json.loads(path.read_text())
-    assert len(live) == len(cases) == 50
-    for case in cases:
-        inputs = [docs[k] for k in case["reports"]]
-        local = finance.financial(case["question"], inputs)
-        assert score(case, local)["correct"], case["id"]
-        trace = live[case["id"]]
-
-        def replay(question, candidates, trace=trace):
-            assert [
-                [r[k] for k in ("document_id", "page", "metric", "year", "value")] for r in candidates
-            ] == trace["candidates"][:len(candidates)]
-            assert len(candidates)==len(trace["claims"])
-            return trace["claims"]
-
-        monkeypatch.setattr(finance, "choose", replay)
-        result = finance.financial(case["question"], inputs, True)
-        assert result["answer"] == trace["answer"] and score(case, result) == trace["metrics"]
-    assert finance.financial("revenue growth", [docs["apple-2024"], docs["apple-2025"]])["values"] == ["6.43"]
-    assert finance.financial("total assets", [docs["berkshire-2023"]])["values"] == ["1069978"]
+def test_corpus():
+    catalog = read(BASE / "catalog.json")
+    assert len(set(m["sha256"] for m in catalog.values())) == len(URLS) == 35
+    for key, meta in catalog.items():
+        assert source(key).is_file()
+        assert next(AnnualReport(key).lazy_load()).metadata["page"] == 1
+        rows, index = store(key, (BASE / "chunks" / f"{key}.json").stat().st_mtime_ns)
+        a = np.load(BASE / "embeddings" / f"{key}.npy", allow_pickle=False)
+        assert a.shape == (len(rows), 384)
+        assert np.allclose(np.linalg.norm(a, axis=1), 1, atol=1e-4)
+        assert np.allclose(a, index.reconstruct_n(0, len(rows)))
+        facts = read(BASE / "facts" / f"{key}.json")
+        assert all(
+            r["url"] == meta["url"] and 1 <= r["page"] <= meta["pages"] for r in facts
+        )

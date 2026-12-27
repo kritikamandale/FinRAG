@@ -1,0 +1,1715 @@
+[
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2024?",
+    "keys": [
+      "akzo-2024"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2024",
+        "page": 173,
+        "metric": "revenue",
+        "value": "3961.6",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 1,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2025?",
+    "keys": [
+      "akzo-2025"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2025",
+        "page": 189,
+        "metric": "PAT",
+        "value": "429.5",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 2,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2026?",
+    "keys": [
+      "akzo-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "revenue",
+        "value": "3599.2",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 3,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2024?",
+    "keys": [
+      "berger-2024"
+    ],
+    "expected": [
+      {
+        "key": "berger-2024",
+        "page": 208,
+        "metric": "PAT",
+        "value": "1169.82",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 4,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2026?",
+    "keys": [
+      "berger-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "PAT",
+        "value": "1128.02",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 6,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2024?",
+    "keys": [
+      "nerolac-2024"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2024",
+        "page": 321,
+        "metric": "revenue",
+        "value": "7801.44",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 7,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2025?",
+    "keys": [
+      "nerolac-2025"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2025",
+        "page": 339,
+        "metric": "PAT",
+        "value": "1109.33",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 8,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2026?",
+    "keys": [
+      "nerolac-2026"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "revenue",
+        "value": "8051.91",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 9,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2025?",
+    "keys": [
+      "sirca-2025"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2025",
+        "page": 179,
+        "metric": "revenue",
+        "value": "373.9952",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 11,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2026?",
+    "keys": [
+      "sirca-2026"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "PAT",
+        "value": "65.0184",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 12,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2024?",
+    "keys": [
+      "shalimar-2024"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2024",
+        "page": 193,
+        "metric": "revenue",
+        "value": "534.91",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 13,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2025?",
+    "keys": [
+      "shalimar-2025"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2025",
+        "page": 188,
+        "metric": "PAT",
+        "value": "-80.16",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 14,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was standalone PAT in FY2022?",
+    "keys": [
+      "indigo-2022"
+    ],
+    "expected": [
+      {
+        "key": "indigo-2022",
+        "page": 89,
+        "metric": "PAT",
+        "value": "84.048",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 16,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was standalone revenue in FY2023?",
+    "keys": [
+      "indigo-2023"
+    ],
+    "expected": [
+      {
+        "key": "indigo-2023",
+        "page": 135,
+        "metric": "revenue",
+        "value": "1073.3343",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 17,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2024?",
+    "keys": [
+      "indigo-2024"
+    ],
+    "expected": [
+      {
+        "key": "indigo-2024",
+        "page": 181,
+        "metric": "PAT",
+        "value": "148.8283",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 18,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was revenue in FY2025?",
+    "keys": [
+      "indigo-2025"
+    ],
+    "expected": [
+      {
+        "key": "indigo-2025",
+        "page": 203,
+        "metric": "revenue",
+        "value": "1340.6729",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 19,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was raw materials in FY2022?",
+    "keys": [
+      "asian-2022"
+    ],
+    "expected": [
+      {
+        "key": "asian-2022",
+        "page": 150,
+        "metric": "raw materials",
+        "value": "16254.59",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 21,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2023?",
+    "keys": [
+      "asian-2023"
+    ],
+    "expected": [
+      {
+        "key": "asian-2023",
+        "page": 190,
+        "metric": "PAT",
+        "value": "4195.33",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 22,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was raw materials in FY2024?",
+    "keys": [
+      "asian-2024"
+    ],
+    "expected": [
+      {
+        "key": "asian-2024",
+        "page": 416,
+        "metric": "raw materials",
+        "value": "15868.21",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 23,
+    "split": "development"
+  },
+  {
+    "category": "fact",
+    "question": "What was PAT in FY2025?",
+    "keys": [
+      "asian-2025"
+    ],
+    "expected": [
+      {
+        "key": "asian-2025",
+        "page": 223,
+        "metric": "PAT",
+        "value": "3709.71",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 24,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2023.",
+    "keys": [
+      "akzo-2023"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2023",
+        "page": 173,
+        "metric": "net profit margin",
+        "value": "8.813550406354383104074064333",
+        "unit": "%"
+      }
+    ],
+    "id": 26,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2024.",
+    "keys": [
+      "akzo-2024"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2024",
+        "page": 173,
+        "metric": "revenue growth",
+        "value": "4.195050103889955550879776965",
+        "unit": "%"
+      }
+    ],
+    "id": 27,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2025.",
+    "keys": [
+      "akzo-2025"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2025",
+        "page": 189,
+        "metric": "net profit margin",
+        "value": "10.49814235432147047321079390",
+        "unit": "%"
+      }
+    ],
+    "id": 28,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2026.",
+    "keys": [
+      "akzo-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "revenue growth",
+        "value": "-11.55235544196790602806379476",
+        "unit": "%"
+      }
+    ],
+    "id": 29,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2024.",
+    "keys": [
+      "berger-2024"
+    ],
+    "expected": [
+      {
+        "key": "berger-2024",
+        "page": 208,
+        "metric": "revenue growth",
+        "value": "5.971702826689276143469242532",
+        "unit": "%"
+      }
+    ],
+    "id": 31,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2025.",
+    "keys": [
+      "berger-2025"
+    ],
+    "expected": [
+      {
+        "key": "berger-2025",
+        "page": 204,
+        "metric": "net profit margin",
+        "value": "10.24547173553948085313533211",
+        "unit": "%"
+      }
+    ],
+    "id": 32,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2026.",
+    "keys": [
+      "berger-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "revenue growth",
+        "value": "2.906439399517181462332098424",
+        "unit": "%"
+      }
+    ],
+    "id": 33,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2023.",
+    "keys": [
+      "nerolac-2023"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2023",
+        "page": 321,
+        "metric": "net profit margin",
+        "value": "6.210881206141542916159003438",
+        "unit": "%"
+      }
+    ],
+    "id": 34,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2025.",
+    "keys": [
+      "nerolac-2025"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2025",
+        "page": 339,
+        "metric": "net profit margin",
+        "value": "14.18041996837518231566783459",
+        "unit": "%"
+      }
+    ],
+    "id": 36,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2026.",
+    "keys": [
+      "nerolac-2026"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "revenue growth",
+        "value": "2.926510008347213398491877126",
+        "unit": "%"
+      }
+    ],
+    "id": 37,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2023.",
+    "keys": [
+      "sirca-2023"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2023",
+        "page": 159,
+        "metric": "net profit margin",
+        "value": "17.22009461085627082637720197",
+        "unit": "%"
+      }
+    ],
+    "id": 38,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2024.",
+    "keys": [
+      "sirca-2024"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2024",
+        "page": 177,
+        "metric": "revenue growth",
+        "value": "16.42240841622801022149816209",
+        "unit": "%"
+      }
+    ],
+    "id": 39,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2026.",
+    "keys": [
+      "sirca-2026"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "revenue growth",
+        "value": "31.79325159301037012218766199",
+        "unit": "%"
+      }
+    ],
+    "id": 41,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2023.",
+    "keys": [
+      "shalimar-2023"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2023",
+        "page": 179,
+        "metric": "net profit margin",
+        "value": "-7.444259087632581608485222943",
+        "unit": "%"
+      }
+    ],
+    "id": 42,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate revenue growth for FY2024.",
+    "keys": [
+      "shalimar-2024"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2024",
+        "page": 193,
+        "metric": "revenue growth",
+        "value": "10.56199747834893863293441640",
+        "unit": "%"
+      }
+    ],
+    "id": 43,
+    "split": "development"
+  },
+  {
+    "category": "ratio",
+    "question": "Calculate net profit margin for FY2025.",
+    "keys": [
+      "shalimar-2025"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2025",
+        "page": 188,
+        "metric": "net profit margin",
+        "value": "-13.38096350949821386839381698",
+        "unit": "%"
+      }
+    ],
+    "id": 44,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare revenue from FY2022 to FY2024.",
+    "keys": [
+      "berger-2022",
+      "berger-2023",
+      "berger-2024"
+    ],
+    "expected": [
+      {
+        "key": "berger-2022",
+        "page": 263,
+        "metric": "revenue",
+        "value": "8761.78",
+        "unit": "INR crore"
+      },
+      {
+        "key": "berger-2023",
+        "page": 159,
+        "metric": "revenue",
+        "value": "10567.84",
+        "unit": "INR crore"
+      },
+      {
+        "key": "berger-2024",
+        "page": 208,
+        "metric": "revenue",
+        "value": "11198.92",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 46,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare PAT from FY2023 to FY2025.",
+    "keys": [
+      "berger-2023",
+      "berger-2024",
+      "berger-2025"
+    ],
+    "expected": [
+      {
+        "key": "berger-2023",
+        "page": 159,
+        "metric": "PAT",
+        "value": "860.4",
+        "unit": "INR crore"
+      },
+      {
+        "key": "berger-2024",
+        "page": 208,
+        "metric": "PAT",
+        "value": "1169.82",
+        "unit": "INR crore"
+      },
+      {
+        "key": "berger-2025",
+        "page": 204,
+        "metric": "PAT",
+        "value": "1182.81",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 47,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare net profit margin from FY2024 to FY2026.",
+    "keys": [
+      "berger-2024",
+      "berger-2025",
+      "berger-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2024",
+        "page": 208,
+        "metric": "net profit margin",
+        "value": "10.44582870491083068724484147",
+        "unit": "%"
+      },
+      {
+        "key": "berger-2025",
+        "page": 204,
+        "metric": "net profit margin",
+        "value": "10.24547173553948085313533211",
+        "unit": "%"
+      },
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "net profit margin",
+        "value": "9.494918036236611182424612277",
+        "unit": "%"
+      }
+    ],
+    "id": 48,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare revenue from FY2022 to FY2024.",
+    "keys": [
+      "akzo-2022",
+      "akzo-2023",
+      "akzo-2024"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2022",
+        "page": 161,
+        "metric": "revenue",
+        "value": "3148.6",
+        "unit": "INR crore"
+      },
+      {
+        "key": "akzo-2023",
+        "page": 173,
+        "metric": "revenue",
+        "value": "3802.1",
+        "unit": "INR crore"
+      },
+      {
+        "key": "akzo-2024",
+        "page": 173,
+        "metric": "revenue",
+        "value": "3961.6",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 49,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare net profit margin from FY2024 to FY2026.",
+    "keys": [
+      "akzo-2024",
+      "akzo-2025",
+      "akzo-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2024",
+        "page": 173,
+        "metric": "net profit margin",
+        "value": "10.76837641357027463651050081",
+        "unit": "%"
+      },
+      {
+        "key": "akzo-2025",
+        "page": 189,
+        "metric": "net profit margin",
+        "value": "10.49814235432147047321079390",
+        "unit": "%"
+      },
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "net profit margin",
+        "value": "54.83996443654145365636808180",
+        "unit": "%"
+      }
+    ],
+    "id": 51,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare revenue from FY2022 to FY2024.",
+    "keys": [
+      "sirca-2022",
+      "sirca-2023",
+      "sirca-2024"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2022",
+        "page": 129,
+        "metric": "revenue",
+        "value": "200.0249",
+        "unit": "INR crore"
+      },
+      {
+        "key": "sirca-2023",
+        "page": 159,
+        "metric": "revenue",
+        "value": "267.7494",
+        "unit": "INR crore"
+      },
+      {
+        "key": "sirca-2024",
+        "page": 177,
+        "metric": "revenue",
+        "value": "311.7203",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 52,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare PAT from FY2023 to FY2025.",
+    "keys": [
+      "sirca-2023",
+      "sirca-2024",
+      "sirca-2025"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2023",
+        "page": 159,
+        "metric": "PAT",
+        "value": "46.1067",
+        "unit": "INR crore"
+      },
+      {
+        "key": "sirca-2024",
+        "page": 177,
+        "metric": "PAT",
+        "value": "51.4336",
+        "unit": "INR crore"
+      },
+      {
+        "key": "sirca-2025",
+        "page": 179,
+        "metric": "PAT",
+        "value": "49.0567",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 53,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare net profit margin from FY2024 to FY2026.",
+    "keys": [
+      "sirca-2024",
+      "sirca-2025",
+      "sirca-2026"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2024",
+        "page": 177,
+        "metric": "net profit margin",
+        "value": "16.49991996029774127639425472",
+        "unit": "%"
+      },
+      {
+        "key": "sirca-2025",
+        "page": 179,
+        "metric": "net profit margin",
+        "value": "13.11693305154718563232897107",
+        "unit": "%"
+      },
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "net profit margin",
+        "value": "13.20213180486436008797035275",
+        "unit": "%"
+      }
+    ],
+    "id": 54,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare PAT from FY2023 to FY2025.",
+    "keys": [
+      "nerolac-2023",
+      "nerolac-2024",
+      "nerolac-2025"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2023",
+        "page": 321,
+        "metric": "PAT",
+        "value": "468.47",
+        "unit": "INR crore"
+      },
+      {
+        "key": "nerolac-2024",
+        "page": 321,
+        "metric": "PAT",
+        "value": "1175.86",
+        "unit": "INR crore"
+      },
+      {
+        "key": "nerolac-2025",
+        "page": 339,
+        "metric": "PAT",
+        "value": "1109.33",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 56,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare net profit margin from FY2024 to FY2026.",
+    "keys": [
+      "nerolac-2024",
+      "nerolac-2025",
+      "nerolac-2026"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2024",
+        "page": 321,
+        "metric": "net profit margin",
+        "value": "15.07234561824483685063270371",
+        "unit": "%"
+      },
+      {
+        "key": "nerolac-2025",
+        "page": 339,
+        "metric": "net profit margin",
+        "value": "14.18041996837518231566783459",
+        "unit": "%"
+      },
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "net profit margin",
+        "value": "7.151595087376783893510980624",
+        "unit": "%"
+      }
+    ],
+    "id": 57,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare revenue from FY2022 to FY2024.",
+    "keys": [
+      "shalimar-2022",
+      "shalimar-2023",
+      "shalimar-2024"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2022",
+        "page": 142,
+        "metric": "revenue",
+        "value": "358.096",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2023",
+        "page": 179,
+        "metric": "revenue",
+        "value": "485.55",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2024",
+        "page": 193,
+        "metric": "revenue",
+        "value": "534.91",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 58,
+    "split": "development"
+  },
+  {
+    "category": "multi-year",
+    "question": "Compare PAT from FY2023 to FY2025.",
+    "keys": [
+      "shalimar-2023",
+      "shalimar-2024",
+      "shalimar-2025"
+    ],
+    "expected": [
+      {
+        "key": "shalimar-2023",
+        "page": 179,
+        "metric": "PAT",
+        "value": "-36.1456",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2024",
+        "page": 193,
+        "metric": "PAT",
+        "value": "-73.85",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2025",
+        "page": 188,
+        "metric": "PAT",
+        "value": "-80.16",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 59,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare revenue in FY2026.",
+    "keys": [
+      "akzo-2026",
+      "berger-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "revenue",
+        "value": "3599.2",
+        "unit": "INR crore"
+      },
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "revenue",
+        "value": "11880.25",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 61,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare PAT in FY2026.",
+    "keys": [
+      "akzo-2026",
+      "nerolac-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "PAT",
+        "value": "1973.8",
+        "unit": "INR crore"
+      },
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "PAT",
+        "value": "575.84",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 62,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare net profit margin in FY2026.",
+    "keys": [
+      "akzo-2026",
+      "sirca-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "net profit margin",
+        "value": "54.83996443654145365636808180",
+        "unit": "%"
+      },
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "net profit margin",
+        "value": "13.20213180486436008797035275",
+        "unit": "%"
+      }
+    ],
+    "id": 63,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare revenue in FY2026.",
+    "keys": [
+      "akzo-2026",
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "akzo-2026",
+        "page": 93,
+        "metric": "revenue",
+        "value": "3599.2",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "revenue",
+        "value": "575.63",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 64,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare net profit margin in FY2026.",
+    "keys": [
+      "berger-2026",
+      "nerolac-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "net profit margin",
+        "value": "9.494918036236611182424612277",
+        "unit": "%"
+      },
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "net profit margin",
+        "value": "7.151595087376783893510980624",
+        "unit": "%"
+      }
+    ],
+    "id": 66,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare revenue in FY2026.",
+    "keys": [
+      "berger-2026",
+      "sirca-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "revenue",
+        "value": "11880.25",
+        "unit": "INR crore"
+      },
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "revenue",
+        "value": "492.4841",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 67,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare PAT in FY2026.",
+    "keys": [
+      "berger-2026",
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "PAT",
+        "value": "1128.02",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "PAT",
+        "value": "-64.95",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 68,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare net profit margin in FY2026.",
+    "keys": [
+      "berger-2026",
+      "indigo-2026"
+    ],
+    "expected": [
+      {
+        "key": "berger-2026",
+        "page": 202,
+        "metric": "net profit margin",
+        "value": "9.494918036236611182424612277",
+        "unit": "%"
+      },
+      {
+        "key": "indigo-2026",
+        "page": 189,
+        "metric": "net profit margin",
+        "value": "10.50576050051501163544806012",
+        "unit": "%"
+      }
+    ],
+    "id": 69,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare PAT in FY2026.",
+    "keys": [
+      "nerolac-2026",
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "PAT",
+        "value": "575.84",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "PAT",
+        "value": "-64.95",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 71,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare net profit margin in FY2026.",
+    "keys": [
+      "nerolac-2026",
+      "indigo-2026"
+    ],
+    "expected": [
+      {
+        "key": "nerolac-2026",
+        "page": 339,
+        "metric": "net profit margin",
+        "value": "7.151595087376783893510980624",
+        "unit": "%"
+      },
+      {
+        "key": "indigo-2026",
+        "page": 189,
+        "metric": "net profit margin",
+        "value": "10.50576050051501163544806012",
+        "unit": "%"
+      }
+    ],
+    "id": 72,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare revenue in FY2026.",
+    "keys": [
+      "sirca-2026",
+      "shalimar-2026"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "revenue",
+        "value": "492.4841",
+        "unit": "INR crore"
+      },
+      {
+        "key": "shalimar-2026",
+        "page": 190,
+        "metric": "revenue",
+        "value": "575.63",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 73,
+    "split": "development"
+  },
+  {
+    "category": "cross-company",
+    "question": "Compare PAT in FY2026.",
+    "keys": [
+      "sirca-2026",
+      "indigo-2026"
+    ],
+    "expected": [
+      {
+        "key": "sirca-2026",
+        "page": 131,
+        "metric": "PAT",
+        "value": "65.0184",
+        "unit": "INR crore"
+      },
+      {
+        "key": "indigo-2026",
+        "page": 189,
+        "metric": "PAT",
+        "value": "147.6077",
+        "unit": "INR crore"
+      }
+    ],
+    "id": 74,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about powder coatings?",
+    "keys": [
+      "akzo-2026"
+    ],
+    "phrase": "powder coatings",
+    "pages": [
+      13,
+      14,
+      21,
+      24,
+      30,
+      51,
+      59,
+      62,
+      67,
+      74,
+      79,
+      80,
+      81,
+      84,
+      94,
+      97,
+      102,
+      108,
+      114,
+      115
+    ],
+    "id": 76,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about raw material prices?",
+    "keys": [
+      "akzo-2026"
+    ],
+    "phrase": "raw material prices",
+    "pages": [
+      14
+    ],
+    "id": 77,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about decorative paints?",
+    "keys": [
+      "akzo-2026"
+    ],
+    "phrase": "decorative paints",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      12,
+      13,
+      14,
+      17,
+      20,
+      30,
+      35,
+      46,
+      51,
+      64,
+      99
+    ],
+    "id": 78,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about wood coatings?",
+    "keys": [
+      "asian-2026"
+    ],
+    "phrase": "wood coatings",
+    "pages": [
+      77,
+      128
+    ],
+    "id": 79,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about input costs?",
+    "keys": [
+      "berger-2026"
+    ],
+    "phrase": "input costs",
+    "pages": [
+      22
+    ],
+    "id": 81,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about automotive coatings?",
+    "keys": [
+      "berger-2026"
+    ],
+    "phrase": "automotive coatings",
+    "pages": [
+      18,
+      23,
+      50,
+      67,
+      71,
+      76,
+      77,
+      95,
+      97,
+      123,
+      166,
+      168,
+      186,
+      187,
+      188,
+      189,
+      195,
+      207,
+      222,
+      225,
+      238,
+      244,
+      245,
+      246,
+      248
+    ],
+    "id": 82,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about wood coatings?",
+    "keys": [
+      "berger-2026"
+    ],
+    "phrase": "wood coatings",
+    "pages": [
+      4,
+      10,
+      13,
+      14,
+      21,
+      23,
+      38,
+      50,
+      73,
+      76,
+      95,
+      97,
+      123,
+      165,
+      166,
+      168,
+      186,
+      187,
+      189,
+      194,
+      200,
+      221,
+      237,
+      238,
+      247,
+      248
+    ],
+    "id": 83,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about decorative paints?",
+    "keys": [
+      "indigo-2026"
+    ],
+    "phrase": "decorative paints",
+    "pages": [
+      4,
+      5,
+      7,
+      9,
+      11,
+      31,
+      33,
+      34,
+      53,
+      83,
+      129,
+      194
+    ],
+    "id": 84,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about powder coatings?",
+    "keys": [
+      "nerolac-2026"
+    ],
+    "phrase": "powder coatings",
+    "pages": [
+      23,
+      93,
+      100,
+      103,
+      149,
+      159,
+      161,
+      164,
+      237
+    ],
+    "id": 86,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about automotive coatings?",
+    "keys": [
+      "nerolac-2026"
+    ],
+    "phrase": "automotive coatings",
+    "pages": [
+      100,
+      103,
+      115,
+      148,
+      160,
+      162
+    ],
+    "id": 87,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about raw material prices?",
+    "keys": [
+      "shalimar-2026"
+    ],
+    "phrase": "raw material prices",
+    "pages": [
+      37
+    ],
+    "id": 88,
+    "split": "development"
+  },
+  {
+    "category": "narrative",
+    "question": "What does the report disclose about input costs?",
+    "keys": [
+      "shalimar-2026"
+    ],
+    "phrase": "input costs",
+    "pages": [
+      26,
+      37
+    ],
+    "id": 89,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "Forecast revenue next year",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 91,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "What was the stock price tomorrow?",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 92,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "Revenue FY2031",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 93,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "Q2 revenue",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 94,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "What is profit?",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 96,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "Revenue per ticket",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 97,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "Which stock should I buy?",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 98,
+    "split": "development"
+  },
+  {
+    "category": "unsupported",
+    "question": "Indigo consolidated revenue in FY22",
+    "keys": [
+      "asian-2026"
+    ],
+    "expected": [],
+    "id": 99,
+    "split": "development"
+  }
+]
