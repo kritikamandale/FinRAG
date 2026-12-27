@@ -1,5 +1,6 @@
 """Authenticated REST and SSE interface for FinRAG."""
 
+from functools import lru_cache
 import json
 import os
 
@@ -13,7 +14,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import access, conversation
 from .index import ROOT
 from .provider import ProviderError
-from .research import BASE, URLS, read, source
+from .research import BASE, URLS, catalog as load_catalog, read, source
 from .research import ask as research
 
 load_dotenv(ROOT / ".env")
@@ -58,11 +59,17 @@ def logout(request: Request, response: Response):
     return {"authenticated": False}
 
 
+@lru_cache(maxsize=35)
+def _chunk_meta(key, stamp):
+    data = read(BASE / "chunks" / (key + ".json"))
+    return data["sha256"], len(data["rows"])
+
+
 @app.get("/api/reports")
 def reports():
     available = []
     unavailable = 0
-    catalog = read(BASE / "catalog.json") if (BASE / "catalog.json").exists() else {}
+    cat = load_catalog() if (BASE / "catalog.json").exists() else {}
     for key in sorted(
         URLS,
         key=lambda k: (
@@ -71,16 +78,17 @@ def reports():
         ),
     ):
         try:
-            meta = catalog[key]
-            chunks = read(BASE / "chunks" / (key + ".json"))
+            meta = cat[key]
+            chunk_path = BASE / "chunks" / (key + ".json")
+            chunk_sha, chunk_count = _chunk_meta(key, chunk_path.stat().st_mtime_ns)
             if (
                 not lookup(key).exists()
-                or chunks["sha256"] != meta["sha256"]
+                or chunk_sha != meta["sha256"]
                 or not (BASE / "indexes" / (key + ".faiss")).is_file()
             ):
                 raise ValueError(key)
             available.append(
-                dict(**meta, source=meta["url"], chunks=len(chunks["rows"]))
+                dict(**meta, source=meta["url"], chunks=chunk_count)
             )
         except (ValueError, OSError, KeyError):
             unavailable += 1
@@ -168,7 +176,8 @@ def ask(body: Question, x_finrag: str = Header()):
         except ValueError:
             record("invalid")
             yield event("failure", "Check the question and model configuration.")
-        except Exception:
+        except Exception as exc:
+            access.log.warning("finrag internal_failure type=%s", type(exc).__name__)
             record("internal_failure")
             yield event(
                 "failure",

@@ -33,14 +33,19 @@ def calculate(rows, key, basis, metric):
     inputs = []
 
     def get(m, n=0):
-        r = next(
+        matches = [
             r
             for r in rows
             if r["report"] == key
             and r["period"] == year - n
             and r["basis"] == basis
             and r["metric"] == m
-        )
+        ]
+        if not matches:
+            raise StopIteration(m)
+        if len({(r["value"], r["unit"], r["currency"]) for r in matches}) > 1:
+            raise ValueError(f"Conflicting duplicate records for {key} {basis} {m}")
+        r = matches[0]
         if r["year"] != year or r["currency"] != "INR" or r["unit"] not in SCALE:
             raise ValueError("Invalid context")
         v = Decimal(r["value"]) * SCALE[r["unit"]]
@@ -71,8 +76,21 @@ def calculate(rows, key, basis, metric):
     def payable():
         return get("total purchases") / ((pay(0) + pay(1)) / 2)
 
+    def rev_growth():
+        current = get("revenue")
+        prior = get("revenue", 1)
+        if prior <= 0:
+            raise ArithmeticError("Non-positive comparative revenue")
+        return 100 * (current / prior - 1)
+
+    def debt_equity():
+        eq = get("equity")
+        if eq <= 0:
+            raise ArithmeticError("Non-positive equity")
+        return (get("current borrowings") + get("non-current borrowings")) / eq
+
     functions = {
-        "revenue growth": lambda: 100 * (get("revenue") / get("revenue", 1) - 1),
+        "revenue growth": rev_growth,
         "net profit margin": lambda: 100 * get("PAT") / get("revenue"),
         "EBIT": ebit,
         "EBITDA": ebitda,
@@ -83,9 +101,7 @@ def calculate(rows, key, basis, metric):
         "quick ratio": lambda: (
             (get("current assets") - get("inventory")) / get("current liabilities")
         ),
-        "debt to equity": lambda: (
-            (get("current borrowings") + get("non-current borrowings")) / get("equity")
-        ),
+        "debt to equity": debt_equity,
         "ROE": lambda: 100 * get("PAT") / avg("equity"),
         "ROCE": lambda: (
             100 * ebit() / (avg("total assets") - avg("current liabilities"))

@@ -20,7 +20,7 @@ PL = {
     "raw materials": r"cost of (raw )?materials?( and components)? consumed",
     "employee expenses": r"employee benefits? expense",
     "finance costs": r"finance costs?",
-    "depreciation": r"^(?:\(\w\) |\d\. )?depreciation and amorti[sz]ation",
+    "depreciation": r"^(?:\(\w\) |\d\. )?depreciation(?:,|\s+and)\s+amorti[sz]ation",
     "PBT": r"(?:profi?t|loss|profit/\(loss\)) before tax",
     "PAT": r"(?:profi?t|loss|profit/\(loss\)) (?:after tax|for the year)",
     "other income": r"other income",
@@ -57,11 +57,15 @@ def clean(line):
 
 
 def amount(s):
-    if s in ("-", "–", "—"):
+    if s is None:
         return None
-    return Decimal(s.strip("()").replace(",", "").replace("−", "-")) * (
-        -1 if s.startswith("(") else 1
+    cleaned = s.strip()
+    if cleaned.lower() in ("", "-", "–", "—", "nil", "n/a", "na", "not applicable"):
+        return None
+    val = Decimal(cleaned.strip("()").replace(",", "").replace("−", "-")) * (
+        -1 if cleaned.startswith("(") else 1
     )
+    return Decimal(0) if val == 0 else val
 
 
 def records(key, pages, meta):
@@ -69,7 +73,10 @@ def records(key, pages, meta):
     for anchor in sorted({solo, group}):
         basis = "standalone" if anchor == solo else "consolidated"
         head = pages[anchor]["text"][:900].lower()
-        unit = re.search("crore|lakh|million|thousand", head)[0]
+        unit_match = re.search("crore|lakh|million|thousand", head)
+        if not unit_match:
+            raise ValueError(f"Missing unit in statement header for {key} ({basis})")
+        unit = unit_match[0]
         assert (
             str(meta["year"]) in head
             or meta["title"][-7:] in head
@@ -145,7 +152,7 @@ def records(key, pages, meta):
                         if re.fullmatch(r"(?:\(\w\) |\d\. )?" + name, s):
                             part = name
                     if re.fullmatch(
-                        r"(?:\(?\w+\) )?(?:(?:long|short) term )?borrowings .*", s
+                        r"(?:report\s+)?(?:\(?\w+\) )?(?:(?:long|short) term )?borrowings .*", s
                     ) and part.endswith("liabilities"):
                         take(part.split()[0] + " borrowings", i, line, section)
                     if (
@@ -171,6 +178,15 @@ def records(key, pages, meta):
                         if PAIR.search(clean(lines[last])):
                             take("capex", i, "\n".join(lines[idx : last + 1]), section)
                             break
+                if (
+                    patterns is BS
+                    and re.search(BS["other dues"], s)
+                    and not PAIR.search(s)
+                    and idx + 1 < len(lines)
+                ):
+                    nxt = clean(lines[idx + 1])
+                    if PAIR.search(nxt) and not re.search(r"(?i)^(?:total|other|current|lease|borrowings)", nxt):
+                        take("other dues", i, line + "\n" + lines[idx + 1], section)
                 for metric, rx in patterns.items():
                     if metric == "receivables" and part == "non-current assets":
                         continue

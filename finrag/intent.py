@@ -20,12 +20,33 @@ class Intent(BaseModel):
 
 
 WORDS = "compare revenue growth profitability inventory receivables payables margin current ratio expenses consolidated standalone working capital turnover earnings".split()
+SAFE_FORMS = set(WORDS) | {
+    w + suffix
+    for w in WORDS
+    for suffix in ("s", "d", "ed")
+} | {w[:-1] for w in WORDS if w.endswith("s") and len(w) > 4} | {
+    "comparing",
+    "compared",
+    "expense",
+    "margins",
+    "ratios",
+    "revenues",
+    "earnings",
+    "earning",
+    "working",
+    "turnovers",
+    "leveraged",
+    "leverage",
+    "profitable",
+    "liquid",
+    "liquidity",
+}
 
 
 # Restrict spelling repair to one insertion/deletion/substitution or adjacent swap.
 @lru_cache(maxsize=512)
 def repair(word):
-    if word in WORDS or len(word) < 5 or len(word) > 15:
+    if word in SAFE_FORMS or len(word) < 5 or len(word) > 15:
         return word
     options = get_close_matches(word, WORDS, n=2, cutoff=0.8)
     if len(options) != 1:
@@ -47,7 +68,9 @@ def repair(word):
 
 
 def normalize(text):
-    q = " ".join(text.lower().replace("–", "-").replace("’", "'").split())
+    q = " ".join(
+        text.lower().replace("–", "-").replace("—", "-").replace("’", "'").replace("‘", "'").split()
+    )
     changes = []
 
     def correct(m):
@@ -59,14 +82,31 @@ def normalize(text):
 
     q = re.sub(r"\b[a-z]+\b", correct, q)
     for rx, replacement in [
-        (r"^(?:can|could|would) you (?:please )?", ""),
+        (r"^(?:can|could|would) you (?:please )?(?:(?:share|provide|give me|show me|tell me) (?:the |what (?:was|is|were) (?:the )?)?)?", ""),
+        (r"^(?:please )?(?:tell me|share|provide|show me) (?:the |what (?:was|is|were) (?:the )?)?", ""),
         (r"\b(?:top line|topline)\b", "revenue"),
         (r"\b(?:bottom line|bottomline|earnings after tax)\b", "profit after tax"),
         (r"\bnet profit margins\b", "net profit margin"),
         (r"\byear[- ]on[- ]year\b", "yoy"),
+        (r"\bd\s*/\s*e(?: ratio)?\b", "debt to equity"),
+        (r"\bdebt\s*[/\-]\s*(?:to\s*[/\-]\s*)?equity(?: ratio)?\b", "debt to equity"),
+        (r"\bdebt to equity ratio\b", "debt to equity"),
+        (r"\bacid[- ]test(?: ratio)?\b", "quick ratio"),
         (
-            r"\b(?:how profitable (?:was|were)|profitability of)\b",
+            r"\b(?:how leveraged (?:is|are|was|were))\b",
+            "debt to equity of",
+        ),
+        (
+            r"\b(?:how profitable (?:is|are|was|were)|(?:what (?:is|was) (?:the )?)?profitability of)\b",
             "net profit margin of",
+        ),
+        (
+            r"\bwhat percentage of (?:its|their|the )?(?:revenue|sales) (?:becomes?|turns into|is) (?:net profit|pat|profit after tax)\b",
+            "net profit margin",
+        ),
+        (
+            r"\bwhat percentage of ([a-z][a-z\s]{1,30}?)'? (?:revenue|sales) (?:becomes?|turns into|is) (?:net profit|pat|profit after tax)\b",
+            r"net profit margin of \1",
         ),
         (
             r"\b(?:which company (?:is )?(?:manages?|managing) (?:its )?inventory (?:the )?most efficiently)\b",
@@ -76,23 +116,35 @@ def normalize(text):
         (r"\b(\w+)'s\b", r"\1"),
     ]:
         q = re.sub(rx, replacement, q)
-    return q, tuple(changes)
+    return q.strip(), tuple(changes)
 
 
 def clarify(s):
     if s["blocked"]:
         return ""
+    if s.get("invalid_reason"):
+        return s["invalid_reason"]
     if s["invalid"]:
-        if "standalone" in s["q"] and "consolidated" in s["q"]:
+        if s.get("basis_conflict"):
             return "Choose one reporting basis, consolidated or standalone."
         return "Choose a fiscal year available in the report library."
-    if (
-        s["kind"] == "none"
-        and re.search(
+    if s["kind"] == "none" and not s["metrics"]:
+        if re.search(r"\b(?:operating profit margin|operating margin)\b", s["q"]):
+            return "Operating profit margin is not supported directly. Try EBIT margin, EBITDA margin, gross margin or net profit margin."
+        if re.search(r"\bliquidity\b", s["q"]):
+            return "Which liquidity metric should I check? Try current ratio, quick ratio or working capital."
+        if re.search(
             r"\b(?:compare|better|performance|margins?|profit|financials|ratios?)\b",
             s["q"],
-        )
-        and not s["metrics"]
+        ):
+            return "Which metric should I compare? Try revenue growth, net profit margin or current ratio."
+    if (
+        s["kind"] == "none"
+        and s["metrics"]
+        and re.search(r"\b(?:better|best|performed better|outperform\w*)\b", s["q"])
     ):
-        return "Which metric should I compare? Try revenue growth, net profit margin or current ratio."
+        return (
+            "Higher or lower values depend on business context for this metric. "
+            "Ask for the highest or lowest value instead."
+        )
     return ""
