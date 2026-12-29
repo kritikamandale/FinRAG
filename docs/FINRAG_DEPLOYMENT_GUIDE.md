@@ -118,7 +118,7 @@ Do not add a payment method if you never want to be charged.
 
 ## 4D. Frontend on Vercel
 
-The page can also run on Vercel's Hobby plan, with Railway as the backend. It has run at `https://finrag-nu.vercel.app` since 30 December 2026. Vercel forwards every `/api` request to the address in `FINRAG_API_URL`, so sign-in and PDFs work on the Vercel address and the backend needs no change. Hobby is for personal, non-commercial use.
+The page can also run on Vercel's Hobby plan, with Railway as the backend. It has run at `https://finrag-paints.vercel.app` since 30 December 2026. Vercel forwards every `/api` request to the address in `FINRAG_API_URL`, so sign-in and PDFs work on the Vercel address and the backend needs no change. Hobby is for personal, non-commercial use.
 
 Run these inside `frontend`.
 
