@@ -13,6 +13,14 @@ const served = {
   experimental: { proxyTimeout: 250000 },
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiOrigin}/api/:path*` }]
+  },
+  // The API sets its own headers. These keep other sites from framing the page itself.
+  async headers() {
+    return [{ source: "/((?!api/).*)", headers: [
+      { key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'none'" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "same-origin" }
+    ] }]
   }
 }
 

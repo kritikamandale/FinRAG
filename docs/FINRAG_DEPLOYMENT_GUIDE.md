@@ -116,6 +116,28 @@ To update the app, rebuild the folder and repeat step 4.
 
 Do not add a payment method if you never want to be charged.
 
+## 4D. Frontend on Vercel
+
+The page can also run on Vercel's Hobby plan, with Railway as the backend. It has run at `https://finrag-nu.vercel.app` since 30 December 2026. Vercel forwards every `/api` request to the address in `FINRAG_API_URL`, so sign-in and PDFs work on the Vercel address and the backend needs no change. Hobby is for personal, non-commercial use.
+
+Run these inside `frontend`.
+
+```powershell
+npx vercel link --project finrag
+```
+
+```powershell
+npx vercel env add FINRAG_API_URL production
+```
+
+Enter the backend address without a path, for example `https://finrag-production-157aa120.up.railway.app`. Then publish.
+
+```powershell
+npx vercel deploy --prod
+```
+
+Repeat the last command to update the page. The address is fixed when the page is built, so publish again after changing it.
+
 ## 5. Check the deployment
 
 1. `/health` returns `{"status":"ok"}`.
