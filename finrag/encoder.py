@@ -9,6 +9,7 @@ from tokenizers import Tokenizer
 
 from .paints import ROOT
 
+ort.disable_telemetry_events()  # The library would otherwise report its own usage.
 MODEL = ROOT / "models"
 PREFIX = "Represent this sentence for searching relevant passages: "
 

@@ -1,13 +1,13 @@
 # Deploy FinRAG on Render, Railway or Hugging Face Spaces
 
-One container serves the page and the API. It needs no database, disk volume or second service. Nothing in this guide has been run against a real account yet. The container was tested on Linux with a 512 MB memory limit.
+One container serves the page and the API. It needs no database, disk volume or second service. It runs on Railway. The Hugging Face and Render steps have not been run against a real account yet. The container was tested on Linux with a 512 MB memory limit.
 
 | | Hugging Face Spaces | Railway |
 |---|---|---|
 | Cost | PRO subscription, because Docker Spaces on the free CPU hardware require it | $0 on the Free plan, with no card. It includes $5 of usage a month and stops, without charging, if that runs out |
 | Memory included | 16 GB | 0.5 GB on Free, which fits the default settings. Do not use `--reranker` there |
 | Sleeps when idle | Yes, after about two days | On Free, after 5 to 10 minutes without outbound traffic. The next visit wakes it, and users sign in again |
-| Upload | One command from this computer | Through a private GitHub repository |
+| Upload | One command from this computer | One command from this computer |
 
 Prices and limits change. Check [Hugging Face pricing](https://huggingface.co/pricing) and [Railway's Free plan](https://docs.railway.com/pricing/free-plan) first.
 
@@ -81,42 +81,35 @@ Inside the huggingface.co page, sign-in and answers work too, but citations open
 
 ## 4B. Railway
 
-The command `railway up` is unreliable at this size: [users report](https://station.railway.com/questions/railway-up-fails-with-500-on-90mb-uploa-532e61e8) failures at around 90 MB. Use a private GitHub repository that holds only the generated folder. Every file is under GitHub's 100 MB limit.
+FinRAG runs this way on the Free plan since 29 December 2026. The upload takes under a minute and needs no GitHub repository. The Free plan allows one project, so add FinRAG to an existing empty project if creating one is refused.
 
-1. Create an empty private repository, for example `finrag-deploy`.
-2. Publish the folder to it. Run these inside `dist/finrag`.
+1. Sign in and choose the project. Run these inside `dist/finrag`.
 
 ```powershell
-git init -b main
+npx @railway/cli login
 ```
 
 ```powershell
-git add -A
+npx @railway/cli link
 ```
 
 ```powershell
-git commit -m "FinRAG deployment"
+npx @railway/cli add --service finrag
 ```
+
+2. In the Railway dashboard open the finrag service. Under Variables add `FINRAG_ACCOUNTS` and set `PORT` to `7860`.
+3. Under Settings set the healthcheck path to `/health`, keep one replica, and generate a domain for port 7860.
+4. Upload the folder.
 
 ```powershell
-git remote add origin https://github.com/YOUR_NAME/finrag-deploy.git
+npx @railway/cli up --service finrag --no-gitignore --path-as-root .
 ```
 
-```powershell
-git push -u origin main
-```
-
-3. In Railway choose New Project, then Deploy from GitHub repo. Railway finds the Dockerfile.
-4. Under Variables add `FINRAG_ACCOUNTS`.
-5. Under Settings set the healthcheck path to `/health`, keep one replica, and choose Generate Domain.
-
-A new Railway account starts on a 30-day trial. When it ends, choose the Free plan on the Plans page and redeploy.
-
-Do not enable Git LFS in that repository. A build can then receive small pointer files instead of the data.
+To update the app, rebuild the folder and repeat step 4.
 
 ## 4C. Render
 
-1. Publish the folder to a private GitHub repository, as in steps 1 and 2 for Railway.
+1. Create a private GitHub repository that holds only the contents of `dist/finrag`. Do not enable Git LFS there, or the build can receive small pointer files instead of the data.
 2. In the [Render dashboard](https://dashboard.render.com) choose New, then Web Service, and connect that repository.
 3. Choose the Docker runtime and the Free compute plan.
 4. Add the environment variable `FINRAG_ACCOUNTS`, set the health check path to `/health` and deploy.
@@ -132,7 +125,7 @@ Do not add a payment method if you never want to be charged.
 
 ## Update or roll back
 
-Rebuild the folder and upload it again. Rebuilding replaces `dist/finrag`, including a `.git` folder inside it, so for Railway copy the new files into a clone of `finrag-deploy`. To roll back, redeploy the previous commit on either host.
+Rebuild the folder and upload it again. To roll back, redeploy the previous version from the host's dashboard.
 
 ## Limits to know
 
