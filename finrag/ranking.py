@@ -1,4 +1,4 @@
-"""Per-filing BM25 and rank fusion over metadata-filtered FAISS results."""
+"""Per-filing BM25 and rank fusion over metadata-filtered dense results."""
 
 import os
 import re

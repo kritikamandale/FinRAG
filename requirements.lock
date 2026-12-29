@@ -8,7 +8,6 @@ click==8.5.1
 colorama==0.4.6
 cryptography==51.0.1
 distro==1.9.0
-faiss-cpu==1.16.1
 fastapi==0.168.4
 filelock==4.7.0
 filetype==1.2.0
@@ -56,7 +55,6 @@ pymupdf_layout==2.3
 pypdfium2==5.16.0
 pytest==9.2.0
 python-dotenv==1.2.4
-python-multipart==0.0.37
 PyYAML==6.0.5
 requests==2.34.2
 requests-toolbelt==1.0.0

@@ -1,4 +1,4 @@
-"""Local BGE embeddings and FAISS search with a single atomic snapshot."""
+"""Single-file report snapshots. Offline and test use only, not part of the deployed app."""
 
 import hashlib
 import json
@@ -7,21 +7,16 @@ import re
 import tempfile
 from pathlib import Path
 
-import faiss
 import numpy as np
-import onnxruntime as ort
 from langchain_core.documents import Document
-from langchain_core.embeddings import Embeddings
-from tokenizers import Tokenizer
 
 from .answers import YEAR, words
+from .encoder import Encoder, FlatIndex  # noqa: F401 - Encoder is re-exported
 from .extract import extract
 from .narrative import PassageIndex
 from .statements import enrich
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "models"
-PREFIX = "Represent this sentence for searching relevant passages: "
 
 
 def document(row, source, context=None, pages=None):
@@ -33,46 +28,6 @@ def document(row, source, context=None, pages=None):
     return Document(
         id=f"{metadata.get('document_id') or source}:{row['id']}", page_content=row["text"], metadata=metadata
     )
-
-
-class Encoder(Embeddings):
-    def embed_documents(self, texts):
-        return self.encode(texts).tolist() if texts else []
-
-    def embed_query(self, text):
-        return self.encode([PREFIX + text])[0].tolist()
-
-    def __init__(self):
-        model = MODEL / "model_quantized.onnx"
-        if not model.exists():
-            raise ValueError("Run python scripts/download_model.py first.")
-        self.tokenizer = Tokenizer.from_file(str(MODEL / "tokenizer.json"))
-        self.tokenizer = self.tokenizer.compile()
-
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = 4
-        self.session = ort.InferenceSession(str(model), opts, providers=["CPUExecutionProvider"])
-
-    def encode(self, texts):
-        vectors = []
-        for i in range(0, len(texts), 16):
-            rows = [e.ids for e in self.tokenizer.encode_batch(texts[i : i + 16])]
-            size = max(map(len, rows))
-            if size > 512:
-                raise ValueError("Input exceeds 512 tokens. Shorten your question or chunk.")
-            ids = np.zeros((len(rows), size), dtype=np.int64)
-            for j, row in enumerate(rows):
-                ids[j, : len(row)] = row
-            inputs = dict(
-                input_ids=ids, attention_mask=(ids != 0).astype(np.int64), token_type_ids=np.zeros_like(ids)
-            )
-            try:
-                vectors.append(self.session.run(None, inputs)[0][:, 0, :])
-            except Exception as exc:
-                raise ValueError("BGE inference failed. Check the local ONNX model.") from exc
-        out = np.ascontiguousarray(np.vstack(vectors), dtype="float32")
-        faiss.normalize_L2(out)
-        return out
 
 
 def build(pdf, target, encoder, baseline=False, *, prepared=None, context=None, batches=None):
@@ -138,8 +93,7 @@ class Report:
         pages = self.data["pages"] if self.data else {}
         for row in self.meta["rows"]:
             row.update(enrich(row, doc, pages))
-        self.index = faiss.IndexFlatIP(384)
-        self.index.add(vec)
+        self.index = FlatIndex(np.ascontiguousarray(vec, dtype="float32"))
         self.passages=PassageIndex(self)
 
     def search(self, question, k=5):

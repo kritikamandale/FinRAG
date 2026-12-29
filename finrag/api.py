@@ -1,36 +1,65 @@
 """Authenticated REST and SSE interface for FinRAG."""
 
-from functools import lru_cache
+import base64
+import hashlib
 import json
 import os
+import re
+from functools import lru_cache
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import access, conversation
-from .index import ROOT
+from . import access, conversation, filings
+from .paints import ROOT, stamp
 from .provider import ProviderError
 from .research import BASE, URLS, catalog as load_catalog, read, source
 from .research import ask as research
 
 load_dotenv(ROOT / ".env")
-app = FastAPI(title="FinRAG", version="3.0")
-app.add_middleware(access.Guard)
-_extra_hosts = [
-    h.strip()
-    for h in os.getenv("FINRAG_ALLOWED_HOSTS", "").split(",")
-    if h.strip() and h.strip() != "*"
-]
+app = FastAPI(title="FinRAG", version="3.0", docs_url=None, redoc_url=None, openapi_url=None)
+UI = ROOT / "ui"  # Present only in a deployment bundle. Local use runs Next.js separately.
+
+
+def ui_headers():
+    """Allow only this page's own scripts. Next.js inlines its boot data, so hash those blocks."""
+    scripts = {
+        base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
+        for page in UI.rglob("*.html")
+        for body in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page.read_text(encoding="utf8"), re.S)
+    }
+    # Hugging Face shows a Space inside its own site. Nothing else may frame the page.
+    frames = "'self' https://huggingface.co" if os.getenv("SPACE_HOST") else "'none'"
+    policy = (
+        "default-src 'self'; script-src 'self' "
+        + " ".join(f"'sha256-{s}'" for s in sorted(scripts))
+        + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; "
+        f"base-uri 'none'; form-action 'self'; frame-ancestors {frames}"
+    )
+    return [(b"content-security-policy", policy.encode()), (b"referrer-policy", b"same-origin")]
+
+
+def hosts():
+    """Exact hostnames only. The supported hosts announce theirs in the environment."""
+    names = ["localhost", "127.0.0.1", "testserver"]
+    for variable in ("FINRAG_ALLOWED_HOSTS", "SPACE_HOST", "RAILWAY_PUBLIC_DOMAIN", "RENDER_EXTERNAL_HOSTNAME"):
+        names += [h.strip() for h in os.getenv(variable, "").split(",")]
+    if os.getenv("RAILWAY_PROJECT_ID"):
+        names.append("healthcheck.railway.app")
+    return [h for h in names if h and "*" not in h]
+
+
 app.add_middleware(
-    TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-    + (["api"] if os.getenv("FINRAG_CONTAINER") == "1" else [])
-    + _extra_hosts,
+    access.Guard,
+    ui_headers=ui_headers() if (UI / "index.html").is_file() else None,
+    official={f"/api/reports/{key}/pdf": url for key, url in URLS.items()},
 )
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts())
 
 
 @app.get("/health")
@@ -66,12 +95,12 @@ def session(body: Login, response: Response):
 def logout(request: Request, response: Response):
     with access.mutex:
         access.sessions.pop(access.digest(request.cookies.get(access.COOKIE, "")), None)
-    response.delete_cookie(access.COOKIE, path="/api")
+    access.set_session(response, "", 0)
     return {"authenticated": False}
 
 
 @lru_cache(maxsize=35)
-def _chunk_meta(key, stamp):
+def _chunk_meta(key, modified):
     data = read(BASE / "chunks" / (key + ".json"))
     return data["sha256"], len(data["rows"])
 
@@ -91,11 +120,11 @@ def reports():
         try:
             meta = cat[key]
             chunk_path = BASE / "chunks" / (key + ".json")
-            chunk_sha, chunk_count = _chunk_meta(key, chunk_path.stat().st_mtime_ns)
+            chunk_sha, chunk_count = _chunk_meta(key, stamp(chunk_path))
             if (
-                not lookup(key).exists()
+                not (lookup(key).exists() or filings.on_demand())
                 or chunk_sha != meta["sha256"]
-                or not (BASE / "indexes" / (key + ".faiss")).is_file()
+                or not (BASE / "embeddings" / (key + ".npy")).is_file()
             ):
                 raise ValueError(key)
             available.append(
@@ -115,9 +144,12 @@ def reports():
 def pdf(key: str):
     lookup(key)
     try:
-        path = source(key)
+        path = source(key) or filings.fetch(key)
     except (OSError, ValueError):
         raise HTTPException(503, "Source unavailable.")
+    if path is None:
+        # The issuer may refuse servers but accept readers. Browsers keep the #page part.
+        return RedirectResponse(URLS[key], 302)
     if not path.is_file():
         raise HTTPException(503, "PDF unavailable. Contact the operator.")
     return FileResponse(
@@ -206,3 +238,8 @@ def ask(body: Question, x_finrag: str = Header()):
 def benchmark():
     path = ROOT / "evaluation/results.json"
     return read(path) if path.exists() else []
+
+
+if (UI / "index.html").is_file():
+    # Mounted last, so API routes always win.
+    app.mount("/", StaticFiles(directory=UI, html=True))

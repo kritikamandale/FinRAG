@@ -11,7 +11,7 @@ Use [the local workspace](http://127.0.0.1:3000/) to compare annual figures, ins
 | PDF pages | 9,077 |
 | Structured rows including comparatives | 3,432 |
 | BGE passages | 24,112 |
-| FAISS indexes | 35 |
+| Embedding matrices | 35 |
 
 [Official report links and gaps](docs/PAINTS_COMPANY_DATASET.md) · [Implementation report](docs/IMPLEMENTATION_REPORT.md) · [Backup and removal](docs/OLD_DATA_REMOVAL_AND_REBUILD_REPORT.md)
 
@@ -32,7 +32,7 @@ Try “Compare profitability of Asian Paints and Berger over the last three year
 
 ## Architecture
 
-Next.js and React use an authenticated FastAPI SSE endpoint. LangChain loaders, retrievers and LCEL route numeric questions to a per-report JSON ledger and narrative questions to lexical search and BGE-small-en-v1.5 FAISS indexes. Python Decimal computes ratios. Gemini can select exact narrative quotations when configured. Only pinned official PDFs are accepted. Arbitrary uploads are disabled.
+Next.js and React use an authenticated FastAPI SSE endpoint. LangChain loaders, retrievers and LCEL route numeric questions to a per-report JSON ledger and narrative questions to lexical search and BGE-small-en-v1.5 embeddings. Python Decimal computes ratios. Gemini can select exact narrative quotations when configured. Only pinned official PDFs are accepted. Arbitrary uploads are disabled.
 
 [System design](docs/FINRAG_NEW_ARCHITECTURE.md) · [Ingestion](docs/ANNUAL_REPORT_INGESTION.md) · [Extraction](docs/FINANCIAL_DATA_EXTRACTION.md) · [Glossary](docs/PAINTS_DOMAIN_GLOSSARY.md) · [LangChain](docs/LANGCHAIN_IMPLEMENTATION.md) · [Retrieval](docs/RETRIEVAL_ARCHITECTURE.md) · [Formulas](docs/FINANCIAL_CALCULATION_ENGINE.md) · [Citations](docs/CITATION_AND_EXPLAINABILITY.md)
 
@@ -56,10 +56,18 @@ npm --prefix frontend run build
 
 The launcher prompts for the first private account if necessary. Save the issued login key privately. Create additional accounts with `python -m finrag.access username`. Use a single local API worker. Session cookies expire after eight hours or on restart. Keep .env, data/accounts and backup private. Gemini is optional. Set GEMINI_API_KEY and GEMINI_MODEL locally to enable it. Cloud mode sends the question and selected public passages to Google. The local CLI accepts `python -m finrag "Compare revenue growth" --reports asian-2026 berger-2026`.
 
+## Deployment
+
+```powershell
+python -m scripts.bundle
+```
+
+This writes `dist/finrag`, a self-contained folder of about 93 MB for Render, Railway or Hugging Face Spaces. It runs as one container that needs less than 512 MB of memory. Follow the [deployment guide](docs/FINRAG_DEPLOYMENT_GUIDE.md).
+
 ## Verification
 
 ```powershell
-python -c "import faiss,pytest; raise SystemExit(pytest.main(['-q','-s','tests']))"
+python -m pytest -q tests
 npm --prefix frontend run lint
 python -m scripts.browser_test
 python -m evaluation.run
@@ -70,7 +78,7 @@ python -m evaluation.narrative
 python -m evaluation.replay
 ```
 
-The test command preloads FAISS before pytest captures Windows file handles. Browser tests use Chrome, the production build and free ports 3108 and 8108. The latest local checks passed 73 backend and six browser tests.
+Browser tests use Chrome, free ports 3108 and 8108, and a test build made with `FINRAG_TEST_BUILD=1`. The checks on 29 December 2026 passed 129 backend and six browser tests.
 
 All 35 reports have a documented exchange disclosure date. Across 20 measures and 68 statement sets, 1,111 of 1,360 results are available. The [calculation guide](docs/FINANCIAL_CALCULATION_ENGINE.md) distinguishes calculated and issuer-reported values.
 

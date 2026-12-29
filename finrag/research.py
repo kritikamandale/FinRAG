@@ -5,7 +5,6 @@ import re
 from decimal import Decimal
 from functools import lru_cache
 
-import faiss
 import numpy as np
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
@@ -13,12 +12,12 @@ from langchain_core.retrievers import BaseRetriever
 from langchain_core.runnables import RunnableLambda
 from langsmith import tracing_context
 
-from . import provider, ranking, telemetry
+from . import filings, provider, ranking, telemetry
 from .glossary import TERMS
-from .index import Encoder
+from .encoder import Encoder, FlatIndex
 from .intent import Intent, clarify, normalize
 from .ledger import amount
-from .paints import BASE, NAMES, ROOT, URLS, digest, read
+from .paints import BASE, NAMES, ROOT, URLS, digest, read, stamp
 from .ratios import FORMULAS, SCALE, calculate
 
 logger = logging.getLogger("uvicorn.error")
@@ -287,6 +286,9 @@ def metrics(s):
             if m not in found:
                 found.append(m)
             q = pat.sub(" ", q)
+    movement = bool(
+        found and re.search(r"\b(?:growth|yoy|change[ds]?|changes|movements?)\b", q)
+    )
     residual = re.sub(
         r"\b(?:not|no|excluding|without|except|non)\s+(?:the\s+)?(?:standalone|consolidated)\b",
         " ",
@@ -300,7 +302,7 @@ def metrics(s):
     if any(m in RATIO_METRICS for m in found):
         vocabulary.add("ratio")
     unknown = set(re.findall("[a-z]+", residual)) - vocabulary
-    return dict(**s, metrics=found, unresolved=sorted(unknown))
+    return dict(**s, metrics=found, movement=movement, unresolved=sorted(unknown))
 
 
 def _resolve_basis(q):
@@ -528,6 +530,12 @@ def classify(s):
         and not re.search(r"\b(?:highest|lowest|largest|smallest|strongest)\b", q)
         and any(METRIC_DIRECTION.get(m) == "context_dependent" for m in s["metrics"])
     )
+    # "EBITDA growth in FY2025" needs two periods. One filing would return the plain
+    # amount, which does not answer the question.
+    issuers = [k.split("-")[0] for k in s["keys"]]
+    one_period = (
+        not narrative and s["movement"] and len(set(issuers)) == len(issuers)
+    )
     unsupported_metric = (
         not explanatory
         and not s["metrics"]
@@ -535,9 +543,11 @@ def classify(s):
     )
     return dict(
         **s,
+        one_period=one_period,
         kind="none"
         if s["blocked"]
         or s["invalid"]
+        or one_period
         or ambiguous_better
         or unsupported_metric
         or (re.search(r"\bq[1-4]\b", q) and not narrative)
@@ -576,12 +586,32 @@ def checked(path, stamp, expected):
 
 
 def verify_file(path, expected):
-    return checked(path, path.stat().st_mtime_ns, expected)
+    return checked(path, stamp(path), expected)
+
+
+@lru_cache(maxsize=1)
+def _web_copies(modified):
+    return read(BASE / "source" / "web_copies.json")
 
 
 def source(key):
+    """Return the report PDF after an integrity check.
+
+    Deployment bundles hold smaller copies of the pinned filings. Their manifest binds
+    each copy to the pinned original that it was made and text-checked from. Slim bundles
+    hold no PDFs and return None. Their text and figures are still hash-checked below.
+    """
     path = BASE / "source" / f"{key}.pdf"
-    verify_file(path, PIN[key])
+    if not path.exists() and filings.on_demand():
+        return None
+    expected = PIN[key]
+    manifest = BASE / "source" / "web_copies.json"
+    if manifest.is_file():
+        copy = _web_copies(stamp(manifest))[key]
+        if copy["original"] != PIN[key]:
+            raise ValueError(key)
+        expected = copy["sha256"]
+    verify_file(path, expected)
     return path
 
 
@@ -596,21 +626,22 @@ def vector(q):
 
 
 @lru_cache(maxsize=35)
-def store(key, stamp):
+def store(key, modified):
     data = read(BASE / "chunks" / f"{key}.json")
     if data["sha256"] != PIN[key]:
         raise ValueError(key)
-    path = BASE / "indexes" / f"{key}.faiss"
-    verify_file(path, data["index"])
-    idx = faiss.read_index(str(path))
+    path = BASE / "embeddings" / f"{key}.npy"
+    verify_file(path, data["matrix"])
+    # Memory-mapped, so vectors stay in the reclaimable page cache.
+    idx = FlatIndex(np.load(path, mmap_mode="r", allow_pickle=False))
     if idx.ntotal != len(data["rows"]) or idx.d != 384:
         raise ValueError(key)
     return data["rows"], idx
 
 
 @lru_cache(maxsize=12)
-def sparse(key, stamp):
-    return ranking.BM25(store(key, stamp)[0])
+def sparse(key, modified):
+    return ranking.BM25(store(key, modified)[0])
 
 
 def terms(q):
@@ -620,17 +651,16 @@ def terms(q):
 
 
 @lru_cache(maxsize=1)
-def _catalog_cached(stamp):
+def _catalog_cached(modified):
     return read(BASE / "catalog.json")
 
 
 def catalog():
-    path = BASE / "catalog.json"
-    return _catalog_cached(path.stat().st_mtime_ns)
+    return _catalog_cached(stamp(BASE / "catalog.json"))
 
 
 @lru_cache(maxsize=12)
-def _page_lookup(key, stamp):
+def _page_lookup(key, modified):
     data = read(BASE / "text" / f"{key}.json")
     if data["sha256"] != PIN[key]:
         raise ValueError(key)
@@ -661,8 +691,8 @@ class Evidence(BaseRetriever):
                 for r in facts(key, meta["ledger_hash"])
                 if r.get("basis") == self.basis
             ]
-        stamp = (BASE / "chunks" / f"{key}.json").stat().st_mtime_ns
-        rows, index = store(key, stamp)
+        modified = stamp(BASE / "chunks" / f"{key}.json")
+        rows, index = store(key, modified)
         tokens = terms(query)
         for name, item in TERMS.items():
             if any(
@@ -773,7 +803,7 @@ class Evidence(BaseRetriever):
         return [
             Document(page_content=rows[j]["text"], metadata=dict(rows[j], report=key))
             for j in ranking.rerank(
-                query, rows, tokens, ranked, lambda: sparse(key, stamp), self.depth
+                query, rows, tokens, ranked, lambda: sparse(key, modified), self.depth
             )
         ]
 
@@ -1012,8 +1042,7 @@ def generate(s):
 
 def verify(s):
     for key in {r["report"] for r in s["sources"]}:
-        path = BASE / "text" / f"{key}.json"
-        pages = _page_lookup(key, path.stat().st_mtime_ns)
+        pages = _page_lookup(key, stamp(BASE / "text" / f"{key}.json"))
         for r in s["sources"]:
             if r["report"] == key and (
                 not r["text"]

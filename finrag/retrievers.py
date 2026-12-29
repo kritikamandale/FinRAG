@@ -1,4 +1,4 @@
-"""LangChain adapters over the existing financial cell and FAISS indexes."""
+"""LangChain adapters over the existing financial cell and dense indexes."""
 
 from typing import Any
 

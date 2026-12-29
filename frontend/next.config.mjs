@@ -1,20 +1,22 @@
+// FINRAG_STATIC_EXPORT=1 writes plain files that the API serves itself (Hugging Face, Railway).
+// Otherwise Next.js runs as its own server and forwards /api to the backend.
+const staticExport = process.env.FINRAG_STATIC_EXPORT === "1"
+const testBuild = process.env.FINRAG_TEST_BUILD === "1"
 const configuredOrigin = process.env.FINRAG_API_URL?.trim().replace(/\/+$/, "")
 if (configuredOrigin && !/^https?:\/\/[^/\s]+$/.test(configuredOrigin)) {
   throw new Error("FINRAG_API_URL must be an http:// or https:// origin without a path.")
 }
-const apiOrigin =
-  configuredOrigin ||
-  (process.env.FINRAG_TEST_BUILD === "1"
-    ? "http://127.0.0.1:8108"
-    : process.env.FINRAG_CONTAINER === "1"
-      ? "http://api:8000"
-      : "http://127.0.0.1:8000")
+const apiOrigin = configuredOrigin || (testBuild ? "http://127.0.0.1:8108" : "http://127.0.0.1:8000")
 
-export default {
-  devIndicators: false,
-  distDir: process.env.FINRAG_TEST_BUILD === "1" ? ".next-test" : ".next",
+const served = {
+  distDir: testBuild ? ".next-test" : ".next",
   experimental: { proxyTimeout: 250000 },
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiOrigin}/api/:path*` }]
   }
+}
+
+export default {
+  devIndicators: false,
+  ...(staticExport ? { output: "export", distDir: ".next-static" } : served)
 }

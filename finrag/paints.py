@@ -1,10 +1,10 @@
 """Approved issuer registry and PDF layout reader."""
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
 
-import pymupdf
 from langchain_core.document_loaders import BaseLoader
 from langchain_core.documents import Document
 
@@ -29,12 +29,27 @@ def save(path, obj):
     tmp.replace(path)
 
 
+def locate(path):
+    """Deployment bundles store text artifacts as name.json.gz beside the logical name."""
+    packed = path.with_name(path.name + ".gz")
+    return packed if not path.exists() and packed.exists() else path
+
+
+def stamp(path):
+    return locate(path).stat().st_mtime_ns
+
+
 def read(path):
-    return json.loads(path.read_bytes())
+    actual = locate(path)
+    data = actual.read_bytes()
+    return json.loads(data if actual == path else gzip.decompress(data))
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """SHA-256 of the logical content, read in blocks so large PDFs never fill memory."""
+    actual = locate(path)
+    with actual.open("rb") if actual == path else gzip.open(actual) as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def lines(words):
@@ -60,6 +75,8 @@ class AnnualReport(BaseLoader):
             raise ValueError(key)
 
     def lazy_load(self):
+        import pymupdf  # Build-time only. The deployed app never parses PDFs.
+
         with pymupdf.open(self.path) as pdf:
             if not pdf.is_pdf or pdf.needs_pass or len(pdf) < 50:
                 raise ValueError(self.key)

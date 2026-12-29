@@ -147,7 +147,7 @@ export default function Home(){
     setUnavailable(d.unavailable||0)
     const initial=d.reports[0]
     setDocs(d.reports);select(initial?.id||"");setModel(d.model||"");setCloud(false)
- }).catch(()=>fail("Could not load your reports. Check the local server and try again.")).finally(()=>setLoading(false))},[])
+ }).catch(()=>fail("Could not load your reports. Check the server and try again.")).finally(()=>setLoading(false))},[])
  useEffect(()=>{
    const current=scroll.current
    if(!current)return
@@ -259,7 +259,7 @@ export default function Home(){
     <span className="shortcut">{query.length>750?query.length+" / 900":"Shift + Enter for a new line"}</span>
     <Button type="submit" aria-label="Send question" disabled={!query.trim()||!!status||!doc}>{status?"Working":"Ask"} <ArrowUp size={18}/></Button></div>
   </form>
-  <p id="privacy">{cloud?"Gemini receives your question and relevant public report excerpts.":"Local mode keeps your question on this device."} Check answers against the PDF.</p>
+  <p id="privacy">{cloud?"Gemini receives your question and relevant public report excerpts.":"Local mode does not send your question to Gemini."} Check answers against the PDF.</p>
  </footer>
  return <div className="shell">
  {menu?<Modal title="Navigation" drawer close={()=>toggle(false)}>{library}</Modal>:library}
@@ -269,7 +269,7 @@ export default function Home(){
     <h3>Ask a complete question</h3><p>Follow-ups such as “What about their profitability?” use the last answer’s report scope. New chat resets it. Press Enter to send or Shift + Enter for a new line. Choose an example to edit it first.</p>
     {doc?.year&&["Calculate free cash flow.","Calculate the current ratio.","Compare revenue."].map(q=><button className="example" key={q} disabled={!!status} onClick={()=>revise(q)}>{q}<ArrowUpRight size={16}/></button>)}
     <h3>Read the evidence</h3><p>Reported figures come from statements. FinRAG calculates results from those inputs. Current ratio divides current assets by current liabilities. Expand Evidence to see excerpts, then open the PDF to confirm the page and units.</p>
-    <h3>Local and Gemini</h3><p>Local searches your reports on this device. When configured, Gemini can use excerpts from public reports. Gemini selects narrative quotations. Calculations run locally.</p>
+    <h3>Local and Gemini</h3><p>Local searches the reports without an outside AI service. When configured, Gemini can use excerpts from public reports. Gemini selects narrative quotations. Calculations never use Gemini.</p>
    </>:<>
     <p>Up to 10 previous analyses, including drafts, are kept in this tab until reload or sign-out. Reopening starts in Local mode.</p>
     {!recent.length&&<p>No previous analyses yet. Changing reports or starting a new chat saves your current work here.</p>}

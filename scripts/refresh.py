@@ -42,7 +42,6 @@ def changes():
             "extract" in tasks
             or chunks.get("sha256") != pins[key]
             or not valid(BASE / "embeddings" / f"{key}.npy", chunks.get("matrix"))
-            or not valid(BASE / "indexes" / f"{key}.faiss", chunks.get("index"))
         ):
             tasks.append("index")
         if tasks:

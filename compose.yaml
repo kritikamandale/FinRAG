@@ -1,27 +1,15 @@
+# The deployment image on this computer. Build its folder first: python -m scripts.bundle
 services:
-  api:
-    build:
-      context: .
-      target: api
-    volumes:
-      - ./data/paints:/app/data/paints:ro
-      - ./data/accounts:/app/data/accounts:ro
-      - ./models:/app/models:ro
+  finrag:
+    build: ./dist/finrag
+    ports:
+      - "127.0.0.1:7860:7860"
     environment:
+      - FINRAG_SECURE_COOKIE=0
+      - FINRAG_ACCOUNTS
+      - FINRAG_RANKING
       - GEMINI_MODEL
       - GEMINI_API_KEY
-      - FINRAG_RANKING
-    healthcheck:
-      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2).read()"]
-      interval: 10s
-      timeout: 4s
-      retries: 6
-  ui:
-    build:
-      context: .
-      target: ui
-    depends_on:
-      api:
-        condition: service_healthy
-    ports:
-      - "127.0.0.1:3000:3000"
+    mem_limit: 512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

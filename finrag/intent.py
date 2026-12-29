@@ -128,6 +128,11 @@ def clarify(s):
         if s.get("basis_conflict"):
             return "Choose one reporting basis, consolidated or standalone."
         return "Choose a fiscal year available in the report library."
+    if s.get("one_period") and not s["unresolved"]:
+        return (
+            "Growth is calculated for revenue only. For other figures, name two fiscal "
+            "years to see the change, for example EBITDA FY2024 and FY2025."
+        )
     if s["kind"] == "none" and not s["metrics"]:
         if re.search(r"\b(?:operating profit margin|operating margin)\b", s["q"]):
             return "Operating profit margin is not supported directly. Try EBIT margin, EBITDA margin, gross margin or net profit margin."

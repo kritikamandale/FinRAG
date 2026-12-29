@@ -2,11 +2,10 @@
 
 import re
 
-import faiss
 import numpy as np
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from .index import Encoder
+from .encoder import Encoder
 from .paints import BASE, URLS, AnnualReport, digest, read, save
 from .sectors import section
 
@@ -73,18 +72,14 @@ def build(key, model):
     if loader.meta != {k: data[k] for k in loader.meta}:
         raise ValueError(key)
     rows = list(chunks(key, data["pages"]))
-    out = BASE / "indexes" / f"{key}.faiss"
     matrix = BASE / "embeddings" / f"{key}.npy"
     manifest = BASE / "chunks" / f"{key}.json"
-    for f in (out, matrix):
-        f.parent.mkdir(exist_ok=True, parents=True)
+    matrix.parent.mkdir(exist_ok=True, parents=True)
     keys = [representation(r) for r in rows]
     if (
         manifest.exists()
         and read(manifest)["rows"] == rows
-        and out.exists()
         and matrix.exists()
-        and digest(out) == read(manifest)["index"]
         and digest(matrix) == read(manifest).get("matrix")
     ):
         return
@@ -92,14 +87,11 @@ def build(key, model):
     vectors = np.empty((len(rows), 384), dtype="float32")
     vectors[order] = model.encode([keys[j] for j in order])
     assert np.allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-4)
-    index = faiss.IndexFlatIP(384)
-    index.add(vectors)
     np.save(matrix, vectors)
-    faiss.write_index(index, str(out))
     save(
         manifest,
         dict(
-            sha256=data["sha256"], index=digest(out), matrix=digest(matrix), rows=rows
+            sha256=data["sha256"], matrix=digest(matrix), rows=rows
         ),
     )
     print(key, len(rows), flush=True)

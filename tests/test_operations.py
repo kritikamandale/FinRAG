@@ -40,7 +40,7 @@ def test_incremental(monkeypatch):
         refresh,
         "valid",
         lambda path, expected: (
-            False if path.name == "asian-2026.faiss" else original(path, expected)
+            False if path.name == "asian-2026.npy" else original(path, expected)
         ),
     )
     assert refresh.changes() == {"asian-2026": ["index"]}
@@ -68,6 +68,6 @@ def test_isolated_refresh(tmp_path, monkeypatch):
     refresh.run(True)
     assert paints.read(base / "facts" / f"{key}.json") == expected
     assert refresh.changes() == {}
-    stamp = (base / "indexes" / f"{key}.faiss").stat().st_mtime_ns
+    stamp = (base / "embeddings" / f"{key}.npy").stat().st_mtime_ns
     refresh.run(True)
-    assert (base / "indexes" / f"{key}.faiss").stat().st_mtime_ns == stamp
+    assert (base / "embeddings" / f"{key}.npy").stat().st_mtime_ns == stamp

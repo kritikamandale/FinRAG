@@ -14,8 +14,9 @@ import sys
 
 from fastapi import HTTPException
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, RedirectResponse
 
+DIGEST = re.compile("[0-9a-f]{64}")
 ACCOUNTS = Path(__file__).resolve().parents[1] / "data" / "accounts"
 owner = ContextVar("owner", default=None)
 sessions = {}
@@ -43,11 +44,23 @@ def issue(name):
     return token
 
 
+def hosted_accounts():
+    """Accounts for hosts without file mounts, as <username digest>:<key digest> pairs."""
+    pairs = (p.strip().split(":") for p in os.getenv("FINRAG_ACCOUNTS", "").split(","))
+    return {p[0]: p[1] for p in pairs if len(p) == 2 and all(map(DIGEST.fullmatch, p))}
+
+
 def account(name):
+    handle = digest(name)
     try:
-        return json.loads((ACCOUNTS / (digest(name) + ".json")).read_bytes())["key"]
+        return json.loads((ACCOUNTS / (handle + ".json")).read_bytes())["key"]
     except (OSError, ValueError, TypeError, KeyError):
-        return None
+        return hosted_accounts().get(handle)
+
+
+def export():
+    """The FINRAG_ACCOUNTS value for the local accounts. Digests only, never a login key."""
+    return ",".join(f"{p.stem}:{json.loads(p.read_bytes())['key']}" for p in sorted(ACCOUNTS.glob("*.json")))
 
 
 def consume(identity, bucket, limit, seconds=60):
@@ -63,9 +76,26 @@ def consume(identity, bucket, limit, seconds=60):
         window.append(now)
 
 
+def set_session(response, value, age):
+    """Set the session cookie, or clear it with an empty value and zero age.
+
+    Hugging Face shows a Space inside its own site, where browsers drop strict cookies.
+    There the cookie is partitioned: it only works under the site it was set in. Requests
+    that change anything also need the X-Finrag header, which other sites cannot send.
+    """
+    embedded = bool(os.getenv("SPACE_HOST"))
+    response.set_cookie(COOKIE, value, max_age=age, httponly=True, path="/api",
+                        samesite="none" if embedded else "strict",
+                        secure=embedded or os.getenv("FINRAG_SECURE_COOKIE") == "1")
+    if embedded:
+        response.headers["set-cookie"] += "; Partitioned"
+
+
 def login(name, token, response):
     key = account(name)
     if not key or not secrets.compare_digest(key, digest(token)):
+        # Only failures are throttled, so an attacker cannot lock out a valid user.
+        consume("global", "Sign-in", 20)
         raise HTTPException(401, "Invalid account or access key.")
     session = secrets.token_urlsafe(32)
     now = monotonic()
@@ -74,8 +104,7 @@ def login(name, token, response):
             if expires <= now:
                 del sessions[k]
         sessions[digest(session)] = name, key, now + TTL
-    response.set_cookie(COOKIE, session, max_age=TTL, httponly=True, samesite="strict",
-                        secure=os.getenv("FINRAG_SECURE_COOKIE") == "1", path="/api")
+    set_session(response, session, TTL)
     return {"authenticated": True}
 
 
@@ -88,8 +117,10 @@ def principal(request):
 
 
 class Guard:
-    def __init__(self, app):
+    def __init__(self, app, ui_headers=None, official=None):
         self.app = app
+        self.official = official or {}  # PDF path to the issuer's own public link.
+        self.ui_headers = ui_headers  # Set only when this process also serves the web page.
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -101,36 +132,46 @@ class Guard:
         start = monotonic()
         status = 500
         slot = False
+        # Everything under /api needs a session. The built page and its assets are public.
+        page = self.ui_headers is not None and req.method in ("GET", "HEAD") and path != "/health" and not path.startswith("/api")
         context = None
 
         async def respond(message):
             nonlocal status
             if message["type"] == "http.response.start":
                 status = message["status"]
-                message["headers"].extend([(b"x-request-id", rid.encode()), (b"cache-control", b"private, no-store"),
+                cache = b"private, no-store"
+                if page:
+                    message["headers"].extend(self.ui_headers)
+                    cache = b"public, max-age=31536000, immutable" if path.startswith("/_next/static/") and status < 400 else b"no-cache"
+                message["headers"].extend([(b"x-request-id", rid.encode()), (b"cache-control", cache),
                                            (b"x-content-type-options", b"nosniff")])
+                if os.getenv("FINRAG_SECURE_COOKIE") == "1":
+                    message["headers"].append((b"strict-transport-security", b"max-age=31536000"))
             await send(message)
         try:
-            if path == "/health" and req.method == "GET":
+            if page or (path == "/health" and req.method == "GET"):
                 await self.app(scope, receive, respond)
                 return
+            if req.method not in ("GET", "HEAD") and req.headers.get("x-finrag") != "1":
+                raise HTTPException(403, "Missing request marker.")
             if req.method == "POST":
-                if req.headers.get("x-finrag") != "1":
-                    raise HTTPException(403, "Missing request marker.")
-                limit = 26 * 1024**2 if path == "/api/reports" else 16384
                 length = req.headers.get("content-length", "")
                 if not length.isdigit() or len(length) > 12:
                     raise HTTPException(411, "A bounded request body is required.")
-                if int(length) > limit:
+                if int(length) > 16384:
                     raise HTTPException(413, "Request too large.")
-            if path == "/api/session" and req.method == "POST":
-                consume("global", "Sign-in", 20)
-            else:
-                identity = principal(req)
+            if not (path == "/api/session" and req.method == "POST"):
+                try:
+                    identity = principal(req)
+                except HTTPException:
+                    # A link opened from the Hugging Face page starts a tab without the session.
+                    if req.method != "GET" or path not in self.official or not os.getenv("SPACE_HOST"):
+                        raise
+                    await RedirectResponse(self.official[path], 302)(scope, receive, respond)
+                    return
                 context = owner.set(identity)
                 consume(identity, "Request", 180)
-                if path == "/api/reports" and req.method == "POST":
-                    consume(identity, "Upload", 5)
                 if path == "/api/ask":
                     slot = capacity.acquire(False)
                     if not slot:
@@ -151,6 +192,9 @@ class Guard:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--export"]:
+        print(export())
+        raise SystemExit
     if len(sys.argv) != 2 or not sys.stdout.isatty():
         raise SystemExit("Run python -m finrag.access USERNAME in a private interactive terminal.")
     print("Save this login key now. It will not be shown again.")
