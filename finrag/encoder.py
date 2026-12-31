@@ -1,6 +1,8 @@
 """Local BGE embeddings and exact vector search. No PDF or index-building imports."""
 
+import logging
 import os
+from functools import lru_cache
 
 import numpy as np
 import onnxruntime as ort
@@ -20,8 +22,39 @@ def normalize(matrix):
     return np.divide(matrix, lengths, out=np.zeros_like(matrix), where=lengths > 0)
 
 
+@lru_cache(maxsize=1)
+def faiss():
+    """The FAISS module, or None when it is absent or FINRAG_VECTOR_INDEX=numpy asks for NumPy."""
+    if os.getenv("FINRAG_VECTOR_INDEX", "faiss") == "numpy":
+        return None
+    try:
+        import faiss as module
+    except ImportError:
+        logging.getLogger("uvicorn.error").warning("finrag faiss_missing using=numpy")
+        return None
+    module.omp_set_num_threads(1)  # One filing has under 1,500 vectors. Threads only add overhead.
+    return module
+
+
+def vector_index(matrix):
+    """Exact inner-product index over one filing. FAISS when available, otherwise NumPy.
+
+    Both score every vector, so they return the same passages. The index is built from the
+    checked matrix when a filing is first read, which takes about two milliseconds and avoids
+    storing the same vectors a second time in an index file.
+    """
+    module = faiss()
+    if module is None:
+        return FlatIndex(matrix)
+    if matrix.ndim != 2 or matrix.dtype != np.float32:
+        raise ValueError("Invalid embedding matrix")
+    index = module.IndexFlatIP(matrix.shape[1])
+    index.add(np.ascontiguousarray(matrix))
+    return index
+
+
 class FlatIndex:
-    """Exhaustive inner-product search, the same ranking as a flat FAISS index."""
+    """Exhaustive inner-product search in NumPy, the same ranking as a flat FAISS index."""
 
     def __init__(self, matrix):
         if matrix.ndim != 2 or matrix.dtype != np.float32:

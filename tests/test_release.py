@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from finrag import access, api
-from finrag.query import parse
+from finrag.research import ask
 
 
 @pytest.fixture
@@ -62,16 +62,8 @@ def test_cloud_budget(client, monkeypatch):
     "q", ["Revenue per ticket", "Income per branch", "Revenue divided by visits"]
 )
 def test_unknown_denominator(q):
-    assert parse(q).kind == "unavailable"
-
-
-def test_formula_and_aliases():
-    assert parse("Diluted earnings per share").metrics == ("diluted EPS",)
-    assert parse("Stockholders’ equity").metrics == ("shareholders' equity",)
-    assert parse("Cash used in investing activities").metrics == (
-        "investing cash flow",
-    )
-    assert parse("What drove higher selling expenses?").narrative
+    answer = ask(q, ["asian-2026"])
+    assert not answer["results"] and "Insufficient evidence" in answer["answer"]
 
 
 def test_cold_start_denied(monkeypatch, tmp_path):

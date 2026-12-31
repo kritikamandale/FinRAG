@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import zlib
 from pathlib import Path
 
 from langchain_core.document_loaders import BaseLoader
@@ -42,14 +43,20 @@ def stamp(path):
 def read(path):
     actual = locate(path)
     data = actual.read_bytes()
-    return json.loads(data if actual == path else gzip.decompress(data))
+    try:
+        return json.loads(data if actual == path else gzip.decompress(data))
+    except (EOFError, zlib.error):
+        raise ValueError(f"Damaged file {actual.name}") from None
 
 
 def digest(path):
     """SHA-256 of the logical content, read in blocks so large PDFs never fill memory."""
     actual = locate(path)
     with actual.open("rb") if actual == path else gzip.open(actual) as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        try:
+            return hashlib.file_digest(f, "sha256").hexdigest()
+        except (EOFError, zlib.error):
+            raise ValueError(f"Damaged file {actual.name}") from None
 
 
 def lines(words):

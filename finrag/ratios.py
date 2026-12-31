@@ -1,5 +1,6 @@
 """Calculations use current and comparative columns from one annual filing."""
 
+import re
 from decimal import Decimal
 
 from .ledger import SCALE
@@ -28,11 +29,28 @@ FORMULAS = {
 }
 
 
-def calculate(rows, key, basis, metric):
+def ten_year_comparative(row):
+    """The prior-year column printed beside Asian Paints' ten-year review figures."""
+    columns = re.search(r"([\d,]+\.\d+)\s+([\d,]+\.\d+)\s*$", row["text"])
+    if not columns or columns[1] != row["raw"] or row["unit"] != "crore":
+        raise StopIteration(row["metric"])
+    value = columns[2].replace(",", "")
+    return dict(row, raw=columns[2], value=value, crore=value, period=row["year"] - 1, comparative=True)
+
+
+def calculate(rows, key, basis, metric, prior=False):
+    """Calculate one metric. With prior, use the previous-year column of the same filing."""
     year = int(key[-4:])
     inputs = []
+    if prior:
+        rows = rows + [
+            ten_year_comparative(r)
+            for r in rows
+            if r["metric"] in ("net sales", "material cost") and r["period"] == r["year"]
+        ]
 
     def get(m, n=0):
+        n += int(prior)
         matches = [
             r
             for r in rows
@@ -122,6 +140,8 @@ def calculate(rows, key, basis, metric):
     formula = FORMULAS.get(metric)
 
     def rate(name):
+        if prior:  # Issuer rates are recorded for the current year only.
+            raise StopIteration(name)
         record = next(
             r
             for r in rows
@@ -178,5 +198,45 @@ def calculate(rows, key, basis, metric):
         formula=formula,
         inputs=inputs,
         report=key,
+        basis=basis,
+    )
+
+
+def compare(current, previous, op):
+    """Percentage, absolute or percentage-point change between the two columns of one filing."""
+    report, basis, metric, unit = (current[k] for k in ("report", "basis", "metric", "unit"))
+    year = int(report[-4:])
+    if any(previous[k] != current[k] for k in ("report", "basis", "metric", "unit")) or previous.get(
+        "definition"
+    ) != current.get("definition"):
+        raise ValueError("Incompatible comparison")
+    for shift, side in enumerate((current, previous)):
+        if not side["inputs"] or any(
+            r["report"] != report or r["basis"] != basis or r["currency"] != "INR" or r["period"] != year - shift
+            for r in side["inputs"]
+        ):
+            raise ValueError("Incompatible comparison inputs")
+    if unit != ("%" if op == "points" else "INR crore"):
+        raise ValueError("Incompatible comparison unit")
+    now, before = Decimal(current["value"]), Decimal(previous["value"])
+    if metric == "capex":  # Outflows are negative in the statement. Compare the amounts spent.
+        now, before = abs(now), abs(before)
+    if op == "growth":
+        if before <= 0:
+            raise ArithmeticError(f"FY{year - 1} {metric} is zero or negative, so percentage growth has no meaning.")
+        value, unit, suffix = 100 * (now / before - 1), "%", " growth"
+        formula = f"100 × ({metric} / comparative {metric} − 1)"
+    else:
+        value, suffix = now - before, " change"
+        formula = f"{metric} − comparative {metric}"
+        if op == "points":
+            unit = "percentage points"
+    return dict(
+        metric=metric + suffix,
+        value=str(value),
+        unit=unit,
+        formula=formula,
+        inputs=current["inputs"] + [r for r in previous["inputs"] if r not in current["inputs"]],
+        report=report,
         basis=basis,
     )

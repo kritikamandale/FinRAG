@@ -12,13 +12,14 @@ from langchain_core.retrievers import BaseRetriever
 from langchain_core.runnables import RunnableLambda
 from langsmith import tracing_context
 
-from . import filings, provider, ranking, telemetry
+from . import filings, operations, provider, ranking, telemetry
+from .disclosures import exceptional_line, reported_ebitda
 from .glossary import TERMS
-from .encoder import Encoder, FlatIndex
-from .intent import Intent, clarify, normalize
+from .encoder import Encoder, vector_index
+from .intent import Intent, clarify, normalize, plain
 from .ledger import amount
 from .paints import BASE, NAMES, ROOT, URLS, digest, read, stamp
-from .ratios import FORMULAS, SCALE, calculate
+from .ratios import FORMULAS, SCALE, calculate, compare
 
 logger = logging.getLogger("uvicorn.error")
 PIN = read(ROOT / "scripts/pinned.json")
@@ -41,14 +42,20 @@ METRICS = {
     "free cash flow": "free cash flow|fcf",
     "operating cash flow": "operating cash flows?|cash flows? from (?:operations|operating activities)|cfo|ocf",
     "payables turnover": "payables? turnover",
-    "receivables turnover": "receivables? turnover",
+    "receivables turnover": "(?:trade )?(?:receivables?|debtors?) turnover",
     "inventory turnover": "inventor(?:y|ies) turnover",
     "cash conversion cycle": "ccc|cash conversion cycle",
     "debt to equity": "debt (?:to )?equity(?: ratio)?|d/e(?: ratio)?",
     "quick ratio": "quick ratio|acid test(?: ratio)?",
     "PAT": "net (?:profit|income|loss)|profit after tax|pat|profit for the year",
     "PBT": "pbt|profit before tax",
-    "revenue": "revenue from operations|net sales|revenues?|sales",
+    "net sales": "net sales",
+    "other income": "other income",
+    "loss before exceptional items": "loss before exceptional items(?: and tax)?",
+    "exceptional charge": "exceptional charges?",
+    "issuer-reported EBITDA": "(?:issuer |company )?(?:reported|disclosed|published) ebitda|issuer ebitda",
+    "operating EBITDA": "(?:issuer |company )?(?:reported |disclosed |published )?operating ebitda",
+    "revenue": "revenue from operations|revenues?|sales",
     "raw materials": "cost of (?:raw )?materials?(?: and components)? consumed|raw material(?:s)?(?: expenses?| costs?)?",
     "employee expenses": "employee benefits?(?: expenses?)?|employee (?:expenses?|costs?)",
     "capex": "capex|capital expenditure",
@@ -252,7 +259,7 @@ def understand(s):
     ):
         q = "compare revenue, revenue growth, net profit margin and current ratio"
     blocked = re.search(
-        r"\b(?:stock price|share price|buy|sell|recommend|predict\w*|forecast\w*|target price|tomorrow|quarter\w*|usd|dollars?|eur|per (?:share|employee|branch|ticket|unit)|divided by|ytd|p/e|eps|cagr|billions?|diluted|bitcoin|dividend|price target)\b",
+        r"\b(?:stock price|share price|buy|sell|recommend|predict\w*|forecast\w*|target price|tomorrow|quarter\w*|usd|dollars?|eur|per (?:share|employee|branch|ticket|unit)|divided by|ytd|p/e|eps|cagr|diluted|bitcoin|dividend|price target)\b",
         q,
     )
     return dict(**s, q=q, corrections=corrections, blocked=bool(blocked))
@@ -278,31 +285,39 @@ def companies(s):
     return {**s, "names": names, "blocked": s["blocked"] or bool(unknown)}
 
 
+# Growth is an operation on revenue, not a separate metric name, while a question is read.
+METRIC_PATTERNS = [(name, rx) for name, rx, _ in METRIC_ALTS if name != "revenue growth"]
+COMPANY_PATTERNS = [re.compile(r"\b(?:" + rx + r")\b") for rx in ALIASES.values()]
+
+
+def stray_number(text):
+    """A number that is neither a year nor a count of years. Ignoring it could answer for the wrong year."""
+    text = re.sub(r"(?<!\d)(?:19|20)\d\d(?!\d)", " ", text)
+    text = re.sub(r"\b\d{1,2}[ -](?:(?:fiscal|financial) )?(?:years?|companies|issuers|reports?)\b", " ", text)
+    found = re.search(r"\d[\d,.]*", text)
+    return found and found[0].rstrip(".,")
+
+
 def metrics(s):
-    q = re.sub("[-/]", " ", s["q"])
-    found = []
-    for m, pat, _ in METRIC_ALTS:
-        if pat.search(q):
-            if m not in found:
-                found.append(m)
-            q = pat.sub(" ", q)
-    movement = bool(
-        found and re.search(r"\b(?:growth|yoy|change[ds]?|changes|movements?)\b", q)
+    text = _normalize_years(s["q"])
+    request = operations.parse(text, METRIC_PATTERNS, COMPANY_PATTERNS)
+    if request.asks and not request.error and not request.unknown:
+        if number := stray_number(text):
+            request.error = f"The number {number} is not understood. Write the fiscal year as FY2025 or FY2024-25."
+        elif (
+            re.search(r"\b(?:last|previous|prior|preceding) (?:fiscal |financial )?year\b", text)
+            and not re.search(r"(?<!\d)20\d\d", text)
+            and all(a.op == operations.LEVEL for a in request.asks)
+        ):
+            request.error = "Name the fiscal year, for example FY2025."
+    return dict(
+        **s,
+        request=request,
+        asks=request.asks,
+        metrics=list(dict.fromkeys(a.name for a in request.asks)),
+        unresolved=request.unknown,
+        op_error=request.error,
     )
-    residual = re.sub(
-        r"\b(?:not|no|excluding|without|except|non)\s+(?:the\s+)?(?:standalone|consolidated)\b",
-        " ",
-        q,
-    )
-    for pattern in ALIASES.values():
-        residual = re.sub(r"\b(?:" + pattern + r")\b", " ", residual)
-    vocabulary = set(
-        "s a an and all seven across by as at about basis between calculate calculated change changes changed compare comparison compared companies company consolidated current did during each ending end expenses expense financial fiscal for from fy growth had has have higher highest how i in india industry inr is it its last latest limited ltd lower lowest many margin me metric million millions movement movements net of on operations or over paints past period periods previous four please provide raw relate reported reporting reports selected show standalone strongest tell the their these this three time to total trend trends two versus vs was were what which with year years yoy five lakh lakhs crore crores thousand thousands largest smallest give list find get determine results did perform performance achieved amount value respective both through among are per cent percentage points better best".split()
-    )
-    if any(m in RATIO_METRICS for m in found):
-        vocabulary.add("ratio")
-    unknown = set(re.findall("[a-z]+", residual)) - vocabulary
-    return dict(**s, metrics=found, movement=movement, unresolved=sorted(unknown))
 
 
 def _resolve_basis(q):
@@ -330,18 +345,23 @@ def _resolve_basis(q):
     return "consolidated", False
 
 
-def _normalize_years(text):
+def _normalize_years(text, expand=True):
     # Handle Indian FY spans like FY2024-25, FY 2024-25, 2024-25, fy24-25, FY2024-2025.
     def fy_pair(m):
         start = int(m[1]) if len(m[1]) == 4 else 2000 + int(m[1])
         end = 2000 + int(m[2])
         if end == start + 1:
             return f" {end} "
+        if start < end <= start + 10 and "-" in m[0]:  # FY2022-26 is a range of years.
+            return f" {start}-{end} "
         return m[0]
 
     q = re.sub(r"(?:fy\s*)?(20\d\d|\d{2})\s*[-/]\s*(?:20)?(\d{2})\b", fy_pair, text)
     q = re.sub(r"\bfy\s*(\d{2})\b", r" 20\1 ", q)
-    q = re.sub(r"fy\s*(20\d\d)", r" \1 ", q)
+    q = re.sub(r"fy\s*(20\d\d)(?!\d)", r" \1 ", q)
+
+    if not expand:
+        return " ".join(q.split())
 
     def expand_span(m):
         a, b = int(m[1]), int(m[2])
@@ -474,10 +494,21 @@ def classify(s):
     q = s["q"]
     # Numeric requests are intentionally closed-vocabulary. An open explanatory
     # question goes to the report search, which independently requires text support.
+    request = s["request"]
     explanatory = re.search(
-        r"\b(?:why|how did|what (?:did|drove|led|caused|supported|constrained|offset|impacted|influenced|prompted|weighed|helped|hurt|raised|lowered|reduced|improved|boosted|benefited|pressured?)|explain|reasons?|factors?|drivers?|management|mentioned|discussion|outlook|disclos\w*)\b",
-        q,
+        r"^about\b|\b(?:sa(?:y|ys|id) (?:anything )?about|tell me (?:more )?about|(?:is|are|was|were) [a-z ]{2,40} described|why|how did|which [a-z ]{3,30}(?:drove|led|caused|supported|constrained|offset|influenced|boosted)|what (?:(?:is|are|was|were) (?:driving|supporting|constraining|limiting|behind)|did|drove|led|caused|supported|constrained|offset|impacted|influenced|prompted|weighed|helped|hurt|raised|lowered|reduced|improved|boosted|benefited|pressured?)|explain|reasons?|factors?|drivers?|management|mentioned|discussion|outlook|disclos\w*)\b",
+        request.rest,
     )
+    if explanatory and s["metrics"] and not s["unresolved"]:
+        # "How many crore did EBITDA change" and "disclosed EBITDA" ask for figures. Every
+        # word is understood and none of them asks for a cause.
+        stated = request.explicit or s["op_error"]
+        if explanatory[0].startswith("disclos") or (
+            stated
+            and explanatory[0] in ("what did", "how did")
+            and not (explanatory[0] == "how did" and s["op_error"] == operations.ASK_OPERATION)
+        ):
+            explanatory = None
     topic_words = terms(q) - {
         "what",
         "which",
@@ -509,7 +540,7 @@ def classify(s):
             s["metrics"]
             or domain
             or re.search(
-                r"\b(?:costs?|expenses?|pricing|capital|growth|profit\w*|margins?|demand|sales|budget|liquidity|commodity|earnings|comparab\w*|cash|business|management|suppl\w*|governance|operations?|investments?|distribution|capacity|manufactur\w*|financial|outlook|performance|inflation|currency|imports?|exports?|coatings?|dealers?|sourcing|compliance|disclosures?)\b",
+                r"\b(?:costs?|expenses?|pricing|capital|growth|profit\w*|margins?|demand|sales|budget|liquidity|commodity|earnings|comparab\w*|cash|business|management|suppl\w*|governance|operations?|investments?|distribution|capacity|manufactur\w*|financial|outlook|performance|inflation|currency|imports?|exports?|coatings?|dealers?|sourcing|compliance|disclosures?|paints?|industry|industries|industrial|projects?|plants?|customers?|consumers?|energy|initiatives?)\b",
                 q,
             )
             or any(name.lower() in q for name in TERMS)
@@ -530,12 +561,6 @@ def classify(s):
         and not re.search(r"\b(?:highest|lowest|largest|smallest|strongest)\b", q)
         and any(METRIC_DIRECTION.get(m) == "context_dependent" for m in s["metrics"])
     )
-    # "EBITDA growth in FY2025" needs two periods. One filing would return the plain
-    # amount, which does not answer the question.
-    issuers = [k.split("-")[0] for k in s["keys"]]
-    one_period = (
-        not narrative and s["movement"] and len(set(issuers)) == len(issuers)
-    )
     unsupported_metric = (
         not explanatory
         and not s["metrics"]
@@ -543,11 +568,10 @@ def classify(s):
     )
     return dict(
         **s,
-        one_period=one_period,
         kind="none"
         if s["blocked"]
         or s["invalid"]
-        or one_period
+        or (s["op_error"] and not narrative)
         or ambiguous_better
         or unsupported_metric
         or (re.search(r"\bq[1-4]\b", q) and not narrative)
@@ -559,8 +583,26 @@ def classify(s):
     )
 
 
+def operate(s):
+    """Attach the right fiscal years to each requested operation."""
+    if s["invalid"] or s["unresolved"] or s["op_error"] or not s["asks"]:
+        return s
+    question = _normalize_years(plain(s["question"]), expand=False)
+    try:
+        asks = operations.schedule(s["asks"], s["keys"], question, URLS)
+    except operations.Unclear as exc:
+        return {**s, "op_error": str(exc)}
+    used = {k for a in asks for k in a.reports}
+    return {
+        **s,
+        "asks": asks,
+        "metrics": list(dict.fromkeys(a.name for a in asks)),
+        "keys": [k for k in s["keys"] if k in used] or list(dict.fromkeys(k for a in asks for k in a.reports)),
+    }
+
+
 def plan(s):
-    for stage in (understand, companies, metrics, periods, classify):
+    for stage in (understand, companies, metrics, periods, operate, classify):
         s = stage(s)
     intent = Intent(
         query=s["q"],
@@ -632,8 +674,7 @@ def store(key, modified):
         raise ValueError(key)
     path = BASE / "embeddings" / f"{key}.npy"
     verify_file(path, data["matrix"])
-    # Memory-mapped, so vectors stay in the reclaimable page cache.
-    idx = FlatIndex(np.load(path, mmap_mode="r", allow_pickle=False))
+    idx = vector_index(np.load(path, mmap_mode="r", allow_pickle=False))
     if idx.ntotal != len(data["rows"]) or idx.d != 384:
         raise ValueError(key)
     return data["rows"], idx
@@ -648,6 +689,59 @@ def terms(q):
     return set(re.findall("[a-z]{4,}", q.lower())) - set(
         "what which that does about from were their report company annual provide mentioned have with management disclose disclosed paints india discussion financial explain asian berger sirca shalimar akzo nobel nerolac indigo kansai".split()
     )
+
+
+_ENDINGS = tuple(
+    "ements ement ments ment ations ation ings ing ions ion ies ers er ed es ly s e y".split()
+)
+
+
+def stem(word):
+    """Shared beginning of a word's forms, so that "improving" also finds "improvement"."""
+    for ending in _ENDINGS:
+        if word.endswith(ending) and len(word) - len(ending) >= 4:
+            return word[: -len(ending)]
+    return word
+
+
+@lru_cache(maxsize=35)
+def vocabulary(key, modified):
+    words = set()
+    for row in store(key, modified)[0]:
+        words.update(re.findall("[a-z]{4,}", row["text"].lower()))
+    return " " + " ".join(sorted(words))
+
+
+# Words that shape a question without naming its subject. A filing may never use them.
+_NEUTRAL = operations.FILLERS | set(
+    "drove driven drive caused affect affected enabled helped impacted influenced offset weighed grew fell rose "
+    "although because while whether would could should have were been being does doing done happen happens happened "
+    "mention mentioned stated told explain explained explaining explanation describe described discuss discussed talk "
+    "know think believe seem seems mean means summarise summarize summarised summarized summary overview detail details "
+    "detailed briefly brief quote quotes passage evidence answer question reason reasons besides regarding concerning "
+    "around across throughout besides despite versus more most less least some such only even very really exactly here "
+    "there then when whom whose your ours wrote written writes says said cite cited source sources page pages example "
+    "examples thing things kind kinds sort type types help helps ones into onto upon like likely".split()
+)
+# The search already adds the synonyms of glossary terms, so "capex" also finds "capital expenditure".
+_GLOSSARY = {
+    word
+    for name, item in TERMS.items()
+    for term in (name, *item["synonyms"], *item["abbreviations"])
+    for word in re.findall("[a-z]{4,}", term.lower())
+}
+_SPELLINGS = (("or", "our"), ("iz", "is"), ("yz", "ys"), ("ense", "ence"))
+
+
+def absent(query, key):
+    """Subject words of a question that the filing never uses in any form or spelling."""
+    known = vocabulary(key, stamp(BASE / "chunks" / f"{key}.json"))
+
+    def used(word):
+        forms = [word, *(word.replace(us, uk) for us, uk in _SPELLINGS)]
+        return any(" " + stem(form) in known for form in forms)
+
+    return sorted(w for w in terms(query) - _NEUTRAL - _GLOSSARY if not w.endswith("ly") and not used(w))
 
 
 @lru_cache(maxsize=1)
@@ -693,6 +787,8 @@ class Evidence(BaseRetriever):
             ]
         modified = stamp(BASE / "chunks" / f"{key}.json")
         rows, index = store(key, modified)
+        if absent(query, key):
+            return []  # The report cannot answer a question about something it never mentions.
         tokens = terms(query)
         for name, item in TERMS.items():
             if any(
@@ -741,7 +837,7 @@ class Evidence(BaseRetriever):
             quarter = re.search(r"\bq[1-4]\b", query)
             if quarter and quarter[0] not in text:
                 continue
-            hits = sum(t.rstrip("s") in text for t in tokens)
+            hits = sum(stem(t) in text for t in tokens)
             if not hits or hits < min(2, len(tokens)):
                 continue
             if "risk" in query and "risk" not in text:
@@ -781,7 +877,7 @@ class Evidence(BaseRetriever):
                 if phrase in query and phrase in text:
                     bonus += 0.45
             flat = re.sub("[^a-z0-9]+", " ", text)
-            bonus += 0.19 * sum(w in flat for w in core)
+            bonus += 0.19 * sum(stem(w) in flat for w in core)
             bonus += 0.35 * sum(f"{a} {b}" in flat for a, b in pairs)
             if row["basis"] == "report" and re.search(
                 r"driven|supported|pressure|due to|reflecting|impact|improved|growth|constrained",
@@ -851,27 +947,87 @@ def validate(s):
     return dict(**s, catalog=cat)
 
 
+DEFINITIONS = {
+    "EBITDA": "PBT plus finance costs and depreciation. It includes other income and exceptional items, so it can differ from the EBITDA an issuer reports.",
+    "EBITDA margin": "EBITDA calculated from PBT, divided by revenue from operations.",
+    "ROCE": "Uses average opening and closing capital, and PBT plus finance costs. Issuers may define capital employed differently.",
+    "debt to equity": "Counts current and non-current borrowings only. Lease and other liabilities are excluded.",
+    "net sales": "Rounded sales of products and services from the ten-year review, excluding other operating revenue.",
+}
+CHANGE_NOTE = "Changes use the comparative column of the same filing, which can differ from the figure first published a year earlier."
+SHALIMAR_NOTE = (
+    "Review required. Shalimar FY2026 consolidated figures use the audited statement on PDF page 190. The directors’ "
+    "summary on page 36 repeats the loss before exceptional items as PBT and PAT, and the deferred tax note on pages "
+    "227–228 does not agree with the statement."
+)
+
+
+def level(s, metric, key, rows, prior=False):
+    """One amount or ratio. Issuer measures are quoted from their reviewed table, never derived."""
+    if metric in ("issuer-reported EBITDA", "operating EBITDA", "exceptional charge", "loss before exceptional items"):
+        if not rows:
+            raise StopIteration("The verified figures are unavailable.")
+        meta = s["catalog"][key]
+        pages = _page_lookup(key, stamp(BASE / "text" / f"{key}.json"))
+        if "EBITDA" not in metric:
+            if prior:
+                raise StopIteration("The comparative figure is not available.")
+            return exceptional_line(key, s["basis"], meta, pages, metric)
+        try:
+            return reported_ebitda(key, s["basis"], meta, pages, metric == "operating EBITDA", comparative=prior)
+        except StopIteration:
+            raise StopIteration(
+                "No reviewed issuer table supports this EBITDA definition for the report and basis. "
+                "Ask for EBITDA to see the figure calculated from PBT."
+            ) from None
+    try:
+        return calculate(rows, key, s["basis"], metric, prior)
+    except StopIteration:
+        if metric == "net sales" and rows:
+            raise StopIteration(
+                "No separate net sales figure is recorded for this filing. Ask for revenue from operations."
+            ) from None
+        raise
+
+
+def measure(s, ask, key, rows):
+    if ask.op == operations.LEVEL or ask.name == "revenue growth":
+        result = level(s, ask.name if ask.op == operations.GROWTH else ask.metric, key, rows)
+    else:
+        # Not a generator: a StopIteration for a missing input must reach compute().
+        result = compare(level(s, ask.metric, key, rows), level(s, ask.metric, key, rows, True), ask.op)
+    if result["unit"] == "INR crore" and ask.scale != "crore":
+        result.update(value=str(Decimal(result["value"]) / SCALE[ask.scale]), unit="INR " + ask.scale)
+    return result
+
+
 def compute(s):
     results = []
     missing = []
+    reasons = []
     for k, docs in s["docs"].items():
         if s["kind"] == "passage":
             if not docs:
                 missing.append(k)
+                try:
+                    words = absent(s["q"], k)
+                except (OSError, ValueError):
+                    words = []  # The evidence itself failed its check. That is already logged.
+                if words:
+                    reasons.append(f"{k} never mentions: {', '.join(words)}. Try the wording of the report.")
             continue
-        for m in s["metrics"]:
+        rows = [d.metadata for d in docs]
+        for ask in s["asks"]:
+            if k not in ask.reports:
+                continue
             try:
-                result = calculate([d.metadata for d in docs], k, s["basis"], m)
-                for scale, factor in SCALE.items():
-                    if scale in s["q"] and result["unit"] == "INR crore":
-                        result.update(
-                            value=str(Decimal(result["value"]) / factor),
-                            unit="INR " + scale,
-                        )
-                results.append(result)
-            except (StopIteration, ArithmeticError):
-                missing.append(k + " " + m)
-    return dict(**s, results=results, missing=missing)
+                results.append(measure(s, ask, k, rows))
+            except (StopIteration, ArithmeticError) as exc:
+                missing.append(k + " " + ask.name)
+                # Input names and Decimal signals are internal. Written reasons are sentences.
+                if str(exc).endswith("."):
+                    reasons.append(f"{ask.name} · {exc}")
+    return dict(**s, results=results, missing=missing, reasons=reasons)
 
 
 PROMPT = ChatPromptTemplate.from_messages(
@@ -922,11 +1078,27 @@ def generate(s):
         k = result["report"]
         refs = " ".join(dict.fromkeys(cite(r) for r in result["inputs"]))
         label = "Calculated" if result["formula"] else "Reported"
+        sign = "+" if result["metric"].endswith(" change") else ""
         lines.append(
-            f"{label} · {s['catalog'][k]['name']} FY{k[-4:]} · {result['basis']} · {result['metric']} = {Decimal(result['value']):,.4f} {result['unit']} {refs}"
+            f"{label} · {s['catalog'][k]['name']} FY{k[-4:]} · {result['basis']} · {result['metric']} = {Decimal(result['value']):{sign},.4f} {result['unit']} {refs}"
         )
         if result["formula"]:
             lines.append("Formula · " + result["formula"])
+    asked = {a.metric for a in s["asks"]} if s["kind"] == "row" else set()
+    lines.extend(f"Definition · {name} · {text}" for name, text in DEFINITIONS.items() if name in asked and s["results"])
+    lines.extend(
+        dict.fromkeys(
+            f"Definition · {r['metric']} · {r['definition']}" for r in s["results"] if r.get("definition")
+        )
+    )
+    if any(r["metric"].endswith((" growth", " change")) and r["metric"] != "revenue growth" for r in s["results"]):
+        lines.append(CHANGE_NOTE)
+    if any(
+        r["report"] == "shalimar-2026" and r["basis"] == "consolidated"
+        and any(i["metric"] in ("PBT", "PAT", "exceptional charge", "loss before exceptional items") for i in r["inputs"])
+        for r in s["results"]
+    ):
+        lines.append(SHALIMAR_NOTE)
     if s["results"] and any(r["metric"].startswith("EBIT") for r in s["results"]):
         lines.append(
             "EBIT and EBITDA include exceptional items. These measures can differ from operating earnings."
@@ -968,6 +1140,7 @@ def generate(s):
         ]
     if missing:
         lines.append("Unavailable · " + ", ".join(missing))
+        lines.extend(dict.fromkeys("Reason · " + r for r in s["reasons"]))
     if (
         s["results"]
         and len(s["metrics"]) == 1
@@ -1013,6 +1186,8 @@ def generate(s):
     changes = []
     for c in NAMES:
         for metric in s["metrics"]:
+            if metric.endswith(" change"):
+                continue  # The difference between two changes is not a useful figure.
             series = sorted(
                 (
                     r

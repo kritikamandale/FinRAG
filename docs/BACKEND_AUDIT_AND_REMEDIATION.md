@@ -1,0 +1,89 @@
+# Backend audit and remediation
+
+31 December 2026, branch `slim-deploy`, not committed. This report covers the backend: the Phase 5 defects, the API, security and measurements. See also the [project audit](FINAL_PROJECT_AUDIT.md) and the [financial accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).
+
+## Status
+
+| Area | Result |
+|---|---|
+| Phase 5G, 5I and final 5K defects | Resolved in this code |
+| Automated tests | 236 passed on Windows, plus one that passed on Linux, where ZeroGPU runs |
+| Financial figures against the PDFs | 2,778 of 2,778 equal |
+| Hosting | Prepared for one Hugging Face Space, Gradio on the free ZeroGPU tier |
+| Live deployment | **Not done.** It needs your sign-in to Hugging Face |
+| Analyst review | **Not done** |
+
+## Phase 5 defects
+
+The Phase 5F to 5K work existed only as local candidates. None had been merged, and the reports of 5G, 5I and 5K all ended in "failed, hold for review". The candidates patched individual phrases, and each new round found other wordings that failed.
+
+The committed code did not have those candidates. It had a stop-gap that calculated growth for revenue only and refused it for every other figure. That avoided most wrong numbers, but EBITDA growth, changes in crore and many follow-ups were not available, and some wordings still returned a plain amount.
+
+All questions below start from Asian Paints. "Before" is the last committed code (1c36819), run again on 31 December.
+
+| Source | Question | Phase 5 candidate | Before | Now |
+|---|---|---|---|---|
+| 5G | What was the percentage movement in EBITDA FY2025 | EBITDA amount, 6,356.43 crore | Refused | −24.3817 %, page 223 |
+| 5I, I1 | How many crore did EBITDA change in FY2025? | EBITDA amount | Refused | −2,049.51 INR crore, page 223 |
+| 5I, I2 | Compare revenue and EBITDA FY2025. Then: What about percentage movement? | Growth for revenue, amount for EBITDA | Refused | −4.4770 % and −24.3817 % |
+| 5I, I3 | EBITDA percentage movement FY2025. Then: What about FY2026? | Refused | Refused | 16.8533 %, page 233 |
+| 5I, I3 | The same start. Then: add Berger | Refused | Refused | Asian Paints −24.3817 %, Berger 1.0127 % |
+| 5I, I4 | What percentage movement did EBITDA record during FY2025? | Refused | Refused | −24.3817 % |
+| 5K, H1 | disclosed EBITDA FY2025 | Text passage | Text passage | Issuer-reported EBITDA, 6,578.82 INR crore |
+| 5K, H2 | FY2025 EBITDA not percentage in lakh | Amount in crore | Refused | 635,643 INR lakh |
+| 5K, H3 | FY2025 EBITDA not in rupees | Amount in crore | Refused | Asks for a unit |
+| 5K, H4 | EBITDA growth FY2025/27 | Invalid span accepted | Refused | Refused, span not recognised |
+| 5K, M1 | FY2025 EBITDA higher | **EBITDA amount** | **EBITDA amount** | Asks: percentage or absolute change |
+| 5K, M2 | FY2025 EBITDA ÷ revenue | Symbol ignored | **Two amounts, symbol ignored** | Refused, ratios between metrics are not inferred |
+
+The candidate column is taken from the phase reports. For 5K the wording is shortened to the pattern each finding describes.
+
+## What changed
+
+**Financial meaning.** `finrag/operations.py` gives each metric one operation: level, percentage growth, absolute change or percentage points. An unknown word or number stops the figure route and is named in the reply. Follow-ups use the same grammar.
+
+**Retrieval.** Vectors are searched with FAISS, with NumPy as a fallback that returns the same results. Words match in all their forms, and a question about something a report never mentions is refused. The ONNX reranker stays off.
+
+**API.** Version 4.0 has `POST /api/query` for plain JSON, API keys in a header, documentation at `/docs`, `/ready`, and an optional list of allowed web origins. The streaming route `/api/ask` works as before.
+
+**Hosting.** `space/app.py` starts the API as a Gradio Space. `scripts/deploy_space.py` creates, updates and tests it, and stops if the hardware is not free. All other hosting files and services were removed.
+
+**Reliability.** Gemini calls stop after three attempts or 30 seconds, and are not repeated after a quota or key error. A damaged evidence file leads to a refusal instead of a server error.
+
+## The Space, tested on Linux
+
+The packages were installed with the command that Hugging Face Spaces are reported to use, on Python 3.12. The app ran with ZeroGPU switched on, against a stand-in for its device service.
+
+- The Space reported its start and requested no GPU.
+- Health, readiness, documentation, sign-in, a figure, its page and a follow-up worked over HTTP.
+- Gradio's own routes returned 401 without a key.
+- Pydantic had to move from 2.14 to 2.12.5, because `gradio[mcp]` allows nothing newer.
+
+Total size is 594 MB and peak memory was 426 MB. See [sizes and speed](STORAGE_AND_RECOVERY.md).
+
+## Security
+
+| Check | Result |
+|---|---|
+| Known vulnerabilities in the installed packages | One: Pillow 13.0.0, CVE-2026-137940, no fix available. Gradio needs Pillow. FinRAG opens no images, and Gradio's upload route needs a key and accepts 16 KB at most |
+| Code scan with bandit | Four medium notes: three downloads or calls to fixed https addresses, and listening on all interfaces, which a Space needs |
+| Secrets in tracked, new or uploaded files | None found. The bundle script refuses `.env` and account files |
+| Sign-in | Every question needs a key. Keys are stored as digests. Wrong keys are limited to 60 a minute without blocking valid ones |
+| Uploads | The API has none |
+| Request limits | 16 KB, 900 characters, 180 requests a minute, six answers at once |
+| Logs | No questions, answers, names or keys |
+| Debug mode | Off. Errors give no internal details |
+| Hugging Face token | Not available yet, so its permissions could not be checked |
+
+Tests also cover parallel requests, timeouts, retries, invalid input and damaged files.
+
+## Corpus: all 35 reports kept
+
+Using only the 21 reports of FY2024 to FY2026 would save 20 MB. It would lose 19 of the 100 regression answers and 65 of 70 five-year trends.
+
+## Open points
+
+1. Sign in to Hugging Face, deploy, and run the live check in the [deployment guide](FINRAG_DEPLOYMENT_GUIDE.md).
+2. Have a financial analyst review a sample of answers before anyone relies on them.
+3. Update Pillow when a fixed version appears.
+4. Improve commentary search. It passes 62 of 68 strict cases.

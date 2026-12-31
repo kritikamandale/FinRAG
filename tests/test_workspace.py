@@ -1,25 +1,6 @@
 from fastapi.testclient import TestClient
 
 from finrag import api
-from finrag.answers import MISSING, period_guard, verify
-
-
-def test_period_and_scale():
-    records = {
-        "E1": {
-            "text": "Balance sheet (dollars in millions) / Liabilities / 2024 = 36 ; 2023 = 12",
-            "page": 2,
-        }
-    }
-    assert period_guard("Assets 2034?", records, "2023 assets") == MISSING
-    assert period_guard("Liabilities 2024?", records, "2023 liabilities") == MISSING
-    assert "millions" in verify(
-        [{"id": "E1", "claim": "Liabilities were 36 in 2024."}], records
-    )
-    assert (
-        verify([{"id": "E1", "claim": "Liabilities were 36 billion in 2024."}], records)
-        == MISSING
-    )
 
 
 def test_workspace(tmp_path, monkeypatch):

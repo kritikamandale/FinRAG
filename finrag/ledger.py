@@ -11,6 +11,7 @@ SCALE = dict(
     crore=Decimal(1),
     lakh=Decimal(".01"),
     million=Decimal(".1"),
+    billion=Decimal("100"),
     thousand=Decimal(".0001"),
 )
 AMT = r"(?:[-−]?\d[\d,]*(?:\.\d+)?|\(\d[\d,]*(?:\.\d+)?\)|[-–—])"
@@ -160,7 +161,7 @@ def records(key, pages, meta):
                         and PAIR.match(s)
                         and idx + 1 < len(lines)
                         and re.match(
-                            r"(?i)total|(?:3\.|\(3\) )non current assets|(?:\(2\) )?liabilities|non-current",
+                            r"(?i)total|(?:3\.\s*|\(3\) )non current assets|(?:\(2\) )?liabilities|non-current",
                             lines[idx + 1],
                         )
                     ):

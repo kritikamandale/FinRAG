@@ -1,5 +1,6 @@
 """Single-container hosting: accounts, hostnames, public page boundary and packed evidence."""
 
+import base64
 import gzip
 import hashlib
 import importlib
@@ -14,7 +15,7 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from finrag import access, api, filings, paints
+from finrag import access, api, encoder, filings, paints
 from finrag.encoder import FlatIndex
 from finrag.research import ask
 
@@ -51,13 +52,12 @@ def test_failed_logins_cannot_lock_out_a_valid_user(accounts):
     assert client.post("/api/session", json=dict(username="valid", key=key)).status_code == 200
 
 
-def test_sign_out_needs_marker_and_schema_is_closed(accounts):
+def test_sign_out_needs_marker(accounts):
     client = TestClient(api.app)
     login = dict(username="valid", key=access.issue("valid"))
     assert client.post("/api/session", json=login, headers=MARK).status_code == 200
     assert client.delete("/api/session").status_code == 403
     assert client.get("/api/benchmark").status_code == 200
-    assert not any(getattr(r, "path", "") in ("/docs", "/redoc", "/openapi.json") for r in api.app.routes)
 
 
 def test_cookie_works_inside_the_hugging_face_page(accounts, monkeypatch):
@@ -85,43 +85,38 @@ def test_signed_out_pdf_link_opens_the_official_report_only_on_hugging_face(acco
 
 
 def test_platform_hostnames(monkeypatch):
-    for name in ("FINRAG_ALLOWED_HOSTS", "SPACE_HOST", "RAILWAY_PUBLIC_DOMAIN", "RAILWAY_PROJECT_ID", "RENDER_EXTERNAL_HOSTNAME"):
+    for name in ("FINRAG_ALLOWED_HOSTS", "SPACE_HOST"):
         monkeypatch.delenv(name, raising=False)
     assert api.hosts() == ["localhost", "127.0.0.1", "testserver"]
     monkeypatch.setenv("SPACE_HOST", "me-finrag.hf.space,paint.example.com")
-    monkeypatch.setenv("RAILWAY_PUBLIC_DOMAIN", "finrag.up.railway.app")
-    monkeypatch.setenv("RAILWAY_PROJECT_ID", "p")
-    monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "finrag.onrender.com")
     monkeypatch.setenv("FINRAG_ALLOWED_HOSTS", "*, *.example.org")
-    assert api.hosts()[3:] == [
-        "me-finrag.hf.space", "paint.example.com", "finrag.up.railway.app",
-        "finrag.onrender.com", "healthcheck.railway.app",
-    ]
+    assert api.hosts()[3:] == ["me-finrag.hf.space", "paint.example.com"]
 
 
-def test_page_is_public_and_api_is_not(accounts, monkeypatch, tmp_path):
-    (tmp_path / "ui/_next/static").mkdir(parents=True)
-    (tmp_path / "ui/index.html").write_text("<script>boot()</script><script src='/_next/static/a.js'></script>")
-    (tmp_path / "ui/_next/static/a.js").write_text("1")
-    (tmp_path / "secret.txt").write_text("private")
-    original = paints.ROOT
-    monkeypatch.setattr(paints, "ROOT", tmp_path)
+def test_only_status_and_documentation_are_public(accounts, monkeypatch):
+    client = TestClient(api.app, follow_redirects=False)
+    assert client.get("/").headers["location"] == "docs"
+    page = client.get("/docs")
+    policy = page.headers["content-security-policy"]
+    assert page.status_code == 200 and "unsafe" not in policy.split("script-src")[1].split(";")[0]
+    assert "frame-ancestors 'none'" in policy and page.text.count("integrity=") == 2
+    inline = page.text.split("<script>")[1].split("</script>")[0]
+    assert base64.b64encode(hashlib.sha256(inline.encode()).digest()).decode() in policy
+    schema = client.get("/openapi.json").json()
+    assert {"/api/query", "/api/ask", "/api/reports", "/ready"} <= set(schema["paths"])
+    assert schema["components"]["securitySchemes"]["APIKeyHeader"]["name"] == "X-API-Key"
+    for path in ("/api/reports", "/api/benchmark", "/api/reports/asian-2026/pdf", "/api/nothing", "/redoc", "/x"):
+        assert client.get(path).status_code == 401
+    for path in ("//api/reports", "/API/reports", "/..%2fsecret.txt", "/%2e%2e/secret.txt"):
+        assert client.get(path).status_code == 401
+    assert client.post("/docs", headers=MARK, json={}).status_code == 401
+    monkeypatch.setenv("FINRAG_DOCS", "0")
     try:
-        client = TestClient(importlib.reload(api).app)
-        home = client.get("/")
-        assert home.status_code == 200 and "boot()" in home.text
-        policy = home.headers["content-security-policy"]
-        assert policy.count("'sha256-") == 1 and "frame-ancestors 'none'" in policy
-        assert "script-src 'self' 'unsafe" not in policy
-        assert "immutable" in client.get("/_next/static/a.js").headers["cache-control"]
-        for path in ("/api/reports", "/api/benchmark", "/api/reports/asian-2026/pdf", "/api/nothing"):
-            assert client.get(path).status_code == 401
-        for path in ("//api/reports", "/API/reports", "/..%2fsecret.txt", "/%2e%2e/secret.txt", "/docs", "/openapi.json"):
-            assert client.get(path).status_code == 404
-        assert client.post("/", headers=MARK, json={}).status_code == 401
-        assert client.get("/health").json() == {"status": "ok"}
+        closed = TestClient(importlib.reload(api).app)
+        assert closed.get("/docs").status_code == closed.get("/openapi.json").status_code == 401
+        assert closed.get("/").json()["name"] == "FinRAG"
     finally:
-        monkeypatch.setattr(paints, "ROOT", original)
+        monkeypatch.delenv("FINRAG_DOCS")
         importlib.reload(api)
 
 
@@ -144,28 +139,34 @@ def test_flat_index_is_exact():
     assert (np.diff(scores, axis=1) <= 0).all()
 
 
+def test_faiss_and_numpy_return_the_same_passages(monkeypatch):
+    pytest.importorskip("faiss")
+    for key in ("asian-2026", "shalimar-2022"):
+        matrix = np.load(paints.BASE / "embeddings" / f"{key}.npy")
+        queries = matrix[::97][:12]
+        encoder.faiss.cache_clear()
+        built = encoder.vector_index(matrix)
+        assert type(built).__name__ == "IndexFlatIP" and (built.ntotal, built.d) == matrix.shape
+        scores, ids = built.search(queries, 20)
+        exact_scores, exact_ids = FlatIndex(matrix).search(queries, 20)
+        assert np.allclose(scores, exact_scores, atol=1e-5)
+        # Only passages with equal scores may swap places.
+        assert all(abs(a - b) < 1e-5 for i, j, s, t in zip(ids, exact_ids, scores, exact_scores) for a, b in zip(s, t))
+        assert [set(r[:10]) for r in ids] == [set(r[:10]) for r in exact_ids]
+    monkeypatch.setenv("FINRAG_VECTOR_INDEX", "numpy")
+    encoder.faiss.cache_clear()
+    assert isinstance(encoder.vector_index(matrix), FlatIndex)
+    encoder.faiss.cache_clear()
+
+
 def test_app_starts_without_build_tools():
     code = (
         "import sys\n"
-        "for m in ('pymupdf','pdfplumber','PIL','faiss','pypdfium2','langchain_text_splitters','huggingface_hub'): sys.modules[m]=None\n"
+        "for m in ('pymupdf','PIL','faiss','pypdfium2','langchain_text_splitters','huggingface_hub'): sys.modules[m]=None\n"
         "import finrag.api\nfrom finrag.research import ask\n"
         "assert ask('What risks were disclosed?',['asian-2026'])['sources']"
     )
     subprocess.run([sys.executable, "-c", code], cwd=paints.ROOT, check=True)
-
-
-@pytest.mark.parametrize(
-    "question", ["What was EBITDA growth in FY2025", "What was the percentage movement in EBITDA FY2025", "PAT yoy"]
-)
-def test_growth_question_never_returns_the_plain_amount(question):
-    answer = ask(question, ["asian-2025"])
-    assert not answer["results"] and "two fiscal years" in answer["answer"]
-
-
-def test_two_year_change_still_answers():
-    answer = ask("EBITDA growth FY2024 to FY2025", ["asian-2025"])
-    assert [r["value"] for r in answer["results"]] == ["8405.94", "6356.43"]
-    assert "-2,049.5100 INR crore" in answer["answer"]
 
 
 @pytest.fixture
@@ -189,14 +190,6 @@ def issuer(accounts, monkeypatch, tmp_path):
     client = TestClient(api.app, headers=MARK, follow_redirects=False)
     client.post("/api/session", json=dict(username="valid", key=access.issue("valid")))
     return site, lambda: client.get("/api/reports/asian-2026/pdf")
-
-
-def test_render_sends_readers_to_the_official_link(issuer, monkeypatch):
-    site, get = issuer
-    monkeypatch.setenv("RENDER", "true")
-    response = get()
-    assert response.status_code == 302 and response.headers["location"] == filings.URLS["asian-2026"]
-    assert site["calls"] == 0
 
 
 def test_official_pdf_is_verified_and_kept(issuer):

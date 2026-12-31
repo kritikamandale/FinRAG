@@ -58,6 +58,30 @@ def account(name):
         return hosted_accounts().get(handle)
 
 
+def key_owner(token):
+    """The account handle that a login key belongs to, for programs that send the key itself."""
+    found = None
+    want = digest(token)
+    keys = hosted_accounts()
+    for path in ACCOUNTS.glob("*.json"):
+        try:
+            keys[path.stem] = json.loads(path.read_bytes())["key"]
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+    for handle, key in keys.items():
+        if secrets.compare_digest(key, want):
+            found = handle
+    return found
+
+
+def sent_key(request):
+    """The key of a non-browser client. X-API-Key comes first: a private Space uses Authorization itself."""
+    if key := request.headers.get("x-api-key"):
+        return key
+    scheme, _, value = request.headers.get("authorization", "").partition(" ")
+    return value.strip() if scheme.lower() == "bearer" and not value.strip().startswith("hf_") else ""
+
+
 def export():
     """The FINRAG_ACCOUNTS value for the local accounts. Digests only, never a login key."""
     return ",".join(f"{p.stem}:{json.loads(p.read_bytes())['key']}" for p in sorted(ACCOUNTS.glob("*.json")))
@@ -109,51 +133,56 @@ def login(name, token, response):
 
 
 def principal(request):
+    if key := sent_key(request):
+        if len(key) <= 128 and (handle := key_owner(key)):
+            return handle
+        consume("global", "API key", 60)  # Only failures count, so valid clients are never locked out.
+        raise HTTPException(401, "Invalid API key.")
     with mutex:
         info = sessions.get(digest(request.cookies.get(COOKIE, "")))
     if info and info[2] > monotonic() and account(info[0]) == info[1]:
-        return info[0]
+        return digest(info[0])
     raise HTTPException(401, "Sign in to access FinRAG.")
 
 
 class Guard:
-    def __init__(self, app, ui_headers=None, official=None):
+    def __init__(self, app, public=None, official=None):
         self.app = app
         self.official = official or {}  # PDF path to the issuer's own public link.
-        self.ui_headers = ui_headers  # Set only when this process also serves the web page.
+        self.public = public or {}  # Path to extra response headers. Everything else needs an account.
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         req = Request(scope)
         path = scope["path"]
-        endpoint = path if path in ("/api/session", "/api/reports", "/api/ask", "/api/benchmark") else "other"
+        known = ("/api/session", "/api/reports", "/api/ask", "/api/query", "/api/benchmark", *self.public)
+        endpoint = path if path in known else "other"
         rid = secrets.token_hex(8)
         start = monotonic()
         status = 500
         slot = False
-        # Everything under /api needs a session. The built page and its assets are public.
-        page = self.ui_headers is not None and req.method in ("GET", "HEAD") and path != "/health" and not path.startswith("/api")
+        page = req.method in ("GET", "HEAD") and path in self.public
         context = None
 
         async def respond(message):
             nonlocal status
             if message["type"] == "http.response.start":
                 status = message["status"]
-                cache = b"private, no-store"
                 if page:
-                    message["headers"].extend(self.ui_headers)
-                    cache = b"public, max-age=31536000, immutable" if path.startswith("/_next/static/") and status < 400 else b"no-cache"
-                message["headers"].extend([(b"x-request-id", rid.encode()), (b"cache-control", cache),
+                    message["headers"].extend(self.public[path])
+                message["headers"].extend([(b"x-request-id", rid.encode()), (b"cache-control", b"private, no-store"),
                                            (b"x-content-type-options", b"nosniff")])
                 if os.getenv("FINRAG_SECURE_COOKIE") == "1":
                     message["headers"].append((b"strict-transport-security", b"max-age=31536000"))
             await send(message)
         try:
-            if page or (path == "/health" and req.method == "GET"):
+            if page:
                 await self.app(scope, receive, respond)
                 return
-            if req.method not in ("GET", "HEAD") and req.headers.get("x-finrag") != "1":
+            # Browsers send cookies by themselves, so a change also needs a header that other sites
+            # cannot send. An API key is such a header already.
+            if req.method not in ("GET", "HEAD") and req.headers.get("x-finrag") != "1" and not sent_key(req):
                 raise HTTPException(403, "Missing request marker.")
             if req.method == "POST":
                 length = req.headers.get("content-length", "")
@@ -172,7 +201,7 @@ class Guard:
                     return
                 context = owner.set(identity)
                 consume(identity, "Request", 180)
-                if path == "/api/ask":
+                if path in ("/api/ask", "/api/query"):
                     slot = capacity.acquire(False)
                     if not slot:
                         raise HTTPException(503, "All answer slots are busy. Retry shortly.")

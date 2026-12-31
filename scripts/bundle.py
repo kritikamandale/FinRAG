@@ -1,6 +1,6 @@
-"""Build dist/finrag, a self-contained folder for Hugging Face Spaces or Railway.
+"""Build dist/finrag, a self-contained folder for a Hugging Face Space.
 
-It holds only what the running app reads: code, page, model and evidence. By default a
+It holds only what the running API reads, plus the Gradio entry point from space/. By default a
 report PDF is fetched from its official link when someone opens it. --pdfs adds smaller
 copies of all 35 instead. Accounts, .env files and build tools are never included.
 """
@@ -10,7 +10,6 @@ import gzip
 import json
 import os
 import shutil
-import subprocess
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
@@ -22,7 +21,7 @@ CACHE = ROOT / "dist" / "pdf-cache"
 DPI, QUALITY = 96, 50
 RECIPE = f"web-3-{DPI}-{QUALITY}"  # Change when shrink() changes, so cached copies are rebuilt.
 CODE = (
-    "__init__ __main__ access api conversation disclosures encoder glossary intent ledger "
+    "__init__ __main__ access api conversation disclosures encoder glossary intent ledger operations "
     "filings paints provider ranking ratios research sectors telemetry"
 ).split()
 
@@ -142,28 +141,11 @@ def pack(name, keys):
         (folder / f"{key}.json.gz").write_bytes(gzip.compress(raw, 9, mtime=0))
 
 
-def page():
-    web = ROOT / "frontend"
-    # next build rewrites these tracked files.
-    kept = {web / n: (web / n).read_bytes() for n in ("tsconfig.json", "next-env.d.ts")}
-    try:
-        subprocess.run(
-            [shutil.which("npm"), "run", "build"],
-            cwd=web,
-            env=dict(os.environ, FINRAG_STATIC_EXPORT="1", NEXT_TELEMETRY_DISABLED="1"),
-            check=True,
-        )
-    finally:
-        for path, content in kept.items():
-            path.write_bytes(content)
-    shutil.copytree(web / ".next-static", OUT / "ui")
-
-
 def size(path):
     return sum(f.stat().st_size for f in path.rglob("*") if f.is_file()) / 1e6
 
 
-def main(reranker=False, pdfs=False):
+def main(reranker=True, pdfs=False):
     if refresh.changes():
         raise SystemExit("Evidence is out of date. Run python -m scripts.refresh --apply first.")
     shutil.rmtree(OUT, ignore_errors=True)
@@ -188,9 +170,8 @@ def main(reranker=False, pdfs=False):
     for name in files:
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, OUT / name)
-    for path in (ROOT / "deploy").iterdir():
-        shutil.copyfile(path, OUT / path.name)
-    page()
+    for name in ("README.md", "app.py", "requirements.txt"):
+        shutil.copyfile(ROOT / "space" / name, OUT / name)
 
     names = [p.relative_to(OUT).as_posix() for p in OUT.rglob("*")]
     if any("accounts" in n or n.split("/")[-1].startswith(".env") for n in names):
@@ -205,7 +186,7 @@ def main(reranker=False, pdfs=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reranker", action="store_true", help="add the optional neural reranker (24 MB)")
+    parser.add_argument("--no-reranker", action="store_true", help="leave out the ONNX reranker (24 MB)")
     parser.add_argument("--pdfs", action="store_true", help="carry smaller copies of the 35 PDFs (286 MB)")
     args = parser.parse_args()
-    main(args.reranker, args.pdfs)
+    main(not args.no_reranker, args.pdfs)

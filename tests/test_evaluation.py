@@ -14,7 +14,8 @@ def test_corpus():
         a = np.load(BASE / "embeddings" / f"{key}.npy", allow_pickle=False)
         assert a.shape == (len(rows), 384)
         assert np.allclose(np.linalg.norm(a, axis=1), 1, atol=1e-4)
-        assert index.ntotal == len(rows) and np.array_equal(a, index.matrix)
+        held = index.reconstruct_n(0, index.ntotal) if hasattr(index, "reconstruct_n") else index.matrix
+        assert index.ntotal == len(rows) and np.array_equal(a, held)
         facts = read(BASE / "facts" / f"{key}.json")
         assert all(
             r["url"] == meta["url"] and 1 <= r["page"] <= meta["pages"] for r in facts

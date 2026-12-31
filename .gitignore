@@ -9,10 +9,6 @@ data/*
 *.docx
 *.pdf
 *.log
-node_modules/
-.next/
-.next-test/
-*.tsbuildinfo
 .env.local
 
 /backup/
@@ -20,5 +16,3 @@ node_modules/
 .ruff_cache/
 
 /dist/
-.next-static/
-.vercel/

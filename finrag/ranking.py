@@ -63,6 +63,7 @@ def model():
     tok = tok.compile()
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 2
+    opts.enable_cpu_mem_arena = False  # As in the encoder. A growing arena doubled the memory in use.
     return tok, ort.InferenceSession(
         str(DIR / "model_quantized.onnx"), opts, providers=["CPUExecutionProvider"]
     )

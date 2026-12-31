@@ -62,7 +62,7 @@ asian = [
 def reference(k):
     import pypdfium2 as pdf
 
-    path = Path("data/ir/" + k + ".ref")
+    path = Path("data/reference/" + k + ".ref")
     if not path.exists():
         path.parent.mkdir(exist_ok=True, parents=True)
         with pdf.PdfDocument(Path("data/paints/source") / (k + ".pdf")) as doc:

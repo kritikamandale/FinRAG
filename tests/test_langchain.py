@@ -1,50 +1,17 @@
-import hashlib
-
 import numpy as np
 import pytest
-from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.runnables import RunnableLambda
 
 from finrag import provider
-from finrag.extract import PageSplitter
-from finrag.index import Report, build
 from finrag.research import encoder
 
 
-def test_splitter_preserves_page_and_dimensions():
+def test_encoder_is_a_langchain_embedding():
     enc = encoder()
     assert isinstance(enc, Embeddings)
-    page = Document(
-        page_content="one two three four five six",
-        metadata={"page": 11, "section": "notes"},
-    )
-    split = PageSplitter(enc.tokenizer, 4, 2).split_documents([page])
-    assert [d.page_content for d in split] == [
-        "one two three four",
-        "three four five six",
-    ]
-    assert all(d.metadata == page.metadata for d in split)
     assert len(enc.embed_query("sales")) == 384
     assert np.allclose(enc.embed_documents(["sales"]), enc.encode(["sales"]))
-
-
-def test_failed_embedding_preserves_snapshot(tmp_path, monkeypatch):
-    path = tmp_path / "demo.npz"
-    from scripts.make_sample import create
-
-    pdf = tmp_path / "fixture.pdf"
-    create(pdf)
-    enc = encoder()
-    build(pdf, path, enc)
-    before = hashlib.sha256(path.read_bytes()).digest()
-    monkeypatch.setattr(
-        enc, "embed_documents", lambda texts: [[0.0] * 128] * len(texts)
-    )
-    with pytest.raises(ValueError, match="embedding matrix"):
-        build(pdf, path, enc)
-    assert hashlib.sha256(path.read_bytes()).digest() == before
-    assert Report(path, enc).meta["source"] == pdf.name
 
 
 def test_safe_rate_limit(monkeypatch):

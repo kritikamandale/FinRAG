@@ -67,10 +67,28 @@ def repair(word):
     return word
 
 
+_QUOTES = str.maketrans("’‘“”", "''\"\"")
+
+
+def plain(text):
+    """Lower-case text with typographic dashes, arrows and quotes reduced to one form."""
+    text = re.sub("[‐‑‒–—−]", "-", text.lower())
+    return fiscal(" ".join(re.sub("[→⇒]", " to ", text).translate(_QUOTES).split()))
+
+
+def fiscal(text):
+    """Other ways to write a fiscal year, such as FY'25, F.Y. 2025, fiscal 25 or '25, as fy25."""
+    text = re.sub(r"\bf\.? ?y\.?(?=[ '.-]*\d)", "fy", text)
+    text = re.sub(r"\bfy[ '.-]+(?=\d)", "fy", text)
+    text = re.sub(r"\b(?:fiscal|financial)(?: year)?[ '-]*(?=(?:20)?\d\d\b)", "fy", text)
+    # Every covered company closes its year on 31 March, so that date names the fiscal year.
+    ended = r"\b(?:(?:the )?(?:fiscal |financial )?year end(?:ed|ing)|as (?:at|on|of)) (?:31(?:st)? march|march 31(?:st)?|march),? "
+    text = re.sub(ended + r"(?=20\d\d\b)", "fy", text)
+    return re.sub(r"(?<![\w'])'(?=\d\d\b)", "fy", text)
+
+
 def normalize(text):
-    q = " ".join(
-        text.lower().replace("–", "-").replace("—", "-").replace("’", "'").replace("‘", "'").split()
-    )
+    q = plain(text)
     changes = []
 
     def correct(m):
@@ -128,12 +146,13 @@ def clarify(s):
         if s.get("basis_conflict"):
             return "Choose one reporting basis, consolidated or standalone."
         return "Choose a fiscal year available in the report library."
-    if s.get("one_period") and not s["unresolved"]:
-        return (
-            "Growth is calculated for revenue only. For other figures, name two fiscal "
-            "years to see the change, for example EBITDA FY2024 and FY2025."
-        )
+    if s["kind"] == "none" and s.get("op_error"):
+        return s["op_error"]
     if s["kind"] == "none" and not s["metrics"]:
+        if re.search(r"\boperating (?:profit|income)\b(?! margin)", s["q"]):
+            return "These statements print no operating profit. Ask for EBIT, which is PBT plus finance costs, or for EBITDA."
+        if re.search(r"\bprofits?\b(?! margin)", s["q"]) and not re.search(r"\b(?:compare|better|best|ratios?)\b", s["q"]):
+            return "Which profit do you need? Ask for PBT, profit before tax, or PAT, profit after tax."
         if re.search(r"\b(?:operating profit margin|operating margin)\b", s["q"]):
             return "Operating profit margin is not supported directly. Try EBIT margin, EBITDA margin, gross margin or net profit margin."
         if re.search(r"\bliquidity\b", s["q"]):
@@ -152,4 +171,9 @@ def clarify(s):
             "Higher or lower values depend on business context for this metric. "
             "Ask for the highest or lowest value instead."
         )
+    if s["kind"] == "none" and s["metrics"] and s["unresolved"]:
+        words = ", ".join(s["unresolved"][:4])
+        return f"These words are not recognised in a figures question: {words}. Name the company, fiscal year and metric."
+    if s["kind"] == "none" and not s["metrics"] and (s["names"] or s["request"].fragment):
+        return "Ask a full question with the company, fiscal year and metric, for example Berger FY2025 revenue growth."
     return ""

@@ -38,7 +38,7 @@ def replay(row):
 if __name__ == "__main__":
     directory = ROOT / "evaluation"
     files = [
-        directory / f"{name}_gemini.json" for name in ("narrative", "blind", "final")
+        directory / f"{name}_gemini.json" for name in ("narrative", "blind", "final", "fresh", "fresh2")
     ]
     checks = [replay(row) for path in files for row in read(path)]
     save(

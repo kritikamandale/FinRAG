@@ -6,7 +6,6 @@ SHA-256 matches the filing that every answer and page number was taken from.
 
 import hashlib
 import logging
-import os
 import tempfile
 from pathlib import Path
 from threading import Lock
@@ -31,8 +30,6 @@ def on_demand():
 
 def fetch(key):
     """Return a verified local copy, or None when the issuer's site cannot be reached."""
-    if os.getenv("RENDER"):
-        return None  # Its free plan includes 5 GB of traffic a month, about 100 large reports.
     target = CACHE / f"{key}.pdf"
     # One download at a time bounds disk use. A long queue falls back to the official link.
     if not lock.acquire(timeout=SECONDS):

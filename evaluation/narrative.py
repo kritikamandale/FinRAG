@@ -5,6 +5,7 @@ import hashlib
 import os
 import re
 import time
+import unicodedata
 
 import pypdfium2 as pdf
 from dotenv import load_dotenv
@@ -15,7 +16,8 @@ from finrag.research import ask, source
 
 
 def norm(t):
-    return re.sub("[^a-z0-9]", "", t.lower())
+    # NFKC turns printed ligatures such as "ﬃ" into plain letters.
+    return re.sub("[^a-z0-9]", "", unicodedata.normalize("NFKC", t).lower())
 
 
 def page_text(key, page):
@@ -28,32 +30,22 @@ def page_text(key, page):
         return norm(result)
 
 
-def run(cloud=False, blind=False, final=False):
+SETS = {  # Question file, result prefix and fiscal year. Fresh sets name the report themselves.
+    "gold": ("narrative_gold", "narrative", "-2026"),
+    "blind": ("narrative_blind", "blind", "-2025"),
+    "final": ("narrative_final", "final", "-2024"),
+    "fresh": ("narrative_fresh", "fresh", ""),
+    "fresh2": ("narrative_fresh2", "fresh2", ""),
+}
+
+
+def run(cloud=False, name="gold"):
     load_dotenv(ROOT / ".env")
-    gold = (
-        ROOT
-        / "evaluation"
-        / (
-            "narrative_final.json"
-            if final
-            else "narrative_blind.json"
-            if blind
-            else "narrative_gold.json"
-        )
-    )
+    questions, prefix, year = SETS[name]
+    gold = ROOT / "evaluation" / f"{questions}.json"
     cases = read(gold)
     mode = "gemini" if cloud else "local"
-    path = (
-        ROOT
-        / "evaluation"
-        / (
-            f"final_{mode}.json"
-            if final
-            else f"blind_{mode}.json"
-            if blind
-            else f"narrative_{mode}.json"
-        )
-    )
+    path = ROOT / "evaluation" / f"{prefix}_{mode}.json"
     results = []
     fingerprint = hashlib.sha256(
         (
@@ -64,8 +56,8 @@ def run(cloud=False, blind=False, final=False):
     ).hexdigest()
     cache = read(path) if path.exists() and cloud else []
     for issuer, page, q, required in cases:
-        key = issuer + ("-2024" if final else "-2025" if blind else "-2026")
-        reference = page_text(key, page)
+        key = issuer + year
+        reference = page_text(key, page) if page else ""
         assert all(norm(c) in reference for c in required), (
             key,
             page,
@@ -110,7 +102,7 @@ def run(cloud=False, blind=False, final=False):
                 pages=[s["page"] for s in hits],
                 matched=matched,
                 required=required,
-                passed=len(matched) == len(required),
+                passed=len(matched) == len(required) if page else not hits,
                 abstained=not hits,
                 quotes=[s["text"] for s in hits] if cloud else [],
             )
@@ -132,7 +124,6 @@ def run(cloud=False, blind=False, final=False):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--gemini", action="store_true")
-    cli.add_argument("--blind", action="store_true")
-    cli.add_argument("--final", action="store_true")
+    cli.add_argument("--set", choices=SETS, default="gold", dest="name")
     args = cli.parse_args()
-    run(args.gemini, args.blind, args.final)
+    run(args.gemini, args.name)

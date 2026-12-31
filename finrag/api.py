@@ -1,70 +1,171 @@
-"""Authenticated REST and SSE interface for FinRAG."""
+"""Authenticated REST and SSE interface for FinRAG. It needs no web page of its own."""
 
 import base64
 import hashlib
 import json
 import os
-import re
+from contextlib import asynccontextmanager
 from functools import lru_cache
+from typing import Annotated, Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
+from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import access, conversation, filings
-from .paints import ROOT, stamp
+from .encoder import MODEL
+from .paints import NAMES, ROOT, stamp
 from .provider import ProviderError
 from .research import BASE, URLS, catalog as load_catalog, read, source
 from .research import ask as research
 
 load_dotenv(ROOT / ".env")
-app = FastAPI(title="FinRAG", version="3.0", docs_url=None, redoc_url=None, openapi_url=None)
-UI = ROOT / "ui"  # Present only in a deployment bundle. Local use runs Next.js separately.
+
+ABOUT = """
+Answers questions about the annual reports of seven listed Indian paint companies, FY2022 to FY2026.
+Figures are copied or calculated from the filings with page citations. A question that the
+evidence cannot support gets an explanation instead of a figure.
+
+**Sign in.** Send your login key in the `X-API-Key` header, or as `Authorization: Bearer <key>`.
+Choose **Authorize** on this page to try the endpoints. Browser apps can use `POST /api/session` instead.
+
+**Follow-ups.** Return the `context` of an answer with the next question, for example "What about FY2026?".
+"""
+SWAGGER = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/"
+START = "SwaggerUIBundle({url: 'openapi.json', dom_id: '#docs', deepLinking: true, persistAuthorization: false})"
+DOCS_PAGE = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinRAG API</title>
+<link rel="stylesheet" href="{SWAGGER}swagger-ui.css" crossorigin="anonymous"
+ integrity="sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc">
+</head>
+<body>
+<div id="docs"></div>
+<noscript>This page needs JavaScript. The same description is at openapi.json.</noscript>
+<script src="{SWAGGER}swagger-ui-bundle.js" crossorigin="anonymous"
+ integrity="sha384-fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+"></script>
+<script>{START}</script>
+</body>
+</html>
+"""
 
 
-def ui_headers():
-    """Allow only this page's own scripts. Next.js inlines its boot data, so hash those blocks."""
-    scripts = {
-        base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
-        for page in UI.rglob("*.html")
-        for body in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page.read_text(encoding="utf8"), re.S)
-    }
-    # Hugging Face shows a Space inside its own site. Nothing else may frame the page.
-    frames = "'self' https://huggingface.co" if os.getenv("SPACE_HOST") else "'none'"
-    policy = (
-        "default-src 'self'; script-src 'self' "
-        + " ".join(f"'sha256-{s}'" for s in sorted(scripts))
-        + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; "
-        f"base-uri 'none'; form-action 'self'; frame-ancestors {frames}"
-    )
-    return [(b"content-security-policy", policy.encode()), (b"referrer-policy", b"same-origin")]
+def documented():
+    return os.getenv("FINRAG_DOCS", "1") != "0"
+
+
+def public_paths():
+    """Pages that need no account, with their own security headers."""
+    paths = {"/health": [], "/ready": [], "/": []}
+    if documented():
+        inline = base64.b64encode(hashlib.sha256(START.encode()).digest()).decode()
+        # Hugging Face shows a Space inside its own site. Nothing else may frame the page.
+        frames = "'self' https://huggingface.co" if os.getenv("SPACE_HOST") else "'none'"
+        policy = (
+            f"default-src 'none'; script-src 'sha256-{inline}' {SWAGGER}; style-src 'unsafe-inline' {SWAGGER}; "
+            f"img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors {frames}"
+        )
+        paths["/openapi.json"] = []
+        paths["/docs"] = [(b"content-security-policy", policy.encode()), (b"referrer-policy", b"same-origin")]
+    return paths
+
+
+@asynccontextmanager
+async def lifespan(_):
+    state = readiness()
+    access.log.info("finrag ready=%s reports=%d", state["ready"], state["reports"])
+    yield
+
+
+app = FastAPI(
+    title="FinRAG",
+    version="4.0",
+    description=ABOUT,
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url="/openapi.json" if documented() else None,
+)
+# The Guard checks the key. This only describes it in the API documentation.
+KEY = [Depends(APIKeyHeader(name="X-API-Key", auto_error=False, description="Your FinRAG login key"))]
 
 
 def hosts():
-    """Exact hostnames only. The supported hosts announce theirs in the environment."""
+    """Exact hostnames only. Hugging Face announces the Space's own in SPACE_HOST."""
     names = ["localhost", "127.0.0.1", "testserver"]
-    for variable in ("FINRAG_ALLOWED_HOSTS", "SPACE_HOST", "RAILWAY_PUBLIC_DOMAIN", "RENDER_EXTERNAL_HOSTNAME"):
+    for variable in ("FINRAG_ALLOWED_HOSTS", "SPACE_HOST"):
         names += [h.strip() for h in os.getenv(variable, "").split(",")]
-    if os.getenv("RAILWAY_PROJECT_ID"):
-        names.append("healthcheck.railway.app")
     return [h for h in names if h and "*" not in h]
+
+
+def origins():
+    """Web apps on other sites that may call the API with a key. Exact https origins only."""
+    values = (o.strip().rstrip("/") for o in os.getenv("FINRAG_CORS_ORIGINS", "").split(","))
+    return [o for o in values if o.startswith(("https://", "http://localhost", "http://127.0.0.1")) and "*" not in o]
 
 
 app.add_middleware(
     access.Guard,
-    ui_headers=ui_headers() if (UI / "index.html").is_file() else None,
+    public=public_paths(),
     official={f"/api/reports/{key}/pdf": url for key, url in URLS.items()},
 )
+if origins():
+    # No cookies across sites. Those callers send an API key.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins(),
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-API-Key", "X-Finrag"],
+        expose_headers=["Retry-After", "X-Request-Id"],
+    )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts())
 
 
-@app.get("/health")
+@app.get("/", include_in_schema=False)
+def home():
+    if documented():
+        return RedirectResponse("docs", 307)
+    return {"name": "FinRAG", "version": app.version}
+
+
+if documented():
+
+    @app.get("/docs", include_in_schema=False)
+    def docs():
+        return HTMLResponse(DOCS_PAGE)
+
+
+@app.get("/health", tags=["Status"], summary="The process is running")
 def health():
     return {"status": "ok"}
+
+
+def readiness():
+    """Whether the evidence and the embedding model are in place. Reads no file contents."""
+    folders = dict(chunks=".json", facts=".json", text=".json", embeddings=".npy")
+
+    def present(key):
+        paths = [BASE / folder / (key + suffix) for folder, suffix in folders.items()]
+        return all(p.is_file() or p.with_name(p.name + ".gz").is_file() for p in paths)
+
+    count = sum(map(present, URLS)) if (BASE / "catalog.json").is_file() else 0
+    model = (MODEL / "model_quantized.onnx").is_file() and (MODEL / "tokenizer.json").is_file()
+    return dict(ready=count == len(URLS) and model, reports=count, model=model)
+
+
+@app.get("/ready", tags=["Status"], summary="The evidence and model files are in place")
+def ready(response: Response):
+    state = readiness()
+    response.status_code = 200 if state["ready"] else 503
+    return state
 
 
 def lookup(key):
@@ -86,12 +187,12 @@ async def invalid_request(request, exc):
     )
 
 
-@app.post("/api/session")
+@app.post("/api/session", tags=["Browser session"], summary="Sign in with a cookie")
 def session(body: Login, response: Response):
     return access.login(body.username, body.key, response)
 
 
-@app.delete("/api/session")
+@app.delete("/api/session", tags=["Browser session"], summary="Sign out")
 def logout(request: Request, response: Response):
     with access.mutex:
         access.sessions.pop(access.digest(request.cookies.get(access.COOKIE, "")), None)
@@ -105,7 +206,7 @@ def _chunk_meta(key, modified):
     return data["sha256"], len(data["rows"])
 
 
-@app.get("/api/reports")
+@app.get("/api/reports", tags=["Reports"], summary="List the covered annual reports", dependencies=KEY)
 def reports():
     available = []
     unavailable = 0
@@ -140,7 +241,13 @@ def reports():
     )
 
 
-@app.get("/api/reports/{key}/pdf")
+@app.get(
+    "/api/reports/{key}/pdf",
+    tags=["Reports"],
+    summary="Open the official report PDF",
+    dependencies=KEY,
+    response_class=FileResponse,
+)
 def pdf(key: str):
     lookup(key)
     try:
@@ -170,6 +277,52 @@ class Question(BaseModel):
     context: conversation.Scope | None = None
 
 
+LATEST = [f"{issuer}-2026" for issuer in NAMES]
+
+
+class Query(BaseModel):
+    question: str = Field(min_length=1, max_length=900, examples=["Berger EBITDA growth in FY2025"])
+    reports: list[Annotated[str, Field(max_length=40)]] = Field(
+        default=LATEST,
+        min_length=1,
+        max_length=35,
+        description="Report keys such as asian-2025. Companies and years named in the question take precedence.",
+    )
+    cloud: bool = Field(False, description="Let Gemini pick the exact quotation. Figures never use it.")
+    context: conversation.Scope | None = Field(None, description="The context of the previous answer, for follow-ups.")
+
+
+class Citation(BaseModel):
+    report: str
+    company: str
+    page: int = Field(description="PDF page number")
+    section: str | None = None
+    basis: str
+    text: str = Field(description="Exact text from the filing")
+    url: str = Field(description="The page in the official PDF")
+
+
+class Figure(BaseModel):
+    report: str
+    metric: str
+    value: str = Field(description="Exact decimal as text")
+    unit: str
+    basis: str
+    formula: str | None = None
+    definition: str | None = None
+    citations: list[Citation]
+
+
+class Answer(BaseModel):
+    status: Literal["answered", "abstained"]
+    kind: str = Field(description="row for figures, passage for excerpts, mixed for both, none for no answer")
+    answer: str
+    figures: list[Figure]
+    citations: list[Citation]
+    missing: list[str]
+    context: conversation.Scope | None = None
+
+
 def record(kind):
     with access.mutex:
         access.counts[kind] += 1
@@ -180,52 +333,109 @@ def event(kind, value):
     return f"event: {kind}\ndata: {json.dumps(value)}\n\n"
 
 
-@app.post("/api/ask")
-def ask(body: Question, x_finrag: str = Header()):
-    if x_finrag != "1":
-        raise HTTPException(403)
-    keys = [body.report, *body.compare]
+def prepare(text, keys, context, cloud):
+    """Validate a request and resolve a follow-up. Raises HTTPException only."""
     for key in keys:
         lookup(key)
     if len(set(keys)) != len(keys):
         raise HTTPException(422, "Choose distinct reports.")
-    if not body.question.strip():
+    if not text.strip():
         raise HTTPException(422, "Enter a question.")
-
     try:
-        question, keys = conversation.resolve(body.question, keys, body.context)
+        question, keys = conversation.resolve(text, keys, context)
     except ValueError:
-        raise HTTPException(
-            422, "Invalid research context. Start a new chat."
-        ) from None
-    if body.cloud:
+        raise HTTPException(422, "Invalid research context. Start a new chat.") from None
+    if cloud:
         access.consume(access.owner.get(), "Cloud minute", 10)
         access.consume(access.owner.get(), "Cloud daily", 100, 86400)
+    return question, keys
+
+
+class Failure(Exception):
+    def __init__(self, status, detail):
+        self.status, self.detail = status, detail
+
+
+def respond(question, keys, cloud):
+    """Answer once. Every failure becomes a safe message without internal details."""
+    try:
+        result = research(question, keys, cloud)
+        result["context"] = conversation.scope_for(question, keys, result)
+    except ProviderError as exc:
+        record("provider_failure")
+        raise Failure(429 if exc.code == 429 else 502, str(exc)) from None
+    except ValueError:
+        record("invalid")
+        raise Failure(422, "Check the question and model configuration.") from None
+    except Exception as exc:
+        access.log.warning("finrag internal_failure type=%s", type(exc).__name__)
+        record("internal_failure")
+        raise Failure(500, "The answer could not be verified. Retry or use another report.") from None
+    record("answered" if any(s["cited"] for s in result["sources"]) else "abstained")
+    return result
+
+
+def citation(row):
+    return dict(
+        report=row["report"],
+        company=row["company"],
+        page=row["page"],
+        section=row.get("section"),
+        basis=row["basis"],
+        text=row["text"],
+        url=f"{URLS[row['report']]}#page={row['page']}",
+    )
+
+
+def distinct(rows):
+    return list({(c["report"], c["page"], c["text"]): c for c in map(citation, rows)}.values())
+
+
+@app.post(
+    "/api/query",
+    tags=["Questions"],
+    summary="Ask a question and get one JSON answer",
+    dependencies=KEY,
+    response_model=Answer,
+)
+def query(body: Query):
+    question, keys = prepare(body.question, body.reports, body.context, body.cloud)
+    try:
+        result = respond(question, keys, body.cloud)
+    except Failure as failure:
+        raise HTTPException(failure.status, failure.detail) from None
+    fields = ("report", "metric", "value", "unit", "basis", "formula")
+    return dict(
+        status="answered" if result["sources"] else "abstained",
+        kind=result["kind"],
+        answer=result["answer"],
+        figures=[
+            dict({k: r[k] for k in fields}, definition=r.get("definition"), citations=distinct(r["inputs"]))
+            for r in result["results"]
+        ],
+        citations=distinct(result["sources"]),
+        missing=result["missing"],
+        context=result["context"],
+    )
+
+
+@app.post(
+    "/api/ask",
+    tags=["Questions"],
+    summary="Ask a question over server-sent events",
+    dependencies=KEY,
+    response_class=StreamingResponse,
+    responses={200: {"content": {"text/event-stream": {}}, "description": "status, then answer or failure"}},
+)
+def ask(body: Question):
+    question, keys = prepare(body.question, [body.report, *body.compare], body.context, body.cloud)
 
     def stream():
+        yield event("status", "Searching the report")
         try:
-            yield event("status", "Searching the report")
-            result = research(question, keys, body.cloud)
-            result["context"] = conversation.scope_for(question, keys, result)
-            record(
-                "answered"
-                if any(s["cited"] for s in result["sources"])
-                else "abstained"
-            )
-            yield event("answer", result)
-        except ProviderError as exc:
-            record("provider_failure")
-            yield event("failure", str(exc))
-        except ValueError:
-            record("invalid")
-            yield event("failure", "Check the question and model configuration.")
-        except Exception as exc:
-            access.log.warning("finrag internal_failure type=%s", type(exc).__name__)
-            record("internal_failure")
-            yield event(
-                "failure",
-                "The answer could not be verified. Retry or use another report.",
-            )
+            yield event("answer", respond(question, keys, body.cloud))
+        except Failure as failure:
+            yield event("failure", failure.detail)
 
     return StreamingResponse(
         stream(),
@@ -234,12 +444,7 @@ def ask(body: Question, x_finrag: str = Header()):
     )
 
 
-@app.get("/api/benchmark")
+@app.get("/api/benchmark", tags=["Reports"], summary="Results of the regression evaluation", dependencies=KEY)
 def benchmark():
     path = ROOT / "evaluation/results.json"
     return read(path) if path.exists() else []
-
-
-if (UI / "index.html").is_file():
-    # Mounted last, so API routes always win.
-    app.mount("/", StaticFiles(directory=UI, html=True))
