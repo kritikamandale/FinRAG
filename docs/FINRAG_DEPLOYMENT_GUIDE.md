@@ -1,6 +1,6 @@
 # Deploy FinRAG on Hugging Face
 
-Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The Space has not been created yet, because that needs your sign-in.** The same files were run on Linux with a stand-in for the ZeroGPU service, and the live check passed against a local copy, before and after a restart.
+Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The private Space `Critika/finrag` has been running since 1 January 2027** at https://critika-finrag.hf.space.
 
 ## Why a Gradio Space on ZeroGPU
 
@@ -11,7 +11,7 @@ Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The Sp
 | Static Space | Free, but it cannot run Python on a server |
 | Community grant | Must be requested and approved, so it is no basis for a plan |
 
-`space/app.py` starts the normal FastAPI app and mounts Gradio beside it. FinRAG needs no GPU, so it never requests one and uses none of the daily GPU quota. Older versions of the `spaces` package refused to start without a GPU function. Version 0.53, which is required here, does not.
+`space/app.py` starts the normal FastAPI app and mounts Gradio beside it. FinRAG needs no GPU, so it never requests one and uses none of the daily GPU quota. Older versions of the `spaces` package refused to start without a GPU function. Version 0.52 and later do not. Hugging Face's builder installs its own exact version (0.52.1 on 1 January 2027), so `space/requirements.txt` only sets a range.
 
 Hugging Face does not say whether it welcomes CPU-only apps on ZeroGPU. It could change its free offer.
 
@@ -42,7 +42,7 @@ python -m scripts.deploy_space --visibility private
 | `public` | Any program with a FinRAG key can call the API. Everyone can read the uploaded code and report data |
 | `private` | Only you can read it. Callers also need a Hugging Face token of an account with access |
 
-Add `--gemini` to store the Gemini key from `.env` as a secret. Every user then spends your quota. **Replace the key first**, as described in the [security report](BACKEND_AUDIT_AND_REMEDIATION.md), because the current one is in an old backup.
+Add `--gemini` to store the Gemini key from `.env` as a secret. Every user then spends your quota. Run the command without it to leave the stored key unchanged.
 
 The script creates the Space on the free `zero-a10g` hardware, stores the secrets, uploads the files and follows the build. It stops if the Space reports any other hardware. Paid hardware also needs a payment method and prepaid credits, so do not add them.
 
@@ -53,6 +53,22 @@ python -m scripts.deploy_space --check C:\path\key.txt --restart
 ```
 
 This checks health, readiness, sign-in, a figure with its page, a follow-up, a quotation with its page, a false premise and an unsupported year. It then restarts the Space and checks again.
+
+## Live test
+
+Measured on 1 January 2027 against the running Space.
+
+| Test | Result |
+|---|---|
+| Live check with 11 requirements | 11 of 11, before and after a restart |
+| Figures, a random sample of 140 questions, 20 of them unsupported | 140 of 140 correct, with the right page or a refusal |
+| Commentary, the 24 questions of the last set | Same pages as the local run in all 24 |
+| Gemini, 5 questions | 4 quotations from the expected page, 1 refusal although the report has an answer |
+| Requests without a Hugging Face token | 404, even with a FinRAG key |
+| Answer time seen by the client | Median 0.9 s. One request took 16 s on the network |
+| Time on the server | Median 0.02 s for figures and local commentary together |
+
+The temporary test login was removed afterwards, and its key is refused.
 
 ## Settings of the Space
 
@@ -69,7 +85,7 @@ Hugging Face sets `SPACE_HOST` itself, and FinRAG accepts only that hostname.
 
 ## Behaviour
 
-- Free Spaces [go to sleep](https://huggingface.co/docs/hub/spaces-gpus) when nobody uses them for a while. The next request wakes them and has to wait for the start.
+- The Space [goes to sleep](https://huggingface.co/docs/hub/spaces-gpus) after 48 hours without use. The next request wakes them and has to wait for the start.
 - The disk is temporary. Everything the engine needs is uploaded with it, so a restart loses only sessions and rate limits.
 - To update, run steps 3 and 4 again. To go back, use the commit history of the Space.
 - To remove a user, delete the file in `data/accounts` and deploy again.
@@ -80,6 +96,7 @@ Hugging Face sets `SPACE_HOST` itself, and FinRAG accepts only that hostname.
 |---|---|
 | Hugging Face refused to create the Space (402 or 403) | The account is not eligible, or already has two ZeroGPU Spaces. Nothing was charged |
 | BUILD_ERROR | The script prints the end of the build log. Usually a package version. Keep pydantic at 2.12 or older |
+| Conflict about `spaces` in the build log | Hugging Face installs its own exact version. Widen the range in `space/requirements.txt` |
 | No @spaces.GPU function detected | An older `spaces` package was installed. Check `space/requirements.txt` |
 | 400 Invalid host header | The address is not in `SPACE_HOST`. Add it to `FINRAG_ALLOWED_HOSTS` |
 

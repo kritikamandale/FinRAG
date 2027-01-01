@@ -56,5 +56,5 @@ uvicorn==0.58.0
 websockets==17.4
 xxhash==4.1.0
 zstandard==0.26.0
-# 0.53 is the first tested version that starts a ZeroGPU Space without a GPU function.
-spaces>=0.53,<1
+# Hugging Face installs its own exact version. 0.52 and later start a ZeroGPU Space without a GPU function.
+spaces>=0.52,<1

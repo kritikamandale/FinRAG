@@ -49,10 +49,10 @@ FinRAG is one Python process. FastAPI serves the endpoints. A closed grammar tur
 | 10 | Medium | Correct Gemini quotations were dropped when the PDF broke the line elsewhere | Spaces and line breaks may differ |
 | 11 | Medium | Many open questions were refused because they held no word from a fixed list | Every open question is searched |
 | 12 | Medium | The right passage often ranked fourth | Words close together count more |
-| 13 | High | The Gemini key in use lies in an old backup | A copy without credentials was made. **The key must be replaced by you** |
+| 13 | High | The Gemini key in use lies in an old backup | A copy without credentials was made. A new key is in use since 1 January 2027. **The old one must be deleted at Google** |
 
 ## Open points
 
-- The Space has not been created. It needs a sign-in to Hugging Face. See the [deployment guide](FINRAG_DEPLOYMENT_GUIDE.md).
+- The private Space runs and passed its [live test](FINRAG_DEPLOYMENT_GUIDE.md#live-test) on 1 January 2027. Its memory use on Hugging Face was not measured.
 - No qualified financial analyst has reviewed the answers.
 - Commentary search is the weakest part. See the [accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).

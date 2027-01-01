@@ -9,9 +9,9 @@
 | Phase 5G, 5I and final 5K defects | Resolved in this code |
 | Automated tests | 254 passed on Windows, plus one that passed on Linux, where ZeroGPU runs |
 | Financial figures against the PDFs | 2,778 of 2,778 equal |
-| Hosting | Prepared for one Hugging Face Space, Gradio on the free ZeroGPU tier |
+| Hosting | One private Hugging Face Space, Gradio on the free ZeroGPU tier |
 | Commentary | 119 of 130 strict cases locally, 118 with live Gemini |
-| Live deployment | **Not done.** It needs your sign-in to Hugging Face |
+| Live deployment | Running since 1 January 2027. See the [live test](FINRAG_DEPLOYMENT_GUIDE.md#live-test) |
 | Analyst review | **Not done** |
 
 ## Phase 5 defects
@@ -87,7 +87,9 @@ Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_A
 
 ### Replace the Gemini key
 
-This needs your Google login.
+A new key has been in `.env` and in the Space since 1 January 2027. It is not in any backup. The old key must still be deleted at Google (step 3), because it lies in `snapshot.zip`.
+
+The steps need your Google login.
 
 1. Create a new key at https://aistudio.google.com/apikey.
 2. Put it into `.env` as `GEMINI_API_KEY`. Check it with `python -m finrag "Why did raw material costs change?" --reports berger-2026 --gemini`.

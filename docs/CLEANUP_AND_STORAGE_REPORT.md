@@ -64,7 +64,7 @@ Neither held data that is missing here. The other Vercel projects were not touch
 
 ## The first version of the project
 
-`backup/20261226-235313/snapshot.zip` (354 MB, 640 files) holds the earlier version with US companies. **It is still there and must not be shared, because it contains the current Gemini key.**
+`backup/20261226-235313/snapshot.zip` (354 MB, 640 files) holds the earlier version with US companies. **It is still there and must not be shared, because it contains the previous Gemini key.**
 
 `backup/us-version-20261226-clean.zip` (220 MB) is a copy without credentials.
 
@@ -78,7 +78,7 @@ Neither held data that is missing here. The other Vercel projects were not touch
 
 Every kept file was compared with the original by SHA-256, and with the inventory from 26 December. No credential was found in it, including inside Word files and nested archives. The compressed text inside the PDFs, which are published reports, was not searched.
 
-Delete the original only after you have replaced the Gemini key.
+Delete the original only after you have deleted the previous Gemini key at Google.
 
 ## Credentials in the backups
 
