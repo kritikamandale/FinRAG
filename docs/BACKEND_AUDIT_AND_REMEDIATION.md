@@ -83,7 +83,7 @@ Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_A
 
 - **No fixed release exists yet.** All versions up to 13.0.0 are affected, so moving to another version does not help. The fix is planned for 13.1.0, due on 2 January 2027.
 - **FinRAG cannot trigger it.** Neither FinRAG nor Gradio nor the other installed packages use `ImageMath`, and the API accepts no images.
-- **The update needs no change for the Space.** Pillow is not pinned there, and Gradio allows every version below 14. The next build after the release installs the fix. For development, change the line in `requirements.lock`.
+- **The Space needs one new line.** Hugging Face reuses installed packages while `space/requirements.txt` is unchanged, so a plain rebuild can keep the old version. After the release, add `pillow>=13.1.0,<14` there, build and deploy, and check the version in the build log. Gradio allows every version below 14. For development, change the line in `requirements.lock`.
 
 ### Replace the Gemini key
 
