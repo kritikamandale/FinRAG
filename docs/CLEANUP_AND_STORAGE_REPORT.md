@@ -64,9 +64,9 @@ Neither held data that is missing here. The other Vercel projects were not touch
 
 ## The first version of the project
 
-`backup/20261226-235313/snapshot.zip` (354 MB, 640 files) holds the earlier version with US companies. **It is still there and must not be shared, because it contains the previous Gemini key.**
+`backup/us-version-20261226-clean.zip` (220 MB) holds the earlier version with US companies, without credentials.
 
-`backup/us-version-20261226-clean.zip` (220 MB) is a copy without credentials.
+The original archive, `snapshot.zip` (354 MB, 640 files), contained an old account file and the previous Gemini key. It was deleted on 1 January 2027 with the owner's agreement, after Google refused the old key and the copy was checked again. Its file list remains in `backup/20261226-235313/inventory.json`.
 
 | Kept, 513 files | Left out, 127 files |
 |---|---|
@@ -78,14 +78,12 @@ Neither held data that is missing here. The other Vercel projects were not touch
 
 Every kept file was compared with the original by SHA-256, and with the inventory from 26 December. No credential was found in it, including inside Word files and nested archives. The compressed text inside the PDFs, which are published reports, was not searched.
 
-Delete the original only after you have deleted the previous Gemini key at Google.
-
 ## Credentials in the backups
 
 | Finding | Where | Assessment |
 |---|---|---|
-| Gemini API key, the one in use | `snapshot.zip`, file `.env` | **Replace it.** It never was in Git or in an upload |
-| Login record | `snapshot.zip`, `data/accounts` | SHA-256 of a random 256-bit key. The key cannot be recovered from it |
+| Previous Gemini API key | `snapshot.zip`, file `.env` | Replaced, and the archive is deleted. It never was in Git or in an upload |
+| Login record | `snapshot.zip`, `data/accounts` | Deleted with the archive. SHA-256 of a random 256-bit key. The key cannot be recovered from it |
 | Google Maps key | `cleanup-20261231.zip`, a saved web page | Public key of the Dulux India website, not yours. Removed from the archive |
 | Nine other matches | Old source code | Program code that only looks like a secret |
 
@@ -97,7 +95,7 @@ All 13 commits in the Git history were searched as well. They contain no key.
 |---|---:|
 | Original PDFs | 547 |
 | Python environment | 638 |
-| Backups | 600 |
+| Backups | 246 |
 | Page text, passages, embeddings and ledger | 90 |
 | Reference texts for the audit | 34 |
 | Models | 59 |

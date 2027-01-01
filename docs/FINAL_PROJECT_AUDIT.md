@@ -24,7 +24,7 @@ FinRAG is one Python process. FastAPI serves the endpoints. A closed grammar tur
 | Follow-ups keep the operation | **Wrong.** "And its percentage growth?" returned the plain amount |
 | An unknown word is refused | True for words, **wrong for numbers.** "PAT FY'25" returned FY2026 |
 | Ten modules are unused | True. All ten were removed |
-| 2.7 GB of old folders | 1.83 GB removed, 354 MB kept for your decision. The rest of the estimate was the data in use |
+| 2.7 GB of old folders | 1.83 GB removed, another 354 MB (`snapshot.zip`) removed on 1 January 2027. The rest of the estimate was the data in use |
 | Image of about 448 MB | It was an estimate. The Space is 576 MB, measured |
 | Hugging Face needs a paid plan | **Incomplete.** Docker Spaces do. A free account can run two Gradio Spaces on ZeroGPU |
 
@@ -49,7 +49,7 @@ FinRAG is one Python process. FastAPI serves the endpoints. A closed grammar tur
 | 10 | Medium | Correct Gemini quotations were dropped when the PDF broke the line elsewhere | Spaces and line breaks may differ |
 | 11 | Medium | Many open questions were refused because they held no word from a fixed list | Every open question is searched |
 | 12 | Medium | The right passage often ranked fourth | Words close together count more |
-| 13 | High | The Gemini key in use lies in an old backup | A copy without credentials was made. A new key is in use since 1 January 2027. **The old one must be deleted at Google** |
+| 13 | High | The Gemini key in use lies in an old backup | A copy without credentials was made. A new key is in use since 1 January 2027. The old one was deleted, and Google refuses it |
 
 ## Open points
 

@@ -69,7 +69,7 @@ Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_A
 | Known vulnerabilities in the installed packages | One, in Pillow 13.0.0. See below |
 | Code scan with bandit | Four medium notes: three downloads or calls to fixed https addresses, and listening on all interfaces, which a Space needs |
 | Secrets in tracked, new or uploaded files | None found, also not in the Git history. The bundle script refuses `.env` and account files |
-| Secrets in old backups | The Gemini key in use is in `snapshot.zip`. **It must be replaced.** See the [cleanup report](CLEANUP_AND_STORAGE_REPORT.md) |
+| Secrets in old backups | A Gemini key was in `snapshot.zip`. The key is replaced and the archive deleted. See the [cleanup report](CLEANUP_AND_STORAGE_REPORT.md) |
 | Sign-in | Every question needs a key. Keys are stored as digests. Wrong keys are limited to 60 a minute without blocking valid ones |
 | Uploads | The API has none |
 | Request limits | 16 KB, 900 characters, 180 requests a minute, six answers at once |
@@ -87,7 +87,7 @@ Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_A
 
 ### Replace the Gemini key
 
-A new key has been in `.env` and in the Space since 1 January 2027. It is not in any backup. The old key must still be deleted at Google (step 3), because it lies in `snapshot.zip`.
+A new key has been in `.env` and in the Space since 1 January 2027. It is not in any backup. The old key was deleted the same day, and Google refuses it. The archive that held it, `snapshot.zip`, is deleted too.
 
 The steps need your Google login.
 
