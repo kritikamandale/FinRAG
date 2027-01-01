@@ -26,31 +26,40 @@ This suits Hugging Face Spaces, whose disk is [not persistent](https://huggingfa
 
 Measured on Linux with Python 3.12 and the packages the Space installs. A Space can be slower.
 
-| Part of the Space | MB |
-|---|---:|
-| Python packages. Gradio 79, ONNX Runtime 73, FAISS 69, pandas 45 | 479 |
-| Models. Embeddings 34, reranker 23 | 58.6 |
-| Embeddings, one 384-number vector for each passage | 37.0 |
-| Passages, page text and ledger, packed | 19.3 |
-| Code, settings and evaluation results | 0.6 |
-| **Total** | **594** |
+| Part of the Space | Before, MB | Now, MB |
+|---|---:|---:|
+| Gradio and its packages, such as NumPy 53 and pandas 45 | 268 | 268 |
+| Packages that FinRAG adds, such as ONNX Runtime 73, FAISS 69, zstandard 23 | 195 | 195 |
+| Compiled Python files | 16 | 16 |
+| Models. Embeddings 34, answer check 23 | 58.6 | 58.6 |
+| Embeddings, one 384-number vector for each passage | 37.0 | 18.5 |
+| Passages, page text and ledger, packed | 19.3 | 19.3 |
+| Code, settings and evaluation results | 0.6 | 0.4 |
+| **Total** | **594** | **576** |
 
-| Measure | Result |
-|---|---:|
-| Start until ready | 7 to 11 s |
-| Loading and indexing all 35 reports | 0.5 s |
-| Memory after the start, and at most | 203 and 426 MB |
-| Figure question, p50 and p95 | 10 and 41 ms |
-| Commentary question, p50 and p95 | 110 and 205 ms |
-| First commentary question | 0.7 s |
-| One commentary question over 35 reports | 2.1 s |
-| Six requests at once, slowest | 0.4 s |
+| Measure | 12 CPUs | 2 CPUs |
+|---|---:|---:|
+| Start until ready | 5 s | 4 s |
+| Memory after the start | 201 MB | 201 MB |
+| Highest memory, all 35 reports in use | 440 MB | 441 MB |
+| Figure question, p50 and p95 | 12 and 38 ms | 10 and 47 ms |
+| Topic question, p50 and p95 | 62 and 113 ms | 153 and 269 ms |
+| Specific open question, p50 and p95 | 163 and 214 ms | 467 and 720 ms |
+| One question over 35 reports | 1.9 s | 2.2 s |
+| Six open questions at once, slowest | 0.7 s | 2.4 s |
 
-The earlier limit of 512 MB came from other hosts. Gradio and its packages add about 270 MB. A Space has [50 GB of temporary disk by default](https://huggingface.co/docs/hub/spaces-overview).
+### What was reduced, and what was not
+
+- **Vectors** are stored and searched in half precision. No commentary result changed.
+- **Memory** peaked at 484 MB when the answer check was added. It is 440 MB now, because models run one at a time and Linux returns freed memory. That is 14 MB more than before the check. Gradio and pandas alone need about 155 MB.
+- **Packages** could not be reduced safely. Hugging Face installs Gradio with all its packages itself. `zstandard` comes with LangChain.
+- **FAISS** is the one large package that could go. NumPy is built in as a replacement with practically the same results, and 69 MB would be saved. It stays because FAISS is a requirement of this project.
+
+A Space has [16 GB of memory and 50 GB of temporary disk by default](https://huggingface.co/docs/hub/spaces-overview), so neither value is near a limit. Hugging Face does not state whether ZeroGPU Spaces get the same.
 
 ## Model loading
 
-The embedding model loads with the first commentary question, and the reranker with the first question that uses it. Figure questions need neither. Nothing is downloaded at run time except PDFs.
+The embedding model and the answer check load with the first commentary question. Figure questions need neither. Nothing is downloaded at run time except PDFs. `/ready` reports whether both models are in place.
 
 ## Check and repair
 
@@ -69,7 +78,8 @@ This rebuilds only those artifacts. Unchanged reports are skipped. A changed PDF
 | Problem | What the engine does | Fix |
 |---|---|---|
 | A file is missing, cut off or edited | Uses no figure or quotation from it, and `/ready` reports missing files | `python -m scripts.refresh --apply`, then rebuild the deployment |
-| The model is missing | Commentary questions fail safely, figures still work | `python scripts/download_model.py` |
+| The embedding model is missing | Commentary questions fail safely, figures still work | `python scripts/download_model.py` |
+| The answer check is missing | Only questions with known topic words are searched, and false premises are caught less often | `python scripts/download_reranker.py` |
 | FAISS cannot load | Uses NumPy with the same results and logs `faiss_missing` | Reinstall `requirements.lock` |
 | Gemini is down | Reports it. Local answers are unaffected | Send `cloud: false` |
 | A bad release | | Upload the previous `dist/finrag`, or revert the commit in the Space's history |

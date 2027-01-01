@@ -12,6 +12,8 @@ from tokenizers import Tokenizer
 
 from scripts.download_reranker import DIR, FILES, valid
 
+from .encoder import inference
+
 
 def tokenize(text):
     return re.findall(r"[a-z0-9]{3,}", text.lower())
@@ -87,9 +89,18 @@ def neural(query, passages):
     inputs = dict(
         input_ids=ids, attention_mask=(ids != 0).astype(np.int64), token_type_ids=types
     )
-    return session.run(None, {v.name: inputs[v.name] for v in session.get_inputs()})[
-        0
-    ].reshape(-1)
+    with inference:
+        return session.run(None, {v.name: inputs[v.name] for v in session.get_inputs()})[0].reshape(-1)
+
+
+# Raw cross-encoder score. On 57 answerable questions the best sentence scored above -0.5, and on
+# questions with a false premise mostly below -2. See docs/FINANCIAL_ACCURACY_AUDIT.md.
+ANSWERS = -1.5
+
+
+def answers(query, passages):
+    """Whether any passage answers the question, not just shares its words. True without the model."""
+    return not model() or float(max(neural(query, passages))) >= ANSWERS
 
 
 def rerank(query, rows, terms, ranked, lexical, depth):

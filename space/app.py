@@ -4,7 +4,15 @@ A free account can run Gradio Spaces on ZeroGPU. Gradio starts the server there,
 the same FastAPI app as everywhere else. The engine runs on the CPU, so no GPU is requested.
 """
 
+import ctypes
 import os
+import sys
+
+if sys.platform == "linux":
+    # By default the C library keeps freed memory for every thread. Two pools, and return the rest.
+    libc = ctypes.CDLL(None)
+    for option, value in ((-8, 2), (-3, 131072), (-1, 131072)):
+        libc.mallopt(option, value)
 
 # Fixed for a small shared CPU. They must be set before NumPy, LangSmith and Gradio are imported.
 for name, value in dict(

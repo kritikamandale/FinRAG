@@ -1,6 +1,6 @@
 # Deploy FinRAG on Hugging Face
 
-Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The Space has not been created yet, because that needs your sign-in.** The same files were run on Linux with a stand-in for the ZeroGPU service.
+Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The Space has not been created yet, because that needs your sign-in.** The same files were run on Linux with a stand-in for the ZeroGPU service, and the live check passed against a local copy, before and after a restart.
 
 ## Why a Gradio Space on ZeroGPU
 
@@ -31,10 +31,10 @@ hf auth login
 python -m scripts.bundle
 ```
 
-4. Deploy. Choose who can see the Space.
+4. Deploy. The first Space is meant to be private.
 
 ```powershell
-python -m scripts.deploy_space --visibility public
+python -m scripts.deploy_space --visibility private
 ```
 
 | Visibility | Effect |
@@ -42,7 +42,7 @@ python -m scripts.deploy_space --visibility public
 | `public` | Any program with a FinRAG key can call the API. Everyone can read the uploaded code and report data |
 | `private` | Only you can read it. Callers also need a Hugging Face token of an account with access |
 
-Add `--gemini` to store the Gemini key from `.env` as a secret. Every user then spends your quota.
+Add `--gemini` to store the Gemini key from `.env` as a secret. Every user then spends your quota. **Replace the key first**, as described in the [security report](BACKEND_AUDIT_AND_REMEDIATION.md), because the current one is in an old backup.
 
 The script creates the Space on the free `zero-a10g` hardware, stores the secrets, uploads the files and follows the build. It stops if the Space reports any other hardware. Paid hardware also needs a payment method and prepaid credits, so do not add them.
 
@@ -52,7 +52,7 @@ The script creates the Space on the free `zero-a10g` hardware, stores the secret
 python -m scripts.deploy_space --check C:\path\key.txt --restart
 ```
 
-This checks health, readiness, sign-in, a figure with its page, a follow-up, a quotation and a refusal. It then restarts the Space and checks again.
+This checks health, readiness, sign-in, a figure with its page, a follow-up, a quotation with its page, a false premise and an unsupported year. It then restarts the Space and checks again.
 
 ## Settings of the Space
 

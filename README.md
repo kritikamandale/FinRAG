@@ -33,7 +33,8 @@ What it understands:
 | Absolute change, with a unit | How many lakh did revenue change in FY2025? |
 | Margin change in percentage points | Nerolac net profit margin percentage point change FY2026 |
 | Comparisons and trends | Compare Asian Paints and Berger revenue from FY2023 to FY2026 |
-| Commentary | What did management disclose about raw material prices? |
+| Topics | What did management disclose about raw material prices? |
+| Open questions | Why did demand for UV LED inks rise at Akzo Nobel in FY2025? |
 | Units | Asian Paints revenue FY2026 in billion |
 | Follow-ups | Add Berger. Only Berger. Switch to standalone. What about its rupee change? |
 
@@ -63,7 +64,7 @@ flowchart LR
 |---|---|
 | Ingestion | `paints` `ledger` `disclosures` `sectors` `paint_index` |
 | Embeddings and vector index | `encoder` (BGE-small ONNX, FAISS) |
-| Retrieval and ranking | `research` `ranking` (BM25, rank fusion, ONNX reranker) |
+| Retrieval and ranking | `research` `ranking` (BM25, rank fusion, ONNX answer check) |
 | Question understanding | `intent` `operations` `conversation` `glossary` |
 | Financial reasoning | `ratios` |
 | Language model | `provider` (Gemini, optional) |
@@ -110,7 +111,7 @@ Copy `.env.example` to `.env`. All settings are optional locally.
 python -m scripts.bundle
 ```
 
-This writes `dist/finrag`, a 115 MB folder for a Hugging Face Space. It runs on the free ZeroGPU tier as a Gradio Space, without using a GPU. Follow the [deployment guide](docs/FINRAG_DEPLOYMENT_GUIDE.md).
+This writes `dist/finrag`, a 97 MB folder for a Hugging Face Space. It runs on the free ZeroGPU tier as a Gradio Space, without using a GPU. Follow the [deployment guide](docs/FINRAG_DEPLOYMENT_GUIDE.md).
 
 ## Test
 
@@ -130,5 +131,5 @@ Results: [financial accuracy](docs/FINANCIAL_ACCURACY_AUDIT.md) · [project audi
 - Growth and changes use the comparative column of one filing. Companies sometimes restate that column, so it can differ from the figure published a year earlier. The answer says so.
 - Question parsing is rule based. Unusual wording may be refused.
 - Excerpts are real quotations, but they may not cover everything management said.
-- A commentary question about something a report never mentions is refused. If the words do occur, an unrelated excerpt is possible.
+- An open question is refused when no passage answers it. This is sometimes too cautious, and in rare cases a false premise slips through.
 - No qualified financial analyst has reviewed the results.

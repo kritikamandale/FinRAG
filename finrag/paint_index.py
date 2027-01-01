@@ -87,7 +87,7 @@ def build(key, model):
     vectors = np.empty((len(rows), 384), dtype="float32")
     vectors[order] = model.encode([keys[j] for j in order])
     assert np.allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-4)
-    np.save(matrix, vectors)
+    np.save(matrix, vectors.astype("float16"))
     save(
         manifest,
         dict(

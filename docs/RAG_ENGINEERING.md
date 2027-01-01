@@ -8,11 +8,11 @@ Figures use a closed grammar in `finrag/operations.py`. It gives each metric one
 
 ## 2. Retrieval
 
-Vectors are searched with an exact FAISS index, built from the stored matrix when a report is first read. `FINRAG_VECTOR_INDEX=numpy` uses NumPy with the same results.
+Vectors are searched exhaustively with FAISS in half precision. The index is built from the stored matrix when a report is first read. `FINRAG_VECTOR_INDEX=numpy` uses NumPy with the same results.
 
 The original retrieval path combines BGE, phrase signals, domain terms and section preferences. Set FINRAG_RANKING before launching the server or CLI. The default is baseline. The fusion option adds BM25 posting lists over the same filing, reciprocal rank fusion with k=60 over eligible dense, sparse and domain ranks, and a domain-score blend. The neural option reranks up to eight candidates per report with a CPU ONNX cross-encoder using up to 256 tokens per pair. Without weights neural mode falls back to fusion. The model installer verifies both file checksums. No existing embedding files are rewritten.
 
-Run `python scripts/download_reranker.py` to install [MiniLM](https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2/tree/a09144355adeed5f58c8ed011d209bf8ee5a1fec). Its small footprint allows it to run alongside BGE. Domain-specific ranking gains have not been established.
+Run `python scripts/download_reranker.py` to install the cross-encoder [MiniLM](https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2/tree/a09144355adeed5f58c8ed011d209bf8ee5a1fec). By default it only checks whether a passage answers the question. As a ranker it brought no gain.
 
 ## 3. Combined questions
 
@@ -24,11 +24,11 @@ Run `python -m evaluation.run` for 100 authenticated regression cases and `pytho
 
 | Mode | All required details | nDCG@3 | MRR | p95 ms |
 |---|---:|---:|---:|---:|
-| Baseline | 27/28 | .912 | .893 | 232 |
-| Fusion | 27/28 | .898 | .875 | 373 |
-| Neural | 27/28 | .902 | .881 | 794 |
+| Baseline | 27/28 | .938 | .929 | 526 |
+| Fusion | 27/28 | .925 | .911 | 586 |
+| Neural | 27/28 | .915 | .899 | 1,008 |
 
-The default retains the best ranked-page quality in this run. Precision@3 divides by three even with one labelled page. nDCG uses binary relevance over distinct pages. The separate quote_support diagnostic found contiguous normalized passage text in an independent PDFium page read at a mean rate of .679 across questions. It can miss differences in reading order or spread layout. This diagnostic is stricter than the ingestion-text verifier. Neither score establishes claim-level faithfulness. Repeat timing tests on the target machine before estimating throughput.
+The default retains the best ranked-page quality in this run. Precision@3 divides by three even with one labelled page. nDCG uses binary relevance over distinct pages. The separate quote_support diagnostic found contiguous normalized passage text in an independent PDFium page read at a mean rate of .655 across questions. It can miss differences in reading order or spread layout. This diagnostic is stricter than the ingestion-text verifier. Neither score establishes claim-level faithfulness. Repeat timing tests on the target machine before estimating throughput.
 
 ## 5. Conversation scope
 

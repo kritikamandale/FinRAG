@@ -3,6 +3,7 @@
 import logging
 import os
 from functools import lru_cache
+from threading import Lock
 
 import numpy as np
 import onnxruntime as ort
@@ -13,6 +14,8 @@ from .paints import ROOT
 
 ort.disable_telemetry_events()  # The library would otherwise report its own usage.
 MODEL = ROOT / "models"
+# One model run at a time. Parallel runs would each need their own working memory and share the same CPU.
+inference = Lock()
 PREFIX = "Represent this sentence for searching relevant passages: "
 
 
@@ -39,17 +42,19 @@ def faiss():
 def vector_index(matrix):
     """Exact inner-product index over one filing. FAISS when available, otherwise NumPy.
 
-    Both score every vector, so they return the same passages. The index is built from the
-    checked matrix when a filing is first read, which takes about two milliseconds and avoids
-    storing the same vectors a second time in an index file.
+    Both score every vector. Vectors are stored and searched in half precision, which halves the
+    files and the memory and moves a score by less than 0.0002. The index is built from the checked
+    matrix when a filing is first read, which takes a few milliseconds and avoids storing the same
+    vectors a second time in an index file.
     """
+    if matrix.ndim != 2 or matrix.dtype not in (np.float16, np.float32):
+        raise ValueError("Invalid embedding matrix")
     module = faiss()
     if module is None:
         return FlatIndex(matrix)
-    if matrix.ndim != 2 or matrix.dtype != np.float32:
-        raise ValueError("Invalid embedding matrix")
-    index = module.IndexFlatIP(matrix.shape[1])
-    index.add(np.ascontiguousarray(matrix))
+    kind = module.ScalarQuantizer.QT_fp16
+    index = module.IndexScalarQuantizer(matrix.shape[1], kind, module.METRIC_INNER_PRODUCT)
+    index.add(np.ascontiguousarray(matrix, dtype="float32"))
     return index
 
 
@@ -57,9 +62,7 @@ class FlatIndex:
     """Exhaustive inner-product search in NumPy, the same ranking as a flat FAISS index."""
 
     def __init__(self, matrix):
-        if matrix.ndim != 2 or matrix.dtype != np.float32:
-            raise ValueError("Invalid embedding matrix")
-        self.matrix = matrix
+        self.matrix = np.asarray(matrix, dtype="float32")
         self.ntotal, self.d = matrix.shape
 
     def search(self, queries, k):
@@ -102,7 +105,8 @@ class Encoder(Embeddings):
                 input_ids=ids, attention_mask=(ids != 0).astype(np.int64), token_type_ids=np.zeros_like(ids)
             )
             try:
-                vectors.append(self.session.run(None, inputs)[0][:, 0, :])
+                with inference:
+                    vectors.append(self.session.run(None, inputs)[0][:, 0, :])
             except Exception as exc:
                 raise ValueError("BGE inference failed. Check the local ONNX model.") from exc
         return normalize(np.ascontiguousarray(np.vstack(vectors), dtype="float32"))

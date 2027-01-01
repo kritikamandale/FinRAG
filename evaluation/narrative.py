@@ -36,6 +36,8 @@ SETS = {  # Question file, result prefix and fiscal year. Fresh sets name the re
     "final": ("narrative_final", "final", "-2024"),
     "fresh": ("narrative_fresh", "fresh", ""),
     "fresh2": ("narrative_fresh2", "fresh2", ""),
+    "fresh3": ("narrative_fresh3", "fresh3", ""),
+    "fresh4": ("narrative_fresh4", "fresh4", ""),
 }
 
 

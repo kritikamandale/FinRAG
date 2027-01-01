@@ -145,7 +145,7 @@ def size(path):
     return sum(f.stat().st_size for f in path.rglob("*") if f.is_file()) / 1e6
 
 
-def main(reranker=True, pdfs=False):
+def main(pdfs=False):
     if refresh.changes():
         raise SystemExit("Evidence is out of date. Run python -m scripts.refresh --apply first.")
     shutil.rmtree(OUT, ignore_errors=True)
@@ -165,8 +165,7 @@ def main(reranker=True, pdfs=False):
     files = [f"finrag/{name}.py" for name in CODE]
     files += ["scripts/download_reranker.py", "scripts/paints.json", "scripts/pinned.json"]
     files += ["evaluation/results.json", "models/model_quantized.onnx", "models/tokenizer.json"]
-    if reranker:
-        files += ["models/reranker/model_quantized.onnx", "models/reranker/tokenizer.json"]
+    files += ["models/reranker/model_quantized.onnx", "models/reranker/tokenizer.json"]
     for name in files:
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, OUT / name)
@@ -186,7 +185,6 @@ def main(reranker=True, pdfs=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--no-reranker", action="store_true", help="leave out the ONNX reranker (24 MB)")
     parser.add_argument("--pdfs", action="store_true", help="carry smaller copies of the 35 PDFs (286 MB)")
     args = parser.parse_args()
-    main(not args.no_reranker, args.pdfs)
+    main(args.pdfs)

@@ -45,10 +45,10 @@
 | Growth and change figures recomputed from the page | **1,952 / 1,952** | `evaluation/operations_pdf.json` |
 | Ledger rows found on their page | **3,478 / 3,478** | `evaluation/page_audit.json` |
 | Formula combinations with a result | **1,138 / 1,360** | `evaluation/coverage.json` |
-| Backend tests | **236** passed | `tests/` |
+| Backend tests | **254** passed | `tests/` |
 | API regression questions | **100 / 100** | `evaluation/results.json` |
-| Commentary questions, strict page test | **62 / 68** local, **59 / 68** live Gemini | `evaluation/*_local.json`, `evaluation/*_gemini.json` |
-| Peak memory on Linux | **426 MB** | `docs/STORAGE_AND_RECOVERY.md` |
+| Commentary questions, strict page test | **119 / 130** local, **118 / 130** live Gemini | `evaluation/*_local.json`, `evaluation/*_gemini.json` |
+| Peak memory on Linux | **440 MB** | `docs/STORAGE_AND_RECOVERY.md` |
 
 *Explicitly not claimed:* 100% general accuracy, review by a financial analyst, multi-user load-test scalability, real-time market data, or enterprise compliance.
 
@@ -62,7 +62,7 @@
 ### Three Achievement-Focused Bullet Points
 - Built a backend financial RAG engine over **35 official annual reports (7 Indian Paints & Coatings issuers, 24,112 chunks, 9,077 pages)** using FastAPI, LangChain LCEL, BGE-small ONNX embeddings, and exact FAISS vector search, separating deterministic `Decimal` statement calculations from hybrid narrative retrieval with verbatim PDF page citations.
 - Eliminated cross-year, reporting-basis, and extraction defects by implementing clause-level issuer-year pairing, basis-compatibility filtering across split report chunks, and regex fixes for wrapped/comma-delimited financial lines—verified by an independent PDF audit in which **2,778 of 2,778** figures matched.
-- Achieved **100/100** on authenticated API regression checks (`MRR=1.0`, `citation_completeness=1.0`), backed by **236** pytest tests, and packaged the FastAPI service for the free Hugging Face ZeroGPU tier with a thin Gradio adapter.
+- Achieved **100/100** on authenticated API regression checks (`MRR=1.0`, `citation_completeness=1.0`), backed by **254** pytest tests, and packaged the FastAPI service for the free Hugging Face ZeroGPU tier with a thin Gradio adapter.
 
 ### LinkedIn / Portfolio Project Description
 FinRAG is an industry-specific financial research assistant built for analyzing seven Indian Paints & Coatings companies (Asian Paints, Berger Paints, Kansai Nerolac, Indigo Paints, Akzo Nobel India / JSW Dulux, Shalimar Paints, and Sirca Paints) across 35 pinned annual reports (FY2022–FY2026). Unlike generic PDF chatbots, it routes quantitative questions through a deterministic `Decimal` ledger and ratio engine—enforcing consolidated vs. standalone isolation, exact issuer-year pairing, and unit checks—while sending open explanatory questions to a hybrid semantic/lexical retrieval pipeline (BGE-small ONNX, exact vector search, BM25/RRF, optional MiniLM reranker, and optional Gemini structured quote selection) that verifies every cited excerpt against the source PDF page. Tested with backend tests, 100 authenticated API regression cases, 1,518 reviewed question cases, and 2,778 figures checked against the PDFs with a second PDF reader.

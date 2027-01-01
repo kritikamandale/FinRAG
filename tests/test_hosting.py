@@ -146,7 +146,7 @@ def test_faiss_and_numpy_return_the_same_passages(monkeypatch):
         queries = matrix[::97][:12]
         encoder.faiss.cache_clear()
         built = encoder.vector_index(matrix)
-        assert type(built).__name__ == "IndexFlatIP" and (built.ntotal, built.d) == matrix.shape
+        assert type(built).__name__ == "IndexScalarQuantizer" and (built.ntotal, built.d) == matrix.shape
         scores, ids = built.search(queries, 20)
         exact_scores, exact_ids = FlatIndex(matrix).search(queries, 20)
         assert np.allclose(scores, exact_scores, atol=1e-5)

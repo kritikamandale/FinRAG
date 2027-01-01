@@ -157,7 +157,9 @@ def readiness():
         return all(p.is_file() or p.with_name(p.name + ".gz").is_file() for p in paths)
 
     count = sum(map(present, URLS)) if (BASE / "catalog.json").is_file() else 0
-    model = (MODEL / "model_quantized.onnx").is_file() and (MODEL / "tokenizer.json").is_file()
+    # The second model checks whether a passage answers the question.
+    files = [folder / name for folder in (MODEL, MODEL / "reranker") for name in ("model_quantized.onnx", "tokenizer.json")]
+    model = all(f.is_file() for f in files)
     return dict(ready=count == len(URLS) and model, reports=count, model=model)
 
 

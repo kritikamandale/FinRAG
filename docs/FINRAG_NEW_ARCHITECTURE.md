@@ -42,8 +42,8 @@ sequenceDiagram
 | Report register and page text | `paints` | Only pinned PDFs are read. Reads and hashes also work on packed files |
 | Statement rows | `ledger`, `disclosures` | Current and comparative columns with page, basis and unit |
 | Passages | `paint_index`, `sectors` | Split by page and section, never across pages |
-| Embeddings and vector index | `encoder` | BGE-small-en-v1.5 on ONNX Runtime. FAISS `IndexFlatIP`, or NumPy |
-| Ranking | `ranking` | Default blend, BM25 with rank fusion, or an ONNX cross-encoder |
+| Embeddings and vector index | `encoder` | BGE-small-en-v1.5 on ONNX Runtime. FAISS exhaustive search in half precision, or NumPy |
+| Ranking | `ranking` | Default blend or BM25 with rank fusion. An ONNX cross-encoder checks whether a passage answers the question |
 | Wording to figures | `operations` | Closed grammar. No arithmetic and no data access |
 | Pipeline | `research` | Plan, retrieve, validate, compute, write, verify |
 | Follow-ups | `conversation` | Applies a fragment to the previous scope, which the client holds |
@@ -72,6 +72,7 @@ flowchart LR
 
 - **Figures never come from a language model.** Gemini can only choose a quotation, and a quotation that is not word for word in the passage is dropped.
 - **Every metric gets exactly one operation**: level, percentage growth, absolute change or percentage points. A word the grammar does not know stops the figure route.
-- **The vector index is built when a report is first read.** One report has under 1,500 vectors, so this takes about two milliseconds. An index file would only store the same vectors twice.
+- **The vector index is built when a report is first read.** One report has under 1,500 vectors, so this takes a few milliseconds. An index file would only store the same vectors twice.
+- **A passage must answer the question, not just share its words.** "Why did the company acquire a cement plant?" is refused, although the report mentions acquisitions, cement and plants.
 - **Endpoints are ordinary functions that run in a thread pool.** The work is CPU-bound, so async code would block the event loop. Six answers can run at once.
 - **One worker.** Sessions and limits live in its memory.

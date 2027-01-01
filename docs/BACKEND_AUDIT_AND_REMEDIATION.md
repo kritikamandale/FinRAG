@@ -1,15 +1,16 @@
 # Backend audit and remediation
 
-31 December 2026, branch `slim-deploy`, not committed. This report covers the backend: the Phase 5 defects, the API, security and measurements. See also the [project audit](FINAL_PROJECT_AUDIT.md) and the [financial accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).
+31 December 2026, branch `slim-deploy`. This report covers the backend: the Phase 5 defects, the API, security and measurements. See also the [project audit](FINAL_PROJECT_AUDIT.md) and the [financial accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).
 
 ## Status
 
 | Area | Result |
 |---|---|
 | Phase 5G, 5I and final 5K defects | Resolved in this code |
-| Automated tests | 236 passed on Windows, plus one that passed on Linux, where ZeroGPU runs |
+| Automated tests | 254 passed on Windows, plus one that passed on Linux, where ZeroGPU runs |
 | Financial figures against the PDFs | 2,778 of 2,778 equal |
 | Hosting | Prepared for one Hugging Face Space, Gradio on the free ZeroGPU tier |
+| Commentary | 119 of 130 strict cases locally, 118 with live Gemini |
 | Live deployment | **Not done.** It needs your sign-in to Hugging Face |
 | Analyst review | **Not done** |
 
@@ -42,7 +43,7 @@ The candidate column is taken from the phase reports. For 5K the wording is shor
 
 **Financial meaning.** `finrag/operations.py` gives each metric one operation: level, percentage growth, absolute change or percentage points. An unknown word or number stops the figure route and is named in the reply. Follow-ups use the same grammar.
 
-**Retrieval.** Vectors are searched with FAISS, with NumPy as a fallback that returns the same results. Words match in all their forms, and a question about something a report never mentions is refused. The ONNX reranker stays off.
+**Retrieval.** Vectors are searched with FAISS, with NumPy as a fallback that returns the same results. Words match in all their forms. A question is refused when the report never mentions its subject, or when no passage answers it. The small ONNX model makes that last check. It does not rank.
 
 **API.** Version 4.0 has `POST /api/query` for plain JSON, API keys in a header, documentation at `/docs`, `/ready`, and an optional list of allowed web origins. The streaming route `/api/ask` works as before.
 
@@ -59,21 +60,38 @@ The packages were installed with the command that Hugging Face Spaces are report
 - Gradio's own routes returned 401 without a key.
 - Pydantic had to move from 2.14 to 2.12.5, because `gradio[mcp]` allows nothing newer.
 
-Total size is 594 MB and peak memory was 426 MB. See [sizes and speed](STORAGE_AND_RECOVERY.md).
+Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_AND_RECOVERY.md).
 
 ## Security
 
 | Check | Result |
 |---|---|
-| Known vulnerabilities in the installed packages | One: Pillow 13.0.0, CVE-2026-137940, no fix available. Gradio needs Pillow. FinRAG opens no images, and Gradio's upload route needs a key and accepts 16 KB at most |
+| Known vulnerabilities in the installed packages | One, in Pillow 13.0.0. See below |
 | Code scan with bandit | Four medium notes: three downloads or calls to fixed https addresses, and listening on all interfaces, which a Space needs |
-| Secrets in tracked, new or uploaded files | None found. The bundle script refuses `.env` and account files |
+| Secrets in tracked, new or uploaded files | None found, also not in the Git history. The bundle script refuses `.env` and account files |
+| Secrets in old backups | The Gemini key in use is in `snapshot.zip`. **It must be replaced.** See the [cleanup report](CLEANUP_AND_STORAGE_REPORT.md) |
 | Sign-in | Every question needs a key. Keys are stored as digests. Wrong keys are limited to 60 a minute without blocking valid ones |
 | Uploads | The API has none |
 | Request limits | 16 KB, 900 characters, 180 requests a minute, six answers at once |
 | Logs | No questions, answers, names or keys |
 | Debug mode | Off. Errors give no internal details |
 | Hugging Face token | Not available yet, so its permissions could not be checked |
+
+### Pillow
+
+[CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) lets a crafted image crash a program that uses Pillow's `ImageMath` to divide by −1. It exposes no data.
+
+- **No fixed release exists yet.** All versions up to 13.0.0 are affected, so moving to another version does not help. The fix is planned for 13.1.0, due on 2 January 2027.
+- **FinRAG cannot trigger it.** Neither FinRAG nor Gradio nor the other installed packages use `ImageMath`, and the API accepts no images.
+- **The update needs no change for the Space.** Pillow is not pinned there, and Gradio allows every version below 14. The next build after the release installs the fix. For development, change the line in `requirements.lock`.
+
+### Replace the Gemini key
+
+This needs your Google login.
+
+1. Create a new key at https://aistudio.google.com/apikey.
+2. Put it into `.env` as `GEMINI_API_KEY`. Check it with `python -m finrag "Why did raw material costs change?" --reports berger-2026 --gemini`.
+3. Delete the old key on the same page.
 
 Tests also cover parallel requests, timeouts, retries, invalid input and damaged files.
 
@@ -85,5 +103,5 @@ Using only the 21 reports of FY2024 to FY2026 would save 20 MB. It would lose 19
 
 1. Sign in to Hugging Face, deploy, and run the live check in the [deployment guide](FINRAG_DEPLOYMENT_GUIDE.md).
 2. Have a financial analyst review a sample of answers before anyone relies on them.
-3. Update Pillow when a fixed version appears.
-4. Improve commentary search. It passes 62 of 68 strict cases.
+3. Replace the Gemini key, then rebuild after Pillow 13.1.0 is released.
+4. Commentary is weaker than figures. See the misses in the [accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).

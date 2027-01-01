@@ -62,9 +62,34 @@ Files that were tracked by Git can also be restored from its history.
 
 Neither held data that is missing here. The other Vercel projects were not touched.
 
-## Kept for your decision
+## The first version of the project
 
-`backup/20261226-235313/snapshot.zip`, 354 MB. It is the only copy of the first version of this project, with 35 filings of US companies. It also holds old credentials and account files, so keep it private.
+`backup/20261226-235313/snapshot.zip` (354 MB, 640 files) holds the earlier version with US companies. **It is still there and must not be shared, because it contains the current Gemini key.**
+
+`backup/us-version-20261226-clean.zip` (220 MB) is a copy without credentials.
+
+| Kept, 513 files | Left out, 127 files |
+|---|---|
+| Source code, tests, scripts and the old web page | `.env` and the account file |
+| 33 annual reports of US companies and one sample PDF | Draft images and a code checker, 64 files |
+| Extracted data, embeddings and metadata of those reports | Logs, 29 files |
+| All evaluation reports and results | Screenshots and fonts, 29 files |
+| The study guide | Two model files identical to the current ones, and one duplicate PDF |
+
+Every kept file was compared with the original by SHA-256, and with the inventory from 26 December. No credential was found in it, including inside Word files and nested archives. The compressed text inside the PDFs, which are published reports, was not searched.
+
+Delete the original only after you have replaced the Gemini key.
+
+## Credentials in the backups
+
+| Finding | Where | Assessment |
+|---|---|---|
+| Gemini API key, the one in use | `snapshot.zip`, file `.env` | **Replace it.** It never was in Git or in an upload |
+| Login record | `snapshot.zip`, `data/accounts` | SHA-256 of a random 256-bit key. The key cannot be recovered from it |
+| Google Maps key | `cleanup-20261231.zip`, a saved web page | Public key of the Dulux India website, not yours. Removed from the archive |
+| Nine other matches | Old source code | Program code that only looks like a secret |
+
+All 13 commits in the Git history were searched as well. They contain no key.
 
 ## Storage now
 
@@ -72,9 +97,9 @@ Neither held data that is missing here. The other Vercel projects were not touch
 |---|---:|
 | Original PDFs | 547 |
 | Python environment | 638 |
-| Backups | 380 |
-| Page text, passages, embeddings and ledger | 108 |
+| Backups | 600 |
+| Page text, passages, embeddings and ledger | 90 |
 | Reference texts for the audit | 34 |
 | Models | 59 |
-| Built Space folder | 115 |
+| Built Space folder | 97 |
 | Code, tests, documents and evaluation | 4 |

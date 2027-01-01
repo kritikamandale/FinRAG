@@ -100,8 +100,11 @@ def check(site, key, private):
     note("page citation", {c["page"] for c in figure.get("citations", [])} == {223})
     _, second, _ = ask("And what about FY2026?", first.get("context"))
     note("follow-up", [(f["report"], f["metric"], f["value"][:7]) for f in second.get("figures", [])] == [("asian-2026", "EBITDA growth", "16.8533")])
-    _, passage, ms = ask("What risks did Berger disclose in FY2026?")
-    note("passage with evidence", passage.get("kind") == "passage" and bool(passage.get("citations")), f"{ms} ms")
+    _, passage, ms = ask("How did Asian Paints improve margins through emulsion manufacturing in FY2023?")
+    pages = [c["page"] for c in passage.get("citations", [])]
+    note("commentary with the right page", passage.get("kind") == "passage" and 34 in pages, f"pages {pages} in {ms} ms")
+    _, false, _ = ask("Why did Berger acquire a cement plant in FY2025?")
+    note("false premise is refused", false.get("status") == "abstained")
     _, refused, _ = ask("Asian Paints revenue FY2031")
     note("unsupported question is refused", refused.get("status") == "abstained" and not refused.get("figures"))
     if not all(results):
