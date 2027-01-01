@@ -13,9 +13,11 @@ short_description: Cited answers from Indian paint company reports
 
 # FinRAG
 
-API that answers questions about seven listed Indian paint companies, FY2022 to FY2026, with page citations from 35 official annual reports.
+Ask questions about seven listed Indian paint companies, FY2022 to FY2026, with page citations from 35 official annual reports.
 
-Open `/docs` on the Space's own address for the documentation. Every question needs an API key from the operator.
+Type a question on the page, or choose a company, a measure and a year. Every answer links to the page of the report it came from.
+
+Developers find the API documentation at `/docs` on the Space's own address. The API needs a key from the operator.
 
 The engine uses the CPU only. It requests no GPU time.
 

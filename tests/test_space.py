@@ -68,6 +68,8 @@ def answers(key):
     ask = dict(question="Asian Paints EBITDA growth FY2025")
     assert get(url + "/health")[0] == 200 and get(url + "/docs")[0] == 200
     assert get(url + "/api/query", body=ask)[0] == 403 and get(url + "/api/query", "wrong", ask)[0] == 401
+    status, body = get(url + "/")
+    assert status == 200 and b"<h1>Ask about India" in body
     status, body = get(url + "/api/query", key, ask)
     first = json.loads(body)
     assert status == 200 and first["figures"][0]["value"].startswith("-24.3816")

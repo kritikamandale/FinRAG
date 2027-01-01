@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FinRAG: ask Indian paint company reports</title>
+<style>
+:root {
+  --paper: #ffffff; --wash: #f3f5f9; --ink: #1b2136; --soft: #59617a; --line: #d9deea;
+  --accent: #3b3fb8; --on-accent: #ffffff; --warn: #8a4b00; --warn-wash: #fff4e2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141827; --wash: #1d2336; --ink: #e9ecf6; --soft: #a3acc6; --line: #333b55;
+    --accent: #a9b0ff; --on-accent: #141827; --warn: #ffc978; --warn-wash: #33291a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  font: 1rem/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+}
+header, main, .ask-inner, footer { width: 100%; max-width: 54rem; margin: 0 auto; padding-inline: 1.25rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.brand { font-weight: 700; font-size: 1.15rem; }
+main { flex: 1; padding-bottom: 2rem; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; margin: 1rem 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1rem; margin: 2rem 0 .6rem; }
+p { margin: 0 0 .75rem; }
+.soft { color: var(--soft); }
+.small { font-size: .875rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.companies { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.companies li, .who { display: inline-flex; align-items: center; gap: .45rem; }
+.chip { width: .8rem; height: .8rem; border-radius: .2rem; flex: none; }
+.c-asian { background: #e0483e; } .c-berger { background: #e8962e; } .c-nerolac { background: #2f8fd0; }
+.c-indigo { background: #5a4fcf; } .c-akzo { background: #1a9a8a; } .c-shalimar { background: #c2468f; }
+.c-sirca { background: #7a9a2b; }
+
+.options { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.option {
+  text-align: left; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper);
+}
+.option:hover { border-color: var(--accent); background: var(--wash); }
+.picker { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: end; }
+.picker label { display: grid; gap: .25rem; font-size: .875rem; color: var(--soft); }
+.picker select {
+  width: 100%; min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: .6rem;
+  background: var(--paper); color: var(--ink);
+}
+.main-button {
+  min-height: 2.75rem; padding: .5rem 1.25rem; border: 0; border-radius: .6rem;
+  background: var(--accent); color: var(--on-accent); font-weight: 600;
+}
+.main-button:disabled { opacity: .55; cursor: default; }
+.quiet { background: none; border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .8rem; }
+.quiet:hover { border-color: var(--accent); }
+
+.turn { padding-top: 1.75rem; }
+.turn:last-child { min-height: calc(100vh - 11rem); }  /* Room to show a new question at the top. */
+.question {
+  width: fit-content; max-width: 88%; margin: 0 0 1rem auto; padding: .6rem 1rem;
+  border-radius: 1rem 1rem .25rem 1rem; background: var(--wash); overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.answer { overflow-wrap: anywhere; }
+.big { font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 650; line-height: 1.2; margin: .1rem 0 .35rem; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; margin-bottom: .75rem; }
+table { border-collapse: collapse; min-width: min(100%, 26rem); font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+th, td { padding: .55rem 0 .55rem 1.5rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
+th:first-child { padding-left: 0; text-align: left; font-weight: 500; }
+th.wide { white-space: normal; min-width: 9rem; }
+thead th { font-size: .875rem; color: var(--soft); font-weight: 500; }
+td a { display: block; font-size: .8rem; }
+blockquote { margin: 0 0 1.25rem; padding: 0; }
+blockquote p { margin: 0 0 .35rem; }
+.source { font-size: .875rem; color: var(--soft); }
+details { margin: .5rem 0 .75rem; }
+summary { cursor: pointer; color: var(--accent); width: fit-content; }
+details ul { margin: .5rem 0; padding-left: 1.1rem; }
+.note { font-size: .875rem; color: var(--soft); margin-bottom: .4rem; }
+.missing { background: var(--warn-wash); color: var(--warn); padding: .6rem .9rem; border-radius: .6rem; font-size: .925rem; }
+.busy::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+@media (prefers-reduced-motion: reduce) { .busy::after { animation: none; content: "..."; } }
+
+.ask { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); }
+.ask-inner { padding-block: .8rem; display: flex; gap: .6rem; align-items: flex-end; }
+.ask textarea {
+  flex: 1; min-width: 0; min-height: 2.75rem; max-height: 9rem; resize: none; padding: .6rem .9rem;
+  border: 1px solid var(--soft); border-radius: .6rem; background: var(--paper); line-height: 1.45;
+}
+footer { padding-block: 0 1rem; font-size: .8125rem; color: var(--soft); background: var(--paper); }
+@media (max-width: 40rem) { th, td { padding-left: .8rem; } th .chip { display: none; } th.wide { min-width: 7rem; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">FinRAG</span>
+  <button type="button" class="quiet" id="fresh" hidden>New conversation</button>
+</header>
+<main>
+  <section id="intro">
+    <h1>Ask about India's paint companies</h1>
+    <p class="soft">Type a question in plain English. Answers come from 35 official annual reports, FY2022 to FY2026, and each one shows the page it came from.</p>
+    <ul class="companies" id="companies" aria-label="Companies covered"></ul>
+    <h2>Try one of these</h2>
+    <div class="options" id="examples"></div>
+    <h2>Or choose from the lists</h2>
+    <div class="picker">
+      <label>Company<select id="company"></select></label>
+      <label>What do you want to know?<select id="topic"></select></label>
+      <label>Year<select id="year"></select></label>
+      <button type="button" class="main-button" id="pick">Show answer</button>
+    </div>
+  </section>
+  <div id="thread"></div>
+  <p class="sr" role="status" id="status"></p>
+  <noscript>This page needs JavaScript.</noscript>
+</main>
+<div class="ask">
+  <form class="ask-inner" id="form">
+    <label class="sr" for="question">Your question</label>
+    <textarea id="question" rows="1" maxlength="400" placeholder="Type your question" autocomplete="off"></textarea>
+    <button type="submit" class="main-button" id="send">Ask</button>
+  </form>
+  <footer>Check the cited page before you rely on an answer. This is not investment advice. <a href="/docs" target="_blank" rel="noopener">For developers</a></footer>
+</div>
+<script>
+"use strict";
+const COMPANIES = {
+  asian: "Asian Paints", berger: "Berger Paints", nerolac: "Kansai Nerolac", indigo: "Indigo Paints",
+  akzo: "Akzo Nobel India", shalimar: "Shalimar Paints", sirca: "Sirca Paints",
+};
+const YEARS = [2026, 2025, 2024, 2023, 2022];
+const FIGURES = [
+  ["revenue", "Revenue"], ["revenue growth", "Revenue growth"], ["profit after tax", "Profit after tax"],
+  ["net profit margin", "Net profit margin"], ["EBITDA", "EBITDA"], ["EBITDA margin", "EBITDA margin"],
+  ["return on equity", "Return on equity"], ["current ratio", "Current ratio"], ["total assets", "Total assets"],
+  ["cash and cash equivalents", "Cash and cash equivalents"], ["operating cash flow", "Operating cash flow"],
+];
+const TOPICS = [
+  ["raw material prices", "Raw material prices"], ["demand", "Demand"], ["risks", "Risks"],
+  ["dealers and distribution", "Dealers and distribution"], ["the outlook", "Outlook"],
+];
+const EXAMPLES = [
+  "What was Asian Paints' revenue in FY2026?",
+  "Compare Asian Paints and Berger revenue from FY2022 to FY2026",
+  "Which company had the highest revenue in FY2026?",
+  "What did Berger say about raw material prices in FY2026?",
+];
+const SHORT = [
+  [/\bPAT\b/g, "profit after tax"], [/\bPBT\b/g, "profit before tax"], [/\bROE\b/g, "return on equity"],
+  [/\bROCE\b/g, "return on capital employed"],
+];
+const $ = id => document.getElementById(id);
+let scope = null, busy = false, talk = 0;
+
+/* Build elements with text only. Nothing from the server is ever read as HTML. */
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c !== null && c !== undefined));
+  return node;
+}
+const company = key => COMPANIES[key.split("-")[0]] || key;
+const year = key => "FY" + key.slice(-4);
+const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
+const measure = name => capital(SHORT.reduce((text, [rx, words]) => text.replace(rx, words), name));
+const group = basis => basis === "standalone" ? "company only (standalone)" : "whole group (consolidated)";
+const readable = text => text
+  .replace(/\s*\[[a-z]+-\d{4} p\. \d+\]/g, "")
+  .replace(/\b(asian|berger|nerolac|indigo|akzo|shalimar|sirca)-(\d{4})\b/g, (_, c, y) => `${COMPANIES[c]} FY${y}`);
+const chip = key => el("span", { className: `chip c-${key.split("-")[0]}`, ariaHidden: "true" });
+const who = key => el("span", { className: "who" }, chip(key), company(key));
+
+function number(value, signed) {
+  const n = Number(value), small = n !== 0 && Math.abs(n) < 0.01;
+  const text = Math.abs(n).toLocaleString("en-IN", small ? { maximumSignificantDigits: 2 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (n < 0 ? "\u2212" : signed && n > 0 ? "+" : "") + text;
+}
+function amount(figure, bare) {
+  const signed = / (growth|change)$/.test(figure.metric), money = /^INR (\w+)$/.exec(figure.unit);
+  const text = number(figure.value, signed);
+  if (money) return bare ? text : text.replace(/^([\u2212+]?)/, "$1\u20b9") + " " + money[1];
+  if (figure.unit === "%") return text + "%";
+  if (figure.unit === "x") return bare ? text : text + " times";
+  return bare ? text : `${text} ${figure.unit}`;
+}
+function pageLink(citation, words) {
+  return el("a", { href: citation.url, target: "_blank", rel: "noopener noreferrer" }, words || `Page ${citation.page}`);
+}
+function sourceLine(citations) {
+  const line = el("p", { className: "source" }, "Source: ");
+  const seen = new Map(citations.map(c => [`${c.report} ${c.page}`, c]));
+  [...seen.values()].forEach((c, i) => line.append(i ? ", " : "", pageLink(c, `${company(c.report)} ${year(c.report)} annual report, page ${c.page}`)));
+  return line;
+}
+
+function working(figures, lines) {
+  const list = el("ul");
+  const formulas = new Set(figures.filter(f => f.formula).map(f => f.formula));
+  formulas.forEach(f => list.append(el("li", {}, "Formula: " + f)));
+  lines.filter(l => l.startsWith("Definition \u00b7 ")).forEach(l => list.append(el("li", {}, readable(l.slice(13)).replace(" \u00b7 ", ": "))));
+  const seen = new Set();
+  figures.flatMap(f => f.citations).forEach(c => {
+    const id = `${c.report} ${c.page} ${c.text}`;
+    if (seen.has(id)) return;
+    seen.add(id);
+    list.append(el("li", {}, `${company(c.report)} ${year(c.report)}, `, pageLink(c, `page ${c.page}`), `: \u201c${c.text.replace(/\.{4,}/g, " \u2026 ")}\u201d`));
+  });
+  return el("details", {}, el("summary", {}, formulas.size ? "How this was calculated" : "Lines from the report"), list);
+}
+function one(figure) {
+  return el("div", {},
+    el("p", { className: "soft" }, who(figure.report), `, ${year(figure.report)}`),
+    el("p", {}, measure(figure.metric)),
+    el("p", { className: "big" }, amount(figure)),
+    el("p", { className: "small soft" }, `Year ended 31 March ${figure.report.slice(-4)}, ${group(figure.basis)}`),
+    sourceLine(figure.citations));
+}
+function table(figures) {
+  const unique = list => [...new Set(list)];
+  const years = unique(figures.map(f => year(f.report))).sort(), metrics = unique(figures.map(f => f.metric));
+  const units = unique(figures.map(f => f.unit)), bases = unique(figures.map(f => f.basis));
+  const byYear = years.length > 1, bare = units.length === 1;
+  const lineOf = f => [f.report.split("-")[0], f.basis, byYear ? f.metric : ""].join("|");
+  const spot = f => byYear ? year(f.report) : f.metric;
+  const lines = new Map(figures.map(f => [lineOf(f), f])), spots = byYear ? years : metrics;
+  const cells = new Map(figures.map(f => [lineOf(f) + "|" + spot(f), f]));
+  const name = (f, tag, scope) => {
+    const label = el(tag, { scope, className: scope === "row" ? "wide" : "" }, who(f.report));
+    if (byYear && metrics.length > 1) label.append(el("div", { className: "small soft" }, measure(f.metric)));
+    if (bases.length > 1) label.append(el("div", { className: "small soft" }, group(f.basis)));
+    return label;
+  };
+  const cell = (line, at) => {
+    const f = cells.get(line + "|" + at);
+    return f ? el("td", {}, amount(f, bare), f.citations.length ? pageLink(f.citations[0]) : null) : el("td", { className: "soft" }, "\u2013");
+  };
+  // A few companies over several years read better with one row per year, and fit on a phone.
+  const upright = byYear && lines.size <= 3 && lines.size < years.length;
+  const head = el("tr", {}, el("th", { scope: "col" }, upright ? "Year" : "Company"),
+    ...(upright ? [...lines.values()].map(f => name(f, "th", "col")) : spots.map(s => el("th", { scope: "col" }, byYear ? s : measure(s)))));
+  const body = upright
+    ? spots.map(s => el("tr", {}, el("th", { scope: "row" }, s), ...[...lines.keys()].map(line => cell(line, s))))
+    : [...lines].map(([line, f]) => el("tr", {}, name(f, "th", "row"), ...spots.map(s => cell(line, s))));
+  const unit = bare && units[0] !== "%" ? " in " + units[0].replace(/^INR /, "\u20b9 ").replace(/^x$/, "times") : "";
+  const title = (metrics.length === 1 ? measure(metrics[0]) : "Figures") + (byYear ? "" : ", " + years[0]);
+  const caption = el("caption", {}, title, el("span", { className: "small soft" }, unit + (bases.length === 1 ? ", " + group(bases[0]) : "")));
+  const box = el("div", { className: "scroll", tabIndex: 0, role: "region", ariaLabel: title }, el("table", {}, caption, el("thead", {}, head), el("tbody", {}, ...body)));
+  const hint = el("p", { className: "note", hidden: true }, "Slide the table sideways to see every column.");
+  new ResizeObserver(() => { hint.hidden = box.scrollWidth <= box.clientWidth; }).observe(box);
+  return el("div", {}, box, hint);
+}
+const COMMON = new Set(("what which when where whose about after before does did have been were said says tell much many compare between " +
+  "year years from with that this they their them paints paint company companies report reports annual management asian berger kansai " +
+  "nerolac indigo akzo nobel india shalimar sirca limited explain describe mention discuss").split(" "));
+
+/* The sentences that share most words with the question, unchanged and in one piece. */
+function highlight(question, text) {
+  const words = [...new Set(question.toLowerCase().match(/[a-z]{3,}/g) || [])].filter(w => !COMMON.has(w) && (w.length > 3 || w === "raw" || w === "oil" || w === "new"));
+  const roots = words.map(w => new RegExp("\\b" + w.slice(0, Math.max(Math.min(w.length, 4), w.length - 2)), "gi"));
+  const sentences = text.split(/(?<=[.!?][\u201d"')]?)\s+(?=[A-Z\u201c"'(])/);
+  let best = { score: 0, text: "" };
+  sentences.forEach((_, start) => {
+    for (let end = start + 1; end <= sentences.length; end++) {
+      const part = sentences.slice(start, end).join(" ");
+      if (end > start + 1 && part.length > 420) break;
+      const hits = roots.map(r => (part.match(r) || []).length);
+      const score = 10 * hits.filter(Boolean).length + Math.min(5, hits.reduce((a, b) => a + b, 0)) + Math.min(part.length, 300) / 1000;
+      if (hits.some(Boolean) && score > best.score) best = { score, text: part };
+    }
+  });
+  return best.text || sentences.slice(0, 3).join(" ");
+}
+function excerpt(citation, question) {
+  const full = citation.text.replace(/\s+/g, " ").trim(), short = highlight(question, full);
+  const more = short.length < full.length - 40;
+  return el("blockquote", {},
+    el("p", {}, `\u201c${more ? short : full}\u201d`),
+    el("p", { className: "source" }, who(citation.report), ` ${year(citation.report)}, `, pageLink(citation, `annual report, page ${citation.page}`)),
+    more ? el("details", {}, el("summary", { className: "small" }, "Show the full passage"), el("p", { className: "small" }, full)) : null);
+}
+
+/* A refusal says what to change. Where the next question is clear, offer it as a button. */
+function refusal(question, data) {
+  const text = data.answer, box = el("div", {}), next = [];
+  const swap = (rx, words) => { const q = question.replace(rx, words); if (q !== question) next.push(q); };
+  if (text.includes("Which profit do you need?")) {
+    box.append(el("p", {}, "Companies report two kinds of profit. Which one do you mean?"));
+    swap(/\b(?:net )?profits?\b(?! (?:after|before) tax)/i, "profit after tax");
+    swap(/\b(?:net )?profits?\b(?! (?:after|before) tax)/i, "profit before tax");
+  } else if (text.includes("percentage growth or the absolute change")) {
+    box.append(el("p", {}, "Do you want the change as a percentage or in rupees?"));
+    swap(/\b(?:change|movement|increase|decrease|rise|fall|drop)\b/i, "growth");
+    swap(/\b(?:change|movement|increase|decrease|rise|fall|drop)\b/i, "absolute change in crore");
+  } else if (data.missing.length && data.kind !== "passage") {
+    box.append(el("p", {}, `The reports have no matching figure for ${data.missing.map(m => measure(readable(m))).join(", ")}.`));
+    if (!/standalone|consolidated/i.test(question)) {
+      box.append(el("p", { className: "soft" }, "Some companies only publish figures for the company itself, not for the whole group."));
+      next.push(`${question.replace(/[?.\s]+$/, "")} standalone`);
+    }
+  } else if (data.missing.length) {
+    const keys = data.missing.length > 3 ? "these reports" : data.missing.map(readable).join(" and ");
+    box.append(el("p", {}, `I found nothing in ${keys} that answers this directly.`),
+      el("p", { className: "soft" }, "Try simpler words, another year, or ask what the company said about a topic, such as demand or raw material prices."));
+  } else if (/for this question or reporting basis|Ask a full question/.test(text)) {
+    box.append(el("p", {}, "I can\u2019t answer that from the annual reports."),
+      el("p", { className: "soft" }, "Name a company, a year and what you want to know. For example:"));
+    next.push("Berger revenue in FY2025", "What did Asian Paints say about demand in FY2026?");
+  } else {
+    box.append(el("p", {}, readable(text.replace(/^Insufficient evidence\.\s*/, ""))));
+  }
+  if (next.length) box.append(choices(next));
+  return box;
+}
+function choices(questions) {
+  return el("div", { className: "options" }, ...questions.map(q => {
+    const button = el("button", { type: "button", className: "option" }, q);
+    button.addEventListener("click", () => ask(q));
+    return button;
+  }));
+}
+function answer(question, data) {
+  if (data.status !== "answered") return refusal(question, data);
+  const box = el("div", {}), lines = data.answer.split("\n"), used = new Set();
+  if (data.figures.length) {
+    box.append(data.figures.length === 1 ? one(data.figures[0]) : table(data.figures));
+    data.figures.forEach(f => f.citations.forEach(c => used.add(`${c.report} ${c.page} ${c.text}`)));
+    for (const line of lines) {
+      const top = /^(Highest|Lowest) available individual year \u00b7 (.+)$/.exec(line);
+      if (top) box.append(el("p", {}, `${top[1]}: ${readable(top[2])}`));
+    }
+    const notes = lines.filter(l => /^(Changes |EBIT and |Comparability |Interpretation |Review required)/.test(l));
+    if (data.figures.some(f => /^(PAT|PBT|net profit margin|ROE|ROCE)/.test(f.metric))) {
+      notes.push("Profit includes one-off gains and losses, such as the sale of a business, so a single year can look unusual.");
+    }
+    notes.forEach(n => box.append(el("p", { className: "note" }, readable(n).replace(" \u00b7 ", ": "))));
+    box.append(working(data.figures, lines));
+  }
+  data.citations.filter(c => !used.has(`${c.report} ${c.page} ${c.text}`)).forEach(c => box.append(excerpt(c, question)));
+  if (data.missing.length) box.append(el("p", { className: "missing" }, `Not available: ${data.missing.map(readable).join(", ")}.`));
+  return box;
+}
+
+const GREETING = /^\W*(?:hi+|hello|hey|namaste|good (?:morning|afternoon|evening)|thanks?|thank you|help|what can (?:you|i) (?:do|ask)|who are you|how does this work)\b[^a-z]*(?:there|finrag|you)?\W*$/i;
+function trouble(status) {
+  if (status === 429) return "Too many questions in a short time. Please wait a minute and try again.";
+  if (status === 503) return "FinRAG is busy right now. Please try again in a few seconds.";
+  if (status === 422) return "I couldn\u2019t read that question. Please make it shorter or write it differently.";
+  return "No answer came back. FinRAG may be starting up, which can take a minute. Please try again.";
+}
+async function send(question) {
+  for (let attempt = 0; ; attempt++) {
+    const reply = await fetch("/api/guest", {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Finrag": "1" },
+      body: JSON.stringify(scope ? { question, context: scope } : { question }), signal: AbortSignal.timeout(60000),
+    });
+    if (reply.ok) return reply.json();
+    if (reply.status !== 503 || attempt === 2) throw Object.assign(new Error("refused"), { status: reply.status });
+    await new Promise(done => setTimeout(done, 1500));
+  }
+}
+async function ask(text) {
+  const question = text.trim();
+  if (!question || busy) return;
+  const mine = talk, box = el("div", { className: "answer" }, el("p", { className: "soft busy" }, "Looking in the reports"));
+  const turn = el("section", { className: "turn" }, el("p", { className: "question" }, question), box);
+  $("intro").hidden = true;
+  $("fresh").hidden = false;
+  $("thread").append(turn);
+  $("question").value = "";
+  fit();
+  scrollTo(0, turn.offsetTop);
+  if (GREETING.test(question)) {
+    box.replaceChildren(el("p", {}, "Hello! I answer questions about the annual reports of seven Indian paint companies. Try one of these:"), choices(EXAMPLES));
+    return;
+  }
+  busy = true;
+  $("send").disabled = true;
+  $("status").textContent = "Looking in the reports";
+  let content, done = "Answer ready";
+  try {
+    const data = await send(question);
+    if (mine !== talk) return;
+    if (data.status === "answered") scope = data.context || scope;
+    content = answer(question, data);
+  } catch (error) {
+    if (mine !== talk) return;
+    content = el("div", {}, el("p", {}, trouble(error.status)), choices([question]));
+    done = trouble(error.status);
+  } finally {
+    if (mine === talk) { busy = false; $("send").disabled = false; }
+  }
+  box.replaceChildren(content);
+  $("status").textContent = done;
+}
+
+function fit() {
+  const field = $("question");
+  field.style.height = "auto";
+  field.style.height = Math.min(field.scrollHeight + 2, 144) + "px";
+}
+function picked() {
+  const c = $("company").value, y = $("year").value, [kind, words] = $("topic").value.split("|");
+  const name = c === "all" ? "all seven companies" : COMPANIES[c];
+  if (kind === "topic") return `What did ${name} say about ${words} in FY${y}?`;
+  const span = y === "all" ? "from FY2022 to FY2026" : `in FY${y}`;
+  if (c === "all") return `Compare ${words} of ${name} ${span}`;
+  // Indigo published only company-level accounts for these years.
+  const own = c === "indigo" && (y === "2022" || y === "2023") ? " standalone" : "";
+  return `${name}${own} ${words} ${span}`;
+}
+function limitYears() {
+  const all = $("year").querySelector("[value=all]");
+  all.disabled = $("topic").value.startsWith("topic");
+  if (all.disabled && $("year").value === "all") $("year").value = "2026";
+}
+const option = (value, text) => el("option", { value }, text);
+const optgroup = (label, items) => { const g = el("optgroup", { label }); g.append(...items); return g; };
+for (const [key, name] of Object.entries(COMPANIES)) {
+  $("companies").append(el("li", {}, chip(key), name));
+  $("company").append(option(key, name));
+}
+$("company").append(option("all", "All seven companies"));
+$("topic").append(
+  optgroup("Figures", FIGURES.map(([words, name]) => option("figure|" + words, name))),
+  optgroup("What management said", TOPICS.map(([words, name]) => option("topic|" + words, name))));
+$("year").append(...YEARS.map(y => option(String(y), "FY" + y)), option("all", "All five years"));
+$("examples").append(...choices(EXAMPLES).children);
+$("topic").addEventListener("change", limitYears);
+$("pick").addEventListener("click", () => ask(picked()));
+$("question").addEventListener("input", fit);
+$("question").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); ask($("question").value); }
+});
+$("form").addEventListener("submit", event => { event.preventDefault(); ask($("question").value); });
+$("fresh").addEventListener("click", () => {
+  talk++; scope = null; busy = false;
+  $("send").disabled = false;
+  $("thread").replaceChildren();
+  $("intro").hidden = false;
+  $("fresh").hidden = true;
+  $("question").focus();
+  scrollTo(0, 0);
+});
+</script>
+</body>
+</html>

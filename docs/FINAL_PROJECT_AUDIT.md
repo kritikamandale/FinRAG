@@ -53,6 +53,6 @@ FinRAG is one Python process. FastAPI serves the endpoints. A closed grammar tur
 
 ## Open points
 
-- The private Space runs and passed its [live test](FINRAG_DEPLOYMENT_GUIDE.md#live-test) on 1 January 2027. Its memory use on Hugging Face was not measured.
+- The public Space runs and passed its [live test](FINRAG_DEPLOYMENT_GUIDE.md#live-test) on 1 January 2027. Its memory use on Hugging Face was not measured.
 - No qualified financial analyst has reviewed the answers.
 - Commentary search is the weakest part. See the [accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).

@@ -1,4 +1,4 @@
-"""Authenticated REST and SSE interface for FinRAG. It needs no web page of its own."""
+"""Authenticated REST and SSE interface for FinRAG, plus a small web page for hosts that switch it on."""
 
 import base64
 import hashlib
@@ -6,6 +6,7 @@ import json
 import os
 from contextlib import asynccontextmanager
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Literal
 
 from dotenv import load_dotenv
@@ -13,7 +14,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.security import APIKeyHeader
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -58,19 +59,45 @@ DOCS_PAGE = f"""<!DOCTYPE html>
 """
 
 
+GUEST = "/api/guest"  # The web page asks here. No key, no Gemini, and limits per visitor.
+
+
 def documented():
     return os.getenv("FINRAG_DOCS", "1") != "0"
+
+
+@lru_cache(maxsize=1)
+def web_page():
+    """The page for people without a key, or nothing unless FINRAG_PAGE is 1."""
+    if os.getenv("FINRAG_PAGE") != "1":
+        return None
+    return Path(__file__).with_name("page.html").read_text(encoding="utf8")
+
+
+def inline_hash(text):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode() + "'"
+
+
+def page_policy(page, frames):
+    """Only the page's own script and style run, and it can talk to this server alone."""
+    style, script = (page.split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0] for tag in ("style", "script"))
+    return (
+        f"default-src 'none'; script-src {inline_hash(script)}; style-src {inline_hash(style)}; connect-src 'self'; "
+        f"img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors {frames}"
+    )
 
 
 def public_paths():
     """Pages that need no account, with their own security headers."""
     paths = {"/health": [], "/ready": [], "/": []}
+    # Hugging Face shows a Space inside its own site. Nothing else may frame a page.
+    frames = "'self' https://huggingface.co" if os.getenv("SPACE_HOST") else "'none'"
+    if page := web_page():
+        policy = page_policy(page, frames)
+        paths["/"] = [(b"content-security-policy", policy.encode()), (b"referrer-policy", b"same-origin")]
     if documented():
-        inline = base64.b64encode(hashlib.sha256(START.encode()).digest()).decode()
-        # Hugging Face shows a Space inside its own site. Nothing else may frame the page.
-        frames = "'self' https://huggingface.co" if os.getenv("SPACE_HOST") else "'none'"
         policy = (
-            f"default-src 'none'; script-src 'sha256-{inline}' {SWAGGER}; style-src 'unsafe-inline' {SWAGGER}; "
+            f"default-src 'none'; script-src {inline_hash(START)} {SWAGGER}; style-src 'unsafe-inline' {SWAGGER}; "
             f"img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors {frames}"
         )
         paths["/openapi.json"] = []
@@ -116,6 +143,7 @@ app.add_middleware(
     access.Guard,
     public=public_paths(),
     official={f"/api/reports/{key}/pdf": url for key, url in URLS.items()},
+    open_to_guests=(GUEST,) if web_page() else (),
 )
 if origins():
     # No cookies across sites. Those callers send an API key.
@@ -131,6 +159,8 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts())
 
 @app.get("/", include_in_schema=False)
 def home():
+    if web_page():
+        return HTMLResponse(web_page())
     if documented():
         return RedirectResponse("docs", 307)
     return {"name": "FinRAG", "version": app.version}
@@ -406,6 +436,11 @@ def query(body: Query):
         result = respond(question, keys, body.cloud)
     except Failure as failure:
         raise HTTPException(failure.status, failure.detail) from None
+    return shaped(result)
+
+
+def shaped(result):
+    """The JSON answer of both question endpoints."""
     fields = ("report", "metric", "value", "unit", "basis", "formula")
     return dict(
         status="answered" if result["sources"] else "abstained",
@@ -419,6 +454,23 @@ def query(body: Query):
         missing=result["missing"],
         context=result["context"],
     )
+
+
+class GuestQuery(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=1, max_length=400)
+    context: conversation.Scope | None = None
+
+
+if web_page():
+
+    @app.post(GUEST, include_in_schema=False, response_model=Answer)
+    def guest(body: GuestQuery):
+        question, keys = prepare(body.question, LATEST, body.context, cloud=False)
+        try:
+            return shaped(respond(question, keys, cloud=False))
+        except Failure as failure:
+            raise HTTPException(failure.status, failure.detail) from None
 
 
 @app.post(

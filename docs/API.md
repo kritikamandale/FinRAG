@@ -2,7 +2,7 @@
 
 Interactive documentation is at `/docs`, and the OpenAPI description at `/openapi.json`. Generate a client from that file if you want one.
 
-The address is `https://YOUR_NAME-finrag.hf.space` once the Space exists. Locally it is `http://127.0.0.1:8000`.
+The address is `https://critika-finrag.hf.space`. Locally it is `http://127.0.0.1:8000`. People who only want to ask questions can use the web page at `/`.
 
 ## Sign in
 
@@ -21,6 +21,8 @@ On a private Space send both headers: `Authorization: Bearer <Hugging Face token
 | `GET /health` | No | The process is running |
 | `GET /ready` | No | 200 when all evidence and the model are in place, otherwise 503 |
 | `GET /docs`, `GET /openapi.json` | No | Documentation |
+| `GET /` | No | The web page, when `FINRAG_PAGE` is `1`. Otherwise it leads to `/docs` |
+| `POST /api/guest` | No | Used by the web page only. No Gemini, 20 questions a minute per visitor and 120 together |
 | `POST /api/query` | Yes | One question, one JSON answer |
 | `POST /api/ask` | Yes | The same engine over server-sent events |
 | `GET /api/reports` | Yes | The covered reports and their keys |

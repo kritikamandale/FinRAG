@@ -7,9 +7,9 @@
 | Area | Result |
 |---|---|
 | Phase 5G, 5I and final 5K defects | Resolved in this code |
-| Automated tests | 254 passed on Windows, plus one that passed on Linux, where ZeroGPU runs |
+| Automated tests | 268 passed on Windows on 1 January 2027. One more runs only on Linux and last passed on 31 December |
 | Financial figures against the PDFs | 2,778 of 2,778 equal |
-| Hosting | One private Hugging Face Space, Gradio on the free ZeroGPU tier |
+| Hosting | One public Hugging Face Space, Gradio on the free ZeroGPU tier |
 | Commentary | 119 of 130 strict cases locally, 118 with live Gemini |
 | Live deployment | Running since 1 January 2027. See the [live test](FINRAG_DEPLOYMENT_GUIDE.md#live-test) |
 | Analyst review | **Not done** |

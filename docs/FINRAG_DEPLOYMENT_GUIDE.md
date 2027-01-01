@@ -1,6 +1,19 @@
 # Deploy FinRAG on Hugging Face
 
-Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The private Space `Critika/finrag` has been running since 1 January 2027** at https://critika-finrag.hf.space.
+Hugging Face is the only hosting platform for FinRAG. It costs nothing. **The Space `Critika/finrag` has been running since 1 January 2027** and is public. Its address is https://critika-finrag.hf.space.
+
+## The web page
+
+Visitors open the address, type a question or choose a company, a measure and a year, and get the answer with links to the cited pages. They need no key and no account.
+
+| Protection | Value |
+|---|---|
+| Gemini | Never used for visitors, so they cannot spend your quota |
+| Limits | 20 questions a minute per visitor, 120 for all visitors together, 4 at the same time |
+| Everything else | The API endpoints still need a FinRAG key |
+| Page security | Only the page's own script runs, and answers are shown as plain text |
+
+To switch the page off, set the variable `FINRAG_PAGE` to `0` in the settings of the Space.
 
 ## Why a Gradio Space on ZeroGPU
 
@@ -31,10 +44,10 @@ hf auth login
 python -m scripts.bundle
 ```
 
-4. Deploy. The first Space is meant to be private.
+4. Deploy. Give the visibility that the Space has now.
 
 ```powershell
-python -m scripts.deploy_space --visibility private
+python -m scripts.deploy_space --visibility public
 ```
 
 | Visibility | Effect |
@@ -52,7 +65,7 @@ The script creates the Space on the free `zero-a10g` hardware, stores the secret
 python -m scripts.deploy_space --check C:\path\key.txt --restart
 ```
 
-This checks health, readiness, sign-in, a figure with its page, a follow-up, a quotation with its page, a false premise and an unsupported year. It then restarts the Space and checks again.
+This checks health, readiness, sign-in, the web page, a figure with its page, a follow-up, a quotation with its page, a false premise and an unsupported year. It then restarts the Space and checks again.
 
 ## Live test
 
@@ -64,7 +77,11 @@ Measured on 1 January 2027 against the running Space.
 | Figures, a random sample of 140 questions, 20 of them unsupported | 140 of 140 correct, with the right page or a refusal |
 | Commentary, the 24 questions of the last set | Same pages as the local run in all 24 |
 | Gemini, 5 questions | 4 quotations from the expected page, 1 refusal although the report has an answer |
-| Requests without a Hugging Face token | 404, even with a FinRAG key |
+| While private: requests without a Hugging Face token | 404, even with a FinRAG key |
+| Since public: the 11 requirements without a Hugging Face token | 11 of 11 |
+| Web page in a browser, six live questions and the view inside huggingface.co | Worked, without script errors |
+| Pick lists, all 728 possible questions, run locally | 726 answered from the right reports. The other two have no matching figure |
+| Visitor limit | Stops after 20 questions a minute, also with invented addresses |
 | Answer time seen by the client | Median 0.9 s. One request took 16 s on the network |
 | Time on the server | Median 0.02 s for figures and local commentary together |
 
@@ -79,6 +96,7 @@ The temporary test login was removed afterwards, and its key is refused.
 | `GEMINI_MODEL` | Variable | Needed with the key, for example `gemini-3.1-flash-lite` |
 | `FINRAG_CORS_ORIGINS` | Variable | Web apps on other sites that may call the API |
 | `FINRAG_RANKING` | Variable | `baseline` by default |
+| `FINRAG_PAGE` | Variable | `0` switches the web page off. It is on by default in the Space |
 | `FINRAG_DOCS` | Variable | `0` hides `/docs` |
 
 Hugging Face sets `SPACE_HOST` itself, and FinRAG accepts only that hostname.
@@ -88,6 +106,7 @@ Hugging Face sets `SPACE_HOST` itself, and FinRAG accepts only that hostname.
 - The Space [goes to sleep](https://huggingface.co/docs/hub/spaces-gpus) after 48 hours without use. The next request wakes them and has to wait for the start.
 - The disk is temporary. Everything the engine needs is uploaded with it, so a restart loses only sessions and rate limits.
 - To update, run steps 3 and 4 again. To go back, use the commit history of the Space.
+- To add a user, run `python -m finrag.access username` in a terminal and deploy again. The key is shown once.
 - To remove a user, delete the file in `data/accounts` and deploy again.
 
 ## If something fails

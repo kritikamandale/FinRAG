@@ -1,7 +1,7 @@
 """Hugging Face Space entry point: hosts the FinRAG API with Gradio.
 
 A free account can run Gradio Spaces on ZeroGPU. Gradio starts the server there, and the API is
-the same FastAPI app as everywhere else. The engine runs on the CPU, so no GPU is requested.
+the same FastAPI app as everywhere else, with its web page switched on. The engine runs on the CPU, so no GPU is requested.
 """
 
 import ctypes
@@ -16,6 +16,7 @@ if sys.platform == "linux":
 
 # Fixed for a small shared CPU. They must be set before NumPy, LangSmith and Gradio are imported.
 for name, value in dict(
+    FINRAG_PAGE="1",
     FINRAG_SECURE_COOKIE="1",
     GRADIO_ANALYTICS_ENABLED="False",
     LANGSMITH_TRACING="false",
@@ -30,7 +31,7 @@ import uvicorn  # noqa: E402
 from finrag.api import app as api  # noqa: E402
 
 with gr.Blocks(title="FinRAG") as page:
-    gr.Markdown("FinRAG is an API. Its documentation is at [/docs](/docs).")
+    gr.Markdown("Ask questions on the [main page](/). The API documentation is at [/docs](/docs).")
 
 # Everything under /gradio needs an API key, like the rest of the service.
 app = gr.mount_gradio_app(

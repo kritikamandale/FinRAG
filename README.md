@@ -4,7 +4,7 @@
 
 FinRAG answers questions about Asian Paints, Berger Paints India, Kansai Nerolac Paints, Indigo Paints, Akzo Nobel India (JSW Dulux in FY2026), Shalimar Paints and Sirca Paints India. Figures come from a ledger of audited statement lines and exact decimal arithmetic. Commentary is quoted from the reports. Every answer cites PDF pages. When the evidence does not support an answer, the engine says so and returns no figure.
 
-It is an API. Any program, notebook or web app can use it.
+Anyone can ask questions on the web page at https://critika-finrag.hf.space. Programs use the API with a key.
 
 | FY2022 to FY2026 | |
 |---|---:|
@@ -68,7 +68,7 @@ flowchart LR
 | Question understanding | `intent` `operations` `conversation` `glossary` |
 | Financial reasoning | `ratios` |
 | Language model | `provider` (Gemini, optional) |
-| API and access | `api` `access` `filings` `telemetry` |
+| API, web page and access | `api` `page.html` `access` `filings` `telemetry` |
 
 [Architecture](docs/FINRAG_NEW_ARCHITECTURE.md) · [Calculations](docs/FINANCIAL_CALCULATION_ENGINE.md) · [Retrieval](docs/RETRIEVAL_ARCHITECTURE.md) · [Storage and recovery](docs/STORAGE_AND_RECOVERY.md) · [Reports covered](docs/PAINTS_COMPANY_DATASET.md)
 
@@ -103,6 +103,7 @@ Copy `.env.example` to `.env`. All settings are optional locally.
 | `FINRAG_ALLOWED_HOSTS` | Extra hostnames for a custom domain |
 | `FINRAG_RANKING` | `baseline` (default), `fusion` or `neural` |
 | `FINRAG_VECTOR_INDEX` | `faiss` (default) or `numpy` |
+| `FINRAG_PAGE` | `1` shows the web page at `/`, where visitors ask without a key. The Space switches it on |
 | `FINRAG_DOCS` | `0` hides `/docs` and `/openapi.json` |
 
 ## Deploy

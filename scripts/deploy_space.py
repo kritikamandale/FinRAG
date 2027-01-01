@@ -55,8 +55,8 @@ def wait(api, repo, minutes=25):
     raise SystemExit("The Space did not start in time.")
 
 
-def call(url, key=None, body=None, private=False):
-    headers = {"Content-Type": "application/json"}
+def call(url, key=None, body=None, private=False, extra=None):
+    headers = {"Content-Type": "application/json", **(extra or {})}
     if private:  # Hugging Face reads this header for private Spaces. FinRAG's key has its own.
         headers["Authorization"] = f"Bearer {get_token()}"
     if key:
@@ -105,6 +105,9 @@ def check(site, key, private):
     note("commentary with the right page", passage.get("kind") == "passage" and 34 in pages, f"pages {pages} in {ms} ms")
     _, false, _ = ask("Why did Berger acquire a cement plant in FY2025?")
     note("false premise is refused", false.get("status") == "abstained")
+    note("web page", call(site + "/", private=private)[0] == 200)
+    status, visitor, _ = call(site + "/api/guest", body=question, private=private, extra={"X-Finrag": "1"})
+    note("a visitor without a key gets an answer", status == 200 and bool(visitor.get("figures")))
     _, refused, _ = ask("Asian Paints revenue FY2031")
     note("unsupported question is refused", refused.get("status") == "abstained" and not refused.get("figures"))
     if not all(results):

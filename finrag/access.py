@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from threading import Lock, BoundedSemaphore
 from time import monotonic
+import ipaddress
 import json
 import logging
 import os
@@ -24,6 +25,7 @@ windows = defaultdict(deque)
 counts = Counter()
 mutex = Lock()
 capacity = BoundedSemaphore(6)
+guests = BoundedSemaphore(4)  # Visitors of the web page never take all answer slots from API users.
 log = logging.getLogger("uvicorn.error")
 COOKIE = "finrag_session"
 TTL = 8 * 3600
@@ -100,6 +102,33 @@ def consume(identity, bucket, limit, seconds=60):
         window.append(now)
 
 
+def visitor(request):
+    """Who a web page visitor is for the limits: a digest of the public address, never stored or logged.
+
+    The hosting proxy appends the address it saw, so the last public one counts. Entries before it
+    come from the client and could be invented.
+    """
+    hops = request.headers.get("x-forwarded-for", "").split(",")
+    for hop in reversed([*([request.client.host] if request.client else []), *hops]):
+        try:
+            if ipaddress.ip_address(hop.strip()).is_global:
+                return "guest:" + digest(hop.strip())
+        except ValueError:
+            continue
+    return "guest:local"
+
+
+def admit_guest(identity):
+    """Limits for visitors without a key: 20 questions a minute each and 120 together."""
+    with mutex:
+        if len(windows) > 2000:  # Forget visitors who have been away for a minute.
+            old = monotonic() - 60
+            for k in [k for k, w in windows.items() if k[0].startswith("guest:") and (not w or w[-1] <= old)]:
+                del windows[k]
+    consume(identity, "Question", 20)
+    consume("global", "Web page", 120)
+
+
 def set_session(response, value, age):
     """Set the session cookie, or clear it with an empty value and zero age.
 
@@ -146,8 +175,9 @@ def principal(request):
 
 
 class Guard:
-    def __init__(self, app, public=None, official=None):
+    def __init__(self, app, public=None, official=None, open_to_guests=()):
         self.app = app
+        self.open_to_guests = open_to_guests  # POST paths of the web page. They need no account, but have limits.
         self.official = official or {}  # PDF path to the issuer's own public link.
         self.public = public or {}  # Path to extra response headers. Everything else needs an account.
 
@@ -156,12 +186,12 @@ class Guard:
             return await self.app(scope, receive, send)
         req = Request(scope)
         path = scope["path"]
-        known = ("/api/session", "/api/reports", "/api/ask", "/api/query", "/api/benchmark", *self.public)
+        known = ("/api/session", "/api/reports", "/api/ask", "/api/query", "/api/benchmark", *self.public, *self.open_to_guests)
         endpoint = path if path in known else "other"
         rid = secrets.token_hex(8)
         start = monotonic()
         status = 500
-        slot = False
+        slot = None
         page = req.method in ("GET", "HEAD") and path in self.public
         context = None
 
@@ -190,7 +220,14 @@ class Guard:
                     raise HTTPException(411, "A bounded request body is required.")
                 if int(length) > 16384:
                     raise HTTPException(413, "Request too large.")
-            if not (path == "/api/session" and req.method == "POST"):
+            if req.method == "POST" and path in self.open_to_guests:
+                identity = visitor(req)
+                context = owner.set(identity)
+                admit_guest(identity)
+                if not guests.acquire(False):
+                    raise HTTPException(503, "All answer slots are busy. Retry shortly.")
+                slot = guests
+            elif not (path == "/api/session" and req.method == "POST"):
                 try:
                     identity = principal(req)
                 except HTTPException:
@@ -202,16 +239,16 @@ class Guard:
                 context = owner.set(identity)
                 consume(identity, "Request", 180)
                 if path in ("/api/ask", "/api/query"):
-                    slot = capacity.acquire(False)
-                    if not slot:
+                    if not capacity.acquire(False):
                         raise HTTPException(503, "All answer slots are busy. Retry shortly.")
+                    slot = capacity
             await self.app(scope, receive, respond)
         except HTTPException as error:
             await JSONResponse({"detail": error.detail}, status_code=error.status_code,
                                headers=error.headers)(scope, receive, respond)
         finally:
             if slot:
-                capacity.release()
+                slot.release()
             if context is not None:
                 owner.reset(context)
             with mutex:

@@ -163,7 +163,7 @@ def main(pdfs=False):
     shutil.copyfile(BASE / "catalog.json", OUT / "data/paints/catalog.json")
 
     files = [f"finrag/{name}.py" for name in CODE]
-    files += ["scripts/download_reranker.py", "scripts/paints.json", "scripts/pinned.json"]
+    files += ["finrag/page.html", "scripts/download_reranker.py", "scripts/paints.json", "scripts/pinned.json"]
     files += ["evaluation/results.json", "models/model_quantized.onnx", "models/tokenizer.json"]
     files += ["models/reranker/model_quantized.onnx", "models/reranker/tokenizer.json"]
     for name in files:
