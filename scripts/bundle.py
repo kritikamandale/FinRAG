@@ -22,7 +22,7 @@ DPI, QUALITY = 96, 50
 RECIPE = f"web-3-{DPI}-{QUALITY}"  # Change when shrink() changes, so cached copies are rebuilt.
 CODE = (
     "__init__ __main__ access api conversation disclosures encoder glossary intent ledger operations "
-    "filings paints provider ranking ratios research sectors telemetry"
+    "filings paints provider ranking ratios research sectors spelling suggest telemetry"
 ).split()
 
 

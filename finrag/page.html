@@ -63,6 +63,21 @@ button { cursor: pointer; }
 .quiet { background: none; border: 1px solid var(--line); border-radius: .6rem; padding: .4rem .8rem; }
 .quiet:hover { border-color: var(--accent); }
 
+.tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+dialog {
+  width: min(24rem, 100%); max-width: none; height: 100%; max-height: none; margin: 0 0 0 auto; padding: 1rem 1.25rem;
+  border: 0; border-left: 1px solid var(--line); background: var(--paper); color: var(--ink); overflow-y: auto;
+}
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.panel-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+.panel-top h2 { margin: 0; font-size: 1.15rem; }
+#past { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .5rem; }
+.saved { width: 100%; overflow-wrap: anywhere; }
+.saved[aria-current] { border-color: var(--accent); background: var(--wash); }
+.saved-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.saved .small { display: block; }
+#thread:focus, #empty:focus { outline: none; }
+
 .turn { padding-top: 1.75rem; }
 .turn:last-child { min-height: calc(100vh - 11rem); }  /* Room to show a new question at the top. */
 .question {
@@ -105,8 +120,21 @@ footer { padding-block: 0 1rem; font-size: .8125rem; color: var(--soft); backgro
 <body>
 <header>
   <span class="brand">FinRAG</span>
-  <button type="button" class="quiet" id="fresh" hidden>New conversation</button>
+  <div class="tools">
+    <button type="button" class="quiet" id="fresh" hidden>New conversation</button>
+    <button type="button" class="quiet" id="history" aria-haspopup="dialog">History</button>
+  </div>
 </header>
+<dialog id="panel" aria-labelledby="panel-title" aria-describedby="panel-note">
+  <div class="panel-top">
+    <h2 id="panel-title">History</h2>
+    <button type="button" class="quiet" id="close">Close</button>
+  </div>
+  <p class="small soft" id="panel-note">History is deleted when you refresh or close this page.</p>
+  <p id="empty" tabindex="-1">No conversations yet</p>
+  <ul id="past" aria-label="Conversations, newest first"></ul>
+  <button type="button" class="quiet" id="clear">Clear history</button>
+</dialog>
 <main>
   <section id="intro">
     <h1>Ask about India's paint companies</h1>
@@ -122,7 +150,7 @@ footer { padding-block: 0 1rem; font-size: .8125rem; color: var(--soft); backgro
       <button type="button" class="main-button" id="pick">Show answer</button>
     </div>
   </section>
-  <div id="thread"></div>
+  <div id="thread" role="region" aria-label="Conversation" tabindex="-1"></div>
   <p class="sr" role="status" id="status"></p>
   <noscript>This page needs JavaScript.</noscript>
 </main>
@@ -162,7 +190,10 @@ const SHORT = [
   [/\bROCE\b/g, "return on capital employed"],
 ];
 const $ = id => document.getElementById(id);
-let scope = null, busy = false, talk = 0;
+/* Conversations of this visit, oldest first. They exist in this variable only: nothing is stored in the browser or
+   sent to the server, so they end with the page. Each holds its own answers, context and waiting state. */
+const LIMIT = 20;
+let chats = [], chat = null;
 
 /* Build elements with text only. Nothing from the server is ever read as HTML. */
 function el(tag, props = {}, ...children) {
@@ -290,6 +321,13 @@ function excerpt(citation, question) {
     more ? el("details", {}, el("summary", { className: "small" }, "Show the full passage"), el("p", { className: "small" }, full)) : null);
 }
 
+/* The companies and the year that a question names, or nothing when it names no company. */
+function named(question) {
+  const names = Object.entries(COMPANIES).filter(([key]) => new RegExp("\\b" + key, "i").test(question)).map(([, name]) => name);
+  const when = /\b(?:fy ?)?(?:20)?(2[2-6])\b/i.exec(question);
+  return names.length ? [names.join(" and "), when ? "FY20" + when[1] : "FY2026"] : null;
+}
+
 /* A refusal says what to change. Where the next question is clear, offer it as a button. */
 function refusal(question, data) {
   const text = data.answer, box = el("div", {}), next = [];
@@ -302,6 +340,20 @@ function refusal(question, data) {
     box.append(el("p", {}, "Do you want the change as a percentage or in rupees?"));
     swap(/\b(?:change|movement|increase|decrease|rise|fall|drop)\b/i, "growth");
     swap(/\b(?:change|movement|increase|decrease|rise|fall|drop)\b/i, "absolute change in crore");
+  } else if (/\b(?:earn(?:s|ed|ings?)?|makes?|made|money|income|profitable)\b/i.test(question) && !data.figures.length && named(question)) {
+    const [names, when] = named(question);
+    box.append(el("p", {}, "Do you mean revenue, which is all sales, or profit, which is what remains after costs and tax?"));
+    next.push(`${names} revenue ${when}`, `${names} profit after tax ${when}`);
+  } else if (data.suggestions.length) {
+    const direct = data.kind === "passage" && data.missing.length && data.missing.length <= 3;
+    box.append(el("p", {}, direct ? `I found nothing in ${data.missing.map(readable).join(" and ")} that answers this directly.` : "I\u2019m not sure what you mean."),
+      el("p", { className: "soft" }, data.suggestions.length > 1 ? "Did you mean one of these?" : "Did you mean this?"));
+    next.push(...data.suggestions);
+  } else if (/These words are not recognised/.test(text)) {
+    const words = (/question: (.+?)\. Name/.exec(text) || [])[1] || "";
+    box.append(el("p", {}, `I don\u2019t understand \u201c${words}\u201d in this question.`),
+      el("p", { className: "soft" }, "I only know seven paint companies: " + Object.values(COMPANIES).join(", ") + ". Name one of them, a year and what you want to know. For example:"));
+    next.push("Berger revenue in FY2025", "Compare revenue of all seven companies in FY2026");
   } else if (data.missing.length && data.kind !== "passage") {
     box.append(el("p", {}, `The reports have no matching figure for ${data.missing.map(m => measure(readable(m))).join(", ")}.`));
     if (!/standalone|consolidated/i.test(question)) {
@@ -315,7 +367,8 @@ function refusal(question, data) {
   } else if (/for this question or reporting basis|Ask a full question/.test(text)) {
     box.append(el("p", {}, "I can\u2019t answer that from the annual reports."),
       el("p", { className: "soft" }, "Name a company, a year and what you want to know. For example:"));
-    next.push("Berger revenue in FY2025", "What did Asian Paints say about demand in FY2026?");
+    const [names, when] = named(question) || ["Berger Paints", "FY2026"];
+    next.push(`${names} revenue in ${when}`, `What did ${names} say about demand in ${when}?`);
   } else {
     box.append(el("p", {}, readable(text.replace(/^Insufficient evidence\.\s*/, ""))));
   }
@@ -329,8 +382,13 @@ function choices(questions) {
     return button;
   }));
 }
-function answer(question, data) {
-  if (data.status !== "answered") return refusal(question, data);
+function answer(asked, data) {
+  const question = data.read_as || asked;
+  const box = data.status === "answered" ? found(question, data) : refusal(question, data);
+  if (data.read_as) box.prepend(el("p", { className: "small soft" }, "Showing the answer for: ", el("strong", {}, data.read_as)));
+  return box;
+}
+function found(question, data) {
   const box = el("div", {}), lines = data.answer.split("\n"), used = new Set();
   if (data.figures.length) {
     box.append(data.figures.length === 1 ? one(data.figures[0]) : table(data.figures));
@@ -358,7 +416,7 @@ function trouble(status) {
   if (status === 422) return "I couldn\u2019t read that question. Please make it shorter or write it differently.";
   return "No answer came back. FinRAG may be starting up, which can take a minute. Please try again.";
 }
-async function send(question) {
+async function send(question, scope) {
   for (let attempt = 0; ; attempt++) {
     const reply = await fetch("/api/guest", {
       method: "POST", headers: { "Content-Type": "application/json", "X-Finrag": "1" },
@@ -371,12 +429,13 @@ async function send(question) {
 }
 async function ask(text) {
   const question = text.trim();
-  if (!question || busy) return;
-  const mine = talk, box = el("div", { className: "answer" }, el("p", { className: "soft busy" }, "Looking in the reports"));
+  if (!question || (chat && chat.busy)) return;
+  if (!chat) chat = { title: question, started: new Date(), turns: [], scope: null, busy: false };
+  const mine = chat, box = el("div", { className: "answer" }, el("p", { className: "soft busy" }, "Looking in the reports"));
   const turn = el("section", { className: "turn" }, el("p", { className: "question" }, question), box);
-  $("intro").hidden = true;
-  $("fresh").hidden = false;
-  $("thread").append(turn);
+  mine.turns.push(turn);
+  keep(mine);
+  show();
   $("question").value = "";
   fit();
   scrollTo(0, turn.offsetTop);
@@ -384,24 +443,60 @@ async function ask(text) {
     box.replaceChildren(el("p", {}, "Hello! I answer questions about the annual reports of seven Indian paint companies. Try one of these:"), choices(EXAMPLES));
     return;
   }
-  busy = true;
-  $("send").disabled = true;
+  mine.busy = true;
+  show();
   $("status").textContent = "Looking in the reports";
   let content, done = "Answer ready";
   try {
-    const data = await send(question);
-    if (mine !== talk) return;
-    if (data.status === "answered") scope = data.context || scope;
+    const data = await send(question, mine.scope);
+    if (data.status === "answered") mine.scope = data.context || mine.scope;
     content = answer(question, data);
   } catch (error) {
-    if (mine !== talk) return;
     content = el("div", {}, el("p", {}, trouble(error.status)), choices([question]));
     done = trouble(error.status);
-  } finally {
-    if (mine === talk) { busy = false; $("send").disabled = false; }
   }
+  mine.busy = false;
   box.replaceChildren(content);
+  if (mine !== chat) return;  // Another conversation is open. The answer waits in its own.
+  show();
   $("status").textContent = done;
+}
+
+/* Put the open conversation on the page, or the start page when none is open. */
+function show() {
+  const turns = chat ? chat.turns : [], thread = $("thread");
+  if (turns.length !== thread.childElementCount || turns.some((turn, i) => turn !== thread.children[i])) thread.replaceChildren(...turns);
+  $("intro").hidden = Boolean(chat);
+  $("fresh").hidden = !chat;
+  $("send").disabled = Boolean(chat && chat.busy);
+}
+function keep(one) {
+  if (!chats.includes(one)) chats = [...chats, one].sort((a, b) => a.started - b.started).slice(-LIMIT);
+}
+function when(date) {
+  const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return date.toDateString() === new Date().toDateString() ? time : `${date.toLocaleDateString([], { day: "numeric", month: "short" })}, ${time}`;
+}
+function listChats() {
+  $("past").replaceChildren(...[...chats].reverse().map(one => {
+    const count = one.turns.length, open = one === chat;
+    const details = `${when(one.started)}, ${count} ${count === 1 ? "question" : "questions"}${open ? ", open now" : ""}`;
+    const button = el("button", { type: "button", className: "option saved" },
+      el("span", { className: "saved-title" }, one.title), el("span", { className: "small soft" }, details));
+    if (open) button.setAttribute("aria-current", "true");
+    button.addEventListener("click", () => reopen(one));
+    return el("li", {}, button);
+  }));
+  $("empty").hidden = chats.length > 0;
+  $("past").hidden = $("clear").hidden = !chats.length;
+}
+function reopen(one) {
+  chat = one;
+  $("panel").close();
+  show();
+  $("status").textContent = `Conversation opened: ${one.title}`;
+  $("thread").focus({ preventScroll: true });
+  scrollTo(0, 0);
 }
 
 function fit() {
@@ -444,14 +539,21 @@ $("question").addEventListener("keydown", event => {
 });
 $("form").addEventListener("submit", event => { event.preventDefault(); ask($("question").value); });
 $("fresh").addEventListener("click", () => {
-  talk++; scope = null; busy = false;
-  $("send").disabled = false;
-  $("thread").replaceChildren();
-  $("intro").hidden = false;
-  $("fresh").hidden = true;
+  chat = null;  // The conversation stays in the history.
+  show();
   $("question").focus();
   scrollTo(0, 0);
 });
+$("history").addEventListener("click", () => { listChats(); $("panel").showModal(); });
+$("close").addEventListener("click", () => $("panel").close());
+$("panel").addEventListener("click", event => { if (event.target === $("panel") && event.offsetX < 0) $("panel").close(); });
+$("clear").addEventListener("click", () => {
+  chats = [];
+  listChats();
+  $("empty").focus();
+});
+// A browser may freeze a page that was left and bring it back. Start clean then too.
+addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
 </script>
 </body>
 </html>

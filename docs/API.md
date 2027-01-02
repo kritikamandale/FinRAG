@@ -60,6 +60,8 @@ then = requests.post(
 | `answer` | The full text with page references. When abstaining, it says what to change |
 | `figures` | Report, metric, exact decimal `value` as text, unit, basis, formula and cited lines |
 | `citations` | Report, page, exact text and a link to that page in the official PDF |
+| `read_as` | The question after a spelling correction, or null. Show it to the user |
+| `suggestions` | After a refusal, up to three similar questions that have an answer. Let the user choose one |
 | `missing` | Requested reports or measures without evidence |
 | `context` | Send it back with a follow-up. `null` after an abstention, so keep the earlier one |
 

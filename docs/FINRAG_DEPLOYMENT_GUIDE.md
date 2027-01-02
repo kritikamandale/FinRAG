@@ -12,6 +12,7 @@ Visitors open the address, type a question or choose a company, a measure and a 
 | Limits | 20 questions a minute per visitor, 120 for all visitors together, 4 at the same time |
 | Everything else | The API endpoints still need a FinRAG key |
 | Page security | Only the page's own script runs, and answers are shown as plain text |
+| History | Up to 20 conversations in the page's memory. Nothing is stored in the browser or on the server, and a refresh deletes them |
 
 To switch the page off, set the variable `FINRAG_PAGE` to `0` in the settings of the Space.
 

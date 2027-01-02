@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import operations
+from . import operations, spelling
 from .intent import normalize
 from .research import (
     ALIASES,
@@ -209,6 +209,28 @@ def _follow(q, previous):
     if outside:  # Left in the question, so that the reader is told which year is not covered.
         return f"{question} fy{outside[0]}", current
     return question, updated
+
+
+def reconsider(question, keys, previous, search, first):
+    """Read a question again with its spelling corrected. Returns None when that does not help.
+
+    search answers a resolved question. The second reading counts when it finds evidence or when it
+    leads to a precise question back. Otherwise the first answer stands. When the first reading only
+    found text, the second must find figures: "current assetss" is a figure, not a topic.
+    """
+    again = None if first["results"] else spelling.reread(question, wordings=not first["sources"])
+    if not again:
+        return None
+    try:
+        resolved, scope = resolve(again, keys, previous)
+    except ValueError:
+        return None
+    result = search(resolved, scope)
+    if first["sources"] and not result["results"]:
+        return None
+    if not result["sources"] and not re.search(r"\b(?:Which|Say whether|Choose one)\b", result["answer"]):
+        return None
+    return resolved, scope, dict(result, read_as=again)
 
 
 def resolve(question, keys, previous):

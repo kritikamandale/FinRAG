@@ -48,6 +48,7 @@ Open **https://critika-finrag.hf.space**. You need no account and no key.
 1. Type a question, click an example, or choose a company, a topic and a year from the lists.
 2. Read the answer. Click a page number to open that page of the report.
 3. Ask a follow-up, such as "What about Berger?".
+4. Click **History** to return to an earlier conversation and continue it. History lasts until you refresh or close the page.
 
 ![Revenue of Asian Paints and Berger Paints over five years, with a page link for every figure](docs/images/answer.png)
 
@@ -67,7 +68,7 @@ After 48 hours without visitors the app goes to sleep. The next visit then has t
 | Open question | Why did demand for UV LED inks rise at Akzo Nobel in FY2025? |
 | Follow-up, one at a time | "What about FY2025?", then "Add Berger", then "Switch to standalone" |
 
-Naming the company, the year and the measure gives the best results. If a question is unclear, FinRAG asks back. "Profit", for example, can mean before or after tax.
+Naming the company, the year and the measure gives the best results. Small typing mistakes are corrected, and the app shows how it read the question. If a question is unclear, FinRAG asks back or suggests similar questions that it can answer. "Profit", for example, can mean before or after tax.
 
 ## Accuracy
 
@@ -110,7 +111,8 @@ flowchart LR
 | Step | What happens | Code in `finrag/` |
 |---|---|---|
 | Ingestion | Reads the PDFs, extracts statement lines and splits the text into passages | `paints` `ledger` `disclosures` `sectors` `paint_index` |
-| Understanding | Recognises companies, years, measures, units and follow-ups with fixed rules | `intent` `operations` `conversation` `glossary` |
+| Understanding | Recognises companies, years, measures, units and follow-ups with fixed rules, and corrects typing mistakes | `intent` `operations` `conversation` `spelling` `glossary` |
+| Suggestions | After a refusal, finds similar questions by meaning with the embedding model. The user chooses | `suggest` |
 | Calculation | Computes ratios, growth and changes with exact decimals | `ratios` |
 | Search | Combines BGE-small embeddings in FAISS with keyword scores | `encoder` `research` `ranking` |
 | Answer check | A small ONNX model rejects passages that do not answer the question | `ranking` |

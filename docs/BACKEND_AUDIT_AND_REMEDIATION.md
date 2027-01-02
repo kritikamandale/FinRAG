@@ -7,7 +7,7 @@
 | Area | Result |
 |---|---|
 | Phase 5G, 5I and final 5K defects | Resolved in this code |
-| Automated tests | 268 passed on Windows on 1 January 2027. One more runs only on Linux and last passed on 31 December |
+| Automated tests | 340 passed on Windows on 2 January 2027. One more runs only on Linux and last passed on 31 December |
 | Financial figures against the PDFs | 2,778 of 2,778 equal |
 | Hosting | One public Hugging Face Space, Gradio on the free ZeroGPU tier |
 | Commentary | 119 of 130 strict cases locally, 118 with live Gemini |

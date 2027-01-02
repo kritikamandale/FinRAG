@@ -60,6 +60,11 @@ def test_visitor_gets_the_same_answer_as_the_api(page):
     assert follow["figures"][0]["report"] == "asian-2026"
 
 
+def test_visitor_sees_how_a_misspelled_question_was_read(page):
+    reply = guest(page, dict(question="what is the revenue of all the companiese in 2026")).json()
+    assert len(reply["figures"]) == 7 and reply["read_as"] == "what is the revenue of all the companies in 2026"
+
+
 def test_visitor_opens_nothing_else(page):
     assert page.post("/api/query", json=ASK, headers=MARK).status_code == 401
     assert page.post("/api/ask", json=dict(ASK, report="asian-2026"), headers=MARK).status_code == 401
@@ -125,3 +130,23 @@ def test_page_lists_match_the_engine():
     names = re.search(r"const COMPANIES = \{(.*?)\};", text, re.S)[1]
     assert set(re.findall(r"(\w+): \"", names)) == set(paints.NAMES)
     assert json.loads(re.search(r"const YEARS = (\[.*?\]);", text)[1]) == [2026, 2025, 2024, 2023, 2022]
+
+
+def test_visitor_gets_suggestions_only_after_a_refusal(page, monkeypatch):
+    refused = guest(page, dict(question="can shalimar pay its bills")).json()
+    assert refused["status"] == "abstained" and refused["figures"] == []
+    assert refused["suggestions"][0] == "Shalimar Paints current ratio in FY2026"
+    assert guest(page, dict(question=refused["suggestions"][0])).json()["status"] == "answered"
+    assert guest(page, ASK).json()["suggestions"] == []
+    assert guest(page, dict(question="Shalimar profit FY2024")).json()["suggestions"] == []  # It already asks which profit.
+    monkeypatch.setattr(api.suggest, "suggestions", lambda *_: (_ for _ in ()).throw(ValueError()))
+    assert guest(page, dict(question="can shalimar pay its bills")).json()["suggestions"] == []
+
+
+def test_history_lives_in_the_page_only(page):
+    text = page.get("/").text
+    assert not re.search(r"localStorage|sessionStorage|indexedDB|document\.cookie|caches\.|serviceWorker|BroadcastChannel", text)
+    assert "History is deleted when you refresh or close this page." in text and "No conversations yet" in text
+    assert "const LIMIT = 20;" in text
+    assert "set-cookie" not in page.get("/").headers and "set-cookie" not in guest(page, ASK).headers
+    assert re.findall(r'fetch\("([^"]+)"', text) == ["/api/guest"]  # Questions go out, the history never does.

@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -18,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import access, conversation, filings
+from . import access, conversation, filings, suggest
 from .encoder import MODEL
 from .paints import NAMES, ROOT, stamp
 from .provider import ProviderError
@@ -353,6 +354,8 @@ class Answer(BaseModel):
     citations: list[Citation]
     missing: list[str]
     context: conversation.Scope | None = None
+    read_as: str | None = Field(None, description="The question after a spelling correction, when one was needed")
+    suggestions: list[str] = Field(default_factory=list, description="After a refusal, similar questions that have an answer")
 
 
 def record(kind):
@@ -388,10 +391,33 @@ class Failure(Exception):
         self.status, self.detail = status, detail
 
 
-def respond(question, keys, cloud):
-    """Answer once. Every failure becomes a safe message without internal details."""
+# These refusals already ask for exactly one missing detail.
+PRECISE = re.compile(r"Which profit|Say whether|Choose one|Choose a fiscal year|Name the fiscal year")
+
+
+def propose(question, context):
+    """Questions close in meaning that have an answer. A problem here never spoils the reply."""
+    try:
+        return suggest.suggestions(question, lambda q: research(q, LATEST, False), context)
+    except (ValueError, OSError) as exc:
+        access.log.warning("finrag suggestions_failed type=%s", type(exc).__name__)
+        return []
+
+
+def respond(question, keys, cloud, asked=None):
+    """Answer once. Every failure becomes a safe message without internal details.
+
+    asked holds the question as typed, its reports and its context. Without a figure, it is then read
+    a second time with the spelling corrected.
+    """
     try:
         result = research(question, keys, cloud)
+        if asked and not result["results"]:
+            second = conversation.reconsider(*asked, lambda q, k: research(q, k, cloud), result)
+            if second:
+                question, keys, result = second
+        if asked and not result["sources"] and not PRECISE.search(result["answer"]):
+            result["suggestions"] = propose(asked[0], asked[2])
         result["context"] = conversation.scope_for(question, keys, result)
     except ProviderError as exc:
         record("provider_failure")
@@ -433,7 +459,7 @@ def distinct(rows):
 def query(body: Query):
     question, keys = prepare(body.question, body.reports, body.context, body.cloud)
     try:
-        result = respond(question, keys, body.cloud)
+        result = respond(question, keys, body.cloud, (body.question, body.reports, body.context))
     except Failure as failure:
         raise HTTPException(failure.status, failure.detail) from None
     return shaped(result)
@@ -453,6 +479,8 @@ def shaped(result):
         citations=distinct(result["sources"]),
         missing=result["missing"],
         context=result["context"],
+        read_as=result.get("read_as"),
+        suggestions=result.get("suggestions", []),
     )
 
 
@@ -468,7 +496,7 @@ if web_page():
     def guest(body: GuestQuery):
         question, keys = prepare(body.question, LATEST, body.context, cloud=False)
         try:
-            return shaped(respond(question, keys, cloud=False))
+            return shaped(respond(question, keys, False, (body.question, LATEST, body.context)))
         except Failure as failure:
             raise HTTPException(failure.status, failure.detail) from None
 
@@ -487,7 +515,8 @@ def ask(body: Question):
     def stream():
         yield event("status", "Searching the report")
         try:
-            yield event("answer", respond(question, keys, body.cloud))
+            asked = body.question, [body.report, *body.compare], body.context
+            yield event("answer", respond(question, keys, body.cloud, asked))
         except Failure as failure:
             yield event("failure", failure.detail)
 
