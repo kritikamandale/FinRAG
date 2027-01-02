@@ -66,7 +66,7 @@ Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_A
 
 | Check | Result |
 |---|---|
-| Known vulnerabilities in the installed packages | One, in Pillow 13.0.0. See below |
+| Known vulnerabilities in the installed packages | None. One in Pillow 13.0.0 is fixed, see below |
 | Code scan with bandit | Four medium notes: three downloads or calls to fixed https addresses, and listening on all interfaces, which a Space needs |
 | Secrets in tracked, new or uploaded files | None found, also not in the Git history. The bundle script refuses `.env` and account files |
 | Secrets in old backups | A Gemini key was in `snapshot.zip`. The key is replaced and the archive deleted. See the [cleanup report](CLEANUP_AND_STORAGE_REPORT.md) |
@@ -81,9 +81,9 @@ Total size is 576 MB and peak memory was 440 MB. See [sizes and speed](STORAGE_A
 
 [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) lets a crafted image crash a program that uses Pillow's `ImageMath` to divide by −1. It exposes no data.
 
-- **No fixed release exists yet.** All versions up to 13.0.0 are affected, so moving to another version does not help. The fix is planned for 13.1.0, due on 2 January 2027.
-- **FinRAG cannot trigger it.** Neither FinRAG nor Gradio nor the other installed packages use `ImageMath`, and the API accepts no images.
-- **The Space needs one new line.** Hugging Face reuses installed packages while `space/requirements.txt` is unchanged, so a plain rebuild can keep the old version. After the release, add `pillow>=13.1.0,<14` there, build and deploy, and check the version in the build log. Gradio allows every version below 14. For development, change the line in `requirements.lock`.
+- **Fixed on 2 January 2027.** All versions up to 13.0.0 are affected. Version 13.1.0 was released that day and is pinned in `space/requirements.txt`. `requirements.lock` includes that file, so development uses the same version.
+- **FinRAG could not trigger it.** Neither FinRAG nor Gradio nor the other installed packages use `ImageMath`, and the API accepts no images.
+- **Later fixes need a changed line too.** Hugging Face reuses installed packages while `space/requirements.txt` is unchanged, so a plain rebuild can keep an old version. Change the version there, build, deploy, and check the build log.
 
 ### Replace the Gemini key
 
@@ -105,5 +105,4 @@ Using only the 21 reports of FY2024 to FY2026 would save 20 MB. It would lose 19
 
 1. Sign in to Hugging Face, deploy, and run the live check in the [deployment guide](FINRAG_DEPLOYMENT_GUIDE.md).
 2. Have a financial analyst review a sample of answers before anyone relies on them.
-3. Replace the Gemini key, then rebuild after Pillow 13.1.0 is released.
-4. Commentary is weaker than figures. See the misses in the [accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).
+3. Commentary is weaker than figures. See the misses in the [accuracy audit](FINANCIAL_ACCURACY_AUDIT.md).
